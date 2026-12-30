@@ -949,7 +949,7 @@
       <section class="stats-grid" aria-label="Resumen de progreso">
         <div class="status-card" id="card-progress">
           <span class="stat-label">Actividades completadas</span>
-          <span class="stat-value" id="stat-completed">0 / 20</span>
+          <span class="stat-value" id="stat-completed">0 / 16</span>
           <div class="meter-track" aria-hidden="true">
             <div class="meter-target-band"></div>
             <div class="meter-fill" id="progress-fill"></div>
@@ -959,20 +959,20 @@
 
         <div class="status-card" id="card-score" data-status="ok">
           <span class="stat-label">Aciertos verificados</span>
-          <span class="stat-value" id="stat-correct">0 / 20</span>
+          <span class="stat-value" id="stat-correct">0 / 16</span>
           <span class="stat-caption" id="stat-correct-cap">Comprueba cada ejercicio para ver tu resultado</span>
         </div>
 
         <div class="status-card" id="card-helps">
           <span class="stat-label">Explicaciones consultadas</span>
-          <span class="stat-value" id="stat-helps">0 / 10</span>
+          <span class="stat-value" id="stat-helps">0 / 8</span>
           <span class="stat-caption">Ocultas por defecto; ábrelas solo bajo demanda</span>
         </div>
       </section>
 
       <section class="controls-panel" aria-label="Filtros y acciones">
         <div class="filter-group" id="filter-group" role="group" aria-label="Filtrar diapositivas">
-          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" onclick="setFilter('all')">Todas (10)</button>
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" onclick="setFilter('all')">Todas (8)</button>
           <button type="button" class="filter-btn" data-filter="tiroides" aria-pressed="false" onclick="setFilter('tiroides')">Tiroides</button>
           <button type="button" class="filter-btn" data-filter="medula" aria-pressed="false" onclick="setFilter('medula')">Médula suprarrenal</button>
           <button type="button" class="filter-btn" data-filter="cortisol" aria-pressed="false" onclick="setFilter('cortisol')">Corteza: Cortisol</button>
@@ -1213,7 +1213,7 @@
             id: `s5-a1`,
             type: `classify`,
             label: `Actividad 1 · Efecto sobre la técnica`,
-            prompt: `Clasifica cada consecuencia en el ensayo según corresponda a un nivel moderado o a una activación excesiva:`,
+            prompt: `Distingue qué efectos sobre la técnica y la concentración se asocian a una activación moderada y cuáles a una activación excesiva, y relaciona ambos polos con la liberación de catecolaminas (adrenalina y noradrenalina).`,
             categories: [`Activación moderada`, `Activación excesiva`],
             items: [
               { id: `i1`, text: `Mejora la atención y el estado de alerta`, answer: `Activación moderada` },
@@ -1228,7 +1228,7 @@
             id: `s5-a2`,
             type: `mcq`,
             label: `Actividad 2 · Enfoque integral`,
-            prompt: `Si una intérprete sufre pérdida de precisión y dificultad para concentrarse antes de una variación compleja, ¿qué matiz señala la presentación sobre el origen de estos efectos?`,
+            prompt: `Si una bailarina pierde precisión en sus movimientos y tiene dificultades para concentrarse debido a los nervios antes de una actuación, ¿a qué se deben estos efectos?`,
             options: [
               `Que dependen únicamente de la cantidad exacta de noradrenalina en el músculo.`,
               `Que responden al conjunto de respuestas fisiológicas y psicológicas del organismo ante la activación.`,
@@ -1335,7 +1335,7 @@
             id: `s7-a2`,
             type: `mcq`,
             label: `Actividad 2 · Disparadores fisiológicos`,
-            prompt: `¿Cuál de las siguientes situaciones NO aparece entre las causas que aumentan la liberación de cortisol en la presentación?`,
+            prompt: `¿Cuál de las siguientes situaciones NO estimula habitualmente la secreción de cortisol?`,
             options: [
               `Ejercicio físico intenso o prolongado.`,
               `Situaciones de hipoglucemia.`,
@@ -1430,111 +1430,6 @@
             ],
             feedbackOk: `Excelente. Has integrado las funciones del cortisol (energía, inflamación, presión arterial y adaptación) y su cinética más lenta y duradera.`,
             feedbackBad: `Algún emparejamiento no coincide. Recuerda: energía = glucosa/reservas; inflamación = regulación inmunitaria; presión arterial = mantenimiento; frente a adrenalina = efectos más lentos y duraderos.`
-          }
-        ]
-      },
-      {
-        id: `slide-9`,
-        numberLabel: `Diapositiva 18`,
-        category: `cortisol`,
-        categoryLabel: `Cortisol · Recuperación`,
-        title: `Cortisol agudo frente a crónico y pausas de descanso`,
-        explanationHtml: `
-          <p><strong>Para recordar:</strong> <em>Cortisol agudo = energía. Cortisol crónico = desgaste.</em></p>
-          <p>Una subida puntual ayuda a responder a una demanda exigente, pero mantener la activación de forma crónica sin recuperación genera desgaste físico y mental. Por ello la diapositiva invita a identificar:</p>
-          <ul>
-            <li>¿En qué momento del día desconectas realmente de tus obligaciones?</li>
-            <li>¿Qué pequeña pausa puedes incorporar a tu rutina diaria?</li>
-          </ul>
-        `,
-        activities: [
-          {
-            id: `s9-a1`,
-            type: `match`,
-            label: `Actividad 1 · Agudo frente a crónico`,
-            prompt: `Aplica la regla «Cortisol agudo = energía. Cortisol crónico = desgaste» a estos dos escenarios:`,
-            rows: [
-              {
-                id: `r1`,
-                text: `Escenario A: Subida puntual durante un ensayo intenso que moviliza energía para rendir`,
-                options: [
-                  `Cortisol agudo (energía)`,
-                  `Cortisol crónico (desgaste)`
-                ],
-                answer: `Cortisol agudo (energía)`
-              },
-              {
-                id: `r2`,
-                text: `Escenario B: Semanas continuas de exigencia elevada sin pausas ni desconexión real`,
-                options: [
-                  `Cortisol agudo (energía)`,
-                  `Cortisol crónico (desgaste)`
-                ],
-                answer: `Cortisol crónico (desgaste)`
-              }
-            ],
-            feedbackOk: `Correcto: la respuesta aguda aporta energía adaptativa; la exposición sostenida sin recuperación conduce al desgaste.`,
-            feedbackBad: `Recuerda la síntesis de la diapositiva: el cortisol agudo aporta energía puntual, mientras que el cortisol crónico produce desgaste.`
-          },
-          {
-            id: `s9-a2`,
-            type: `planner`,
-            label: `Actividad 2 · Diseño de pausa diaria`,
-            prompt: `Responde a las dos preguntas prácticas de la diapositiva definiendo una pausa realista en tu jornada:`,
-            moments: [
-              `Al salir del ensayo o clase`,
-              `A media tarde entre bloques`,
-              `Por la noche antes de dormir`
-            ],
-            pauses: [
-              `10 minutos de respiración y silencio sin pantallas`,
-              `Estiramiento suave y descarga muscular tranquila`,
-              `Caminar al aire libre sin revisar mensajes`
-            ],
-            feedbackOk: `Pausa registrada. Incorporar un momento real de desconexión diaria ayuda a cerrar el ciclo de activación y prevenir el desgaste por cortisol crónico.`
-          }
-        ]
-      },
-      {
-        id: `slide-10`,
-        numberLabel: `Diapositiva 19`,
-        category: `aldosterona`,
-        categoryLabel: `Corteza · Aldosterona`,
-        title: `Aldosterona e hidratación en el ensayo prolongado`,
-        explanationHtml: `
-          <p>La <strong>aldosterona</strong> (producida en la corteza suprarrenal) interviene cuando en un ensayo prolongado se pierden agua y sales por el sudor:</p>
-          <ul>
-            <li><strong>Mecanismo renal:</strong> aumenta la <strong>reabsorción renal de sodio</strong> (y con ello de agua), ayudando a mantener el <strong>volumen sanguíneo</strong>.</li>
-            <li><strong>Pauta práctica en danza:</strong> «Ten tu botella junto a la barra y bebe sorbos cada <strong>15–25 minutos</strong>».</li>
-            <li><strong>Para recordar:</strong> <em>Deshidratación leve = fuente extra de estrés hormonal</em>.</li>
-          </ul>
-        `,
-        activities: [
-          {
-            id: `s10-a1`,
-            type: `mcq`,
-            label: `Actividad 1 · Pregunta 5 de la presentación`,
-            prompt: `Durante un ensayo prolongado se pierde agua y sales a través del sudor. ¿Qué efecto de la aldosterona ayuda a mantener el volumen sanguíneo?`,
-            options: [
-              `A. Aumenta la eliminación de sodio por la orina.`,
-              `B. Disminuye la reabsorción renal de sodio.`,
-              `C. Aumenta la reabsorción renal de sodio.`,
-              `D. Aumenta la sudoración.`
-            ],
-            answerIndex: 2,
-            feedbackOk: `Correcto (C). Al aumentar la reabsorción renal de sodio, el riñón retiene agua y contribuye a sostener el volumen sanguíneo.`,
-            feedbackBad: `No es esa opción. Para conservar volumen sanguíneo cuando sudas, la aldosterona aumenta la reabsorción renal de sodio (opción C).`
-          },
-          {
-            id: `s10-a2`,
-            type: `hydration`,
-            label: `Actividad 2 · Simulador de pauta junto a la barra`,
-            prompt: `En un ensayo prolongado de 90 minutos, elige con qué frecuencia bebes sorbos de agua junto a la barra para comprobar el impacto hormonal:`,
-            intervals: [
-              { id: `opt-1`, label: `Sorbos cada 15–25 minutos`, intervalMin: 20, status: `ok` },
-              { id: `opt-2`, label: `Esperar cada 45–60 minutos`, intervalMin: 50, status: `warn` },
-              { id: `opt-3`, label: `Beber solo al terminar el ensayo`, intervalMin: 90, status: `alert` }
-            ]
           }
         ]
       }
