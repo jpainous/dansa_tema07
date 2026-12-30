@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>Repaso activo: Tiroides y glándulas suprarrenales</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0b636f;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Shared semantic & derived surface tokens */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+      --ok-container: color-mix(in srgb, var(--tertiary) 12%, var(--background));
+      --ok-border: color-mix(in srgb, var(--tertiary) 36%, var(--background));
+      --warn-container: color-mix(in srgb, var(--data-3) 11%, var(--background));
+      --warn-text: #734400;
+      --error-container: color-mix(in srgb, var(--error) 9%, var(--background));
+      --error-border: color-mix(in srgb, var(--error) 35%, var(--background));
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Title block */
+    .hero-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Stats strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="warn"] { border-left-color: var(--data-3); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .stat-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .stat-caption[data-status="ok"] { color: var(--secondary); font-weight: 700; }
+
+    /* Progress meter with Vitals reference band */
+    .meter-track {
+      position: relative;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .meter-target-band {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 25%;
+      background: color-mix(in srgb, var(--tertiary) 20%, transparent);
+    }
+
+    .meter-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-in-out);
+    }
+    .meter-fill[data-complete="true"] {
+      background: var(--tertiary);
+    }
+
+    /* Controls bar: filters + reset */
+    .controls-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--background);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+
+    .btn-help {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-help:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .btn-help[aria-expanded="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .btn-reset[data-armed="true"] {
+      border-color: var(--error);
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Slide jump index */
+    .slide-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .slide-pill {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .slide-pill:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .slide-pill[data-state="ok"] {
+      background: var(--ok-container);
+      border-color: var(--ok-border);
+      color: var(--secondary);
+    }
+    .slide-pill[data-state="partial"] {
+      background: var(--warn-container);
+      color: var(--warn-text);
+    }
+
+    /* Slide section card */
+    .slides-stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .slide-card {
+      container-type: inline-size;
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .slide-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .slide-card[data-status="partial"] { border-left-color: var(--data-3); }
+    .slide-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .slide-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .slide-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 65ch;
+    }
+
+    .slide-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .slide-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .slide-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Reassurance chip */
+    .chip {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--ok-container);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warn-container);
+      color: var(--warn-text);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Hidden-by-default explanation drawer */
+    .explanation-drawer {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .explanation-drawer[hidden] {
+      display: none !important;
+    }
+
+    .explanation-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .explanation-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0;
+      color: var(--on-primary-container);
+    }
+
+    .explanation-body {
+      max-width: 65ch;
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    .explanation-body p {
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .explanation-body p:last-child {
+      margin-bottom: 0;
+    }
+    .explanation-body ul {
+      margin: var(--space-xs) 0 var(--space-sm) 0;
+      padding-left: 1.25rem;
+    }
+    .explanation-body li + li {
+      margin-top: var(--space-xs);
+    }
+
+    .circadian-mini {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-xs);
+    }
+
+    .circadian-caption {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    /* Two-question layout inside slide */
+    .activities-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    @container (min-width: 780px) {
+      .activities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+      }
+    }
+
+    .activity-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .activity-box[data-result="correct"] {
+      border-color: var(--ok-border);
+      background: color-mix(in srgb, var(--ok-container) 55%, var(--background));
+    }
+    .activity-box[data-result="incorrect"] {
+      border-color: var(--error-border);
+    }
+
+    .activity-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .activity-kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .activity-prompt {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1.03rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Multiple choice & checkbox options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .option-btn[aria-checked="true"],
+    .option-btn[data-selected="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .option-btn[data-grade="correct"] {
+      background: var(--ok-container);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+      box-shadow: inset 0 0 0 1px var(--tertiary);
+    }
+    .option-btn[data-grade="wrong"] {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+
+    .opt-marker {
+      flex-shrink: 0;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.78rem;
+      background: var(--background);
+      margin-top: 0.1rem;
+    }
+    .option-btn[data-selected="true"] .opt-marker {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .option-btn[data-grade="correct"] .opt-marker {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .option-btn[data-grade="wrong"] .opt-marker {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Classification / matching rows */
+    .classify-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .classify-row {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .classify-row[data-grade="correct"] {
+      border-color: var(--ok-border);
+      background: var(--ok-container);
+    }
+    .classify-row[data-grade="wrong"] {
+      border-color: var(--error-border);
+      background: var(--error-container);
+    }
+
+    .classify-text {
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+
+    .seg-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Inputs & selects (always-visible labels above) */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--on-surface);
+    }
+
+    .field-select,
+    .field-input {
+      min-height: 44px;
+      width: 100%;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      line-height: 1.4;
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+    .field-select:focus,
+    .field-input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+
+    /* Sequence ordering */
+    .order-row {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .order-row[data-grade="correct"] {
+      border-color: var(--ok-border);
+      background: var(--ok-container);
+    }
+    .order-row[data-grade="wrong"] {
+      border-color: var(--error-border);
+      background: var(--error-container);
+    }
+
+    .order-select-wrap {
+      min-width: 115px;
+    }
+
+    /* Feedback banner inside activity */
+    .activity-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .feedback-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border-left: var(--status-bar-width) solid var(--primary);
+      background: var(--background);
+      font-size: 0.925rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .feedback-banner[data-status="ok"] {
+      border-left-color: var(--tertiary);
+      background: var(--ok-container);
+      color: var(--secondary);
+    }
+    .feedback-banner[data-status="alert"] {
+      border-left-color: var(--error);
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .feedback-banner[data-status="warn"] {
+      border-left-color: var(--data-3);
+      background: var(--warn-container);
+      color: var(--warn-text);
+    }
+
+    /* Empty filter state */
+    .empty-state {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    /* Footer source attribution */
+    .source-footer {
+      padding: var(--space-md) 0 var(--space-xl) 0;
+      border-top: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .slide-card,
+      .controls-panel {
+        padding: var(--space-md);
+      }
+      .activity-box {
+        padding: var(--space-md);
+      }
+      .order-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+      <header class="hero-header">
+        <p class="kicker">Práctica activa · tiroides y suprarrenal.pptx</p>
+        <h1 class="title">Repaso de tiroides y glándulas suprarrenales</h1>
+        <p class="lede">Dos preguntas o actividades por cada diapositiva para consolidar los conceptos sin distracciones. Si necesitas consultar el contenido de una diapositiva, pulsa el botón de ayuda correspondiente.</p>
+      </header>
+
+      <section class="stats-grid" aria-label="Resumen de progreso">
+        <div class="status-card" id="card-progress">
+          <span class="stat-label">Actividades completadas</span>
+          <span class="stat-value" id="stat-completed">0 / 20</span>
+          <div class="meter-track" aria-hidden="true">
+            <div class="meter-target-band"></div>
+            <div class="meter-fill" id="progress-fill"></div>
+          </div>
+          <span class="stat-caption" id="stat-completed-cap">2 actividades por diapositiva</span>
+        </div>
+
+        <div class="status-card" id="card-score" data-status="ok">
+          <span class="stat-label">Aciertos verificados</span>
+          <span class="stat-value" id="stat-correct">0 / 20</span>
+          <span class="stat-caption" id="stat-correct-cap">Comprueba cada ejercicio para ver tu resultado</span>
+        </div>
+
+        <div class="status-card" id="card-helps">
+          <span class="stat-label">Explicaciones consultadas</span>
+          <span class="stat-value" id="stat-helps">0 / 10</span>
+          <span class="stat-caption">Ocultas por defecto; ábrelas solo bajo demanda</span>
+        </div>
+      </section>
+
+      <section class="controls-panel" aria-label="Filtros y acciones">
+        <div class="filter-group" id="filter-group" role="group" aria-label="Filtrar diapositivas">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" onclick="setFilter('all')">Todas (10)</button>
+          <button type="button" class="filter-btn" data-filter="tiroides" aria-pressed="false" onclick="setFilter('tiroides')">Tiroides</button>
+          <button type="button" class="filter-btn" data-filter="medula" aria-pressed="false" onclick="setFilter('medula')">Médula suprarrenal</button>
+          <button type="button" class="filter-btn" data-filter="cortisol" aria-pressed="false" onclick="setFilter('cortisol')">Corteza: Cortisol</button>
+          <button type="button" class="filter-btn" data-filter="aldosterona" aria-pressed="false" onclick="setFilter('aldosterona')">Corteza: Aldosterona</button>
+          <button type="button" class="filter-btn" data-filter="pending" aria-pressed="false" onclick="setFilter('pending')">Pendientes</button>
+        </div>
+        <div class="action-row">
+          <button type="button" class="btn-secondary btn-reset" id="btn-reset" data-armed="false" onclick="handleReset(this)">Reiniciar repaso</button>
+        </div>
+      </section>
+
+      <nav class="slide-nav" id="slide-nav" aria-label="Acceso rápido a diapositivas"></nav>
+
+      <section class="slides-stack" id="slides-container" aria-live="polite"></section>
+
+      <footer class="source-footer">
+        <span>Fuente del contenido: presentación «tiroides y suprarrenal.pptx» (fisiología endocrina aplicada a la danza).</span>
+        <span>Las explicaciones permanecen ocultas hasta que solicites ayuda en cada bloque.</span>
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const SLIDES = [
+      {
+        id: `slide-1`,
+        numberLabel: `Diapositivas 1–5`,
+        category: `tiroides`,
+        categoryLabel: `Tiroides`,
+        title: `Hormonas tiroideas (T3, T4) y regulación por TSH`,
+        explanationHtml: `
+          <p><strong>Nota sobre la presentación:</strong> las diapositivas iniciales de <em>Tiroides</em> contienen esquemas visuales; su marco conceptual se vincula directamente con los términos recogidos en las preguntas del archivo (<em>hormonas tiroideas</em>, <em>T3 y T4</em>, <em>TSH</em>).</p>
+          <ul>
+            <li>La <strong>TSH</strong> (hormona estimulante de la tiroides, producida en la hipófisis) regula la actividad de la glándula tiroides.</li>
+            <li>La tiroides sintetiza y libera principalmente las hormonas <strong>T3</strong> (triyodotironina) y <strong>T4</strong> (tiroxina).</li>
+            <li>Estas hormonas regulan el <strong>metabolismo basal</strong>, el ritmo al que las células obtienen energía y la producción de calor corporal.</li>
+          </ul>
+        `,
+        activities: [
+          {
+            id: `s1-a1`,
+            type: `match`,
+            label: `Actividad 1 · Identificación hormonal`,
+            prompt: `Relaciona cada elemento de la regulación tiroidea citado en la presentación con su función correcta:`,
+            rows: [
+              {
+                id: `r1`,
+                text: `TSH`,
+                options: [
+                  `Hormona hipofisaria que estimula a la tiroides`,
+                  `Hormonas tiroideas liberadas a la sangre`,
+                  `Catecolamina de respuesta inmediata`
+                ],
+                answer: `Hormona hipofisaria que estimula a la tiroides`
+              },
+              {
+                id: `r2`,
+                text: `T3 y T4`,
+                options: [
+                  `Hormona hipofisaria que estimula a la tiroides`,
+                  `Hormonas tiroideas liberadas a la sangre`,
+                  `Hormona renal del equilibrio del sodio`
+                ],
+                answer: `Hormonas tiroideas liberadas a la sangre`
+              }
+            ],
+            feedbackOk: `Correcto: la TSH hipofisaria estimula la glándula tiroides para que libere T3 y T4.`,
+            feedbackBad: `Revisa los papeles: la TSH actúa desde la hipófisis como señal estimulante, mientras que T3 y T4 son las hormonas secretadas por la tiroides.`
+          },
+          {
+            id: `s1-a2`,
+            type: `mcq`,
+            label: `Actividad 2 · Papel en el ensayo`,
+            prompt: `¿Por qué un nivel adecuado de hormonas tiroideas (T3 y T4) resulta clave para sostener un ensayo de danza?`,
+            options: [
+              `Porque regulan el metabolismo energético basal y la producción de calor corporal.`,
+              `Porque son las responsables de la reabsorción renal de sodio tras sudar.`,
+              `Porque se liberan en segundos desde la médula suprarrenal ante un salto.`,
+              `Porque inhiben por completo el ritmo circadiano del cortisol.`
+            ],
+            answerIndex: 0,
+            feedbackOk: `Exacto. T3 y T4 sostienen la tasa metabólica y la termorregulación necesarias para la energía y el tono diario.`,
+            feedbackBad: `No es esa función. La tiroides regula el metabolismo basal y el calor corporal; el sodio depende de la aldosterona y la respuesta en segundos corresponde a la médula suprarrenal.`
+          }
+        ]
+      },
+      {
+        id: `slide-2`,
+        numberLabel: `Diapositivas 6–11`,
+        category: `tiroides`,
+        categoryLabel: `Tiroides`,
+        title: `Déficit frente a exceso de hormonas tiroideas`,
+        explanationHtml: `
+          <p>En la presentación se plantea un caso práctico de ensayo para distinguir el <strong>déficit</strong> frente al <strong>exceso</strong> de hormonas tiroideas:</p>
+          <ul>
+            <li><strong>Déficit de hormonas tiroideas (hipotiroidismo):</strong> el metabolismo se enlentece, produciendo <em>intolerancia al frío, cansancio y sensación de lentitud</em>.</li>
+            <li><strong>Exceso de hormonas tiroideas (hipertiroidismo):</strong> ocurre el perfil contrario — metabolismo acelerado, sensación de calor y activación aumentada en reposo.</li>
+          </ul>
+        `,
+        activities: [
+          {
+            id: `s2-a1`,
+            type: `mcq`,
+            label: `Actividad 1 · Pregunta 1 de la presentación`,
+            prompt: `Durante un ensayo, una bailarina presenta intolerancia al frío, cansancio y sensación de lentitud. ¿Con qué alteración hormonal podrían relacionarse estos síntomas?`,
+            options: [
+              `A. Exceso de hormonas tiroideas.`,
+              `B. Déficit de hormonas tiroideas.`,
+              `C. Exceso de adrenalina.`,
+              `D. Exceso de aldosterona.`
+            ],
+            answerIndex: 1,
+            feedbackOk: `Correcto (B). La intolerancia al frío, el cansancio y la lentitud reflejan una caída de la actividad metabólica típica del déficit de hormonas tiroideas.`,
+            feedbackBad: `No coincide. El descenso de energía y la intolerancia al frío señalan un enlentecimiento metabólico por déficit de hormonas tiroideas (opción B).`
+          },
+          {
+            id: `s2-a2`,
+            type: `classify`,
+            label: `Actividad 2 · Discriminación clínica`,
+            prompt: `Clasifica cada manifestación según se asocie a un déficit o a un exceso de hormonas tiroideas:`,
+            categories: [`Déficit tiroideo`, `Exceso tiroideo`],
+            items: [
+              { id: `i1`, text: `Intolerancia al frío durante la clase`, answer: `Déficit tiroideo` },
+              { id: `i2`, text: `Sensación de lentitud y fatiga persistente`, answer: `Déficit tiroideo` },
+              { id: `i3`, text: `Metabolismo acelerado e intolerancia al calor`, answer: `Exceso tiroideo` },
+              { id: `i4`, text: `Frecuencia cardíaca elevada incluso en reposo`, answer: `Exceso tiroideo` }
+            ],
+            feedbackOk: `Bien clasificado: el déficit frena la producción de energía y calor, mientras que el exceso acelera el metabolismo y el ritmo basal.`,
+            feedbackBad: `Revisa algún signo: el frío y la lentitud corresponden a déficit; la aceleración metabólica y la intolerancia al calor, a exceso.`
+          }
+        ]
+      },
+      {
+        id: `slide-3`,
+        numberLabel: `Diapositiva 12`,
+        category: `medula`,
+        categoryLabel: `Suprarrenales · Estructura`,
+        title: `Glándulas suprarrenales: médula y corteza`,
+        explanationHtml: `
+          <p>Las <strong>glándulas suprarrenales</strong> se dividen en dos regiones con hormonas y tiempos de acción distintos:</p>
+          <ul>
+            <li><strong>Médula interna:</strong> conectada al sistema nervioso simpático; libera <strong>adrenalina y noradrenalina</strong> (catecolaminas) para una respuesta inmediata.</li>
+            <li><strong>Corteza externa:</strong> produce hormonas esteroideas como el <strong>cortisol</strong> (metabolismo y adaptación al estrés) y la <strong>aldosterona</strong> (equilibrio de sodio y volumen sanguíneo).</li>
+          </ul>
+        `,
+        activities: [
+          {
+            id: `s3-a1`,
+            type: `classify`,
+            label: `Actividad 1 · Mapa anatómico-hormonal`,
+            prompt: `Asigna cada hormona suprarrenal a la capa de la glándula donde se produce:`,
+            categories: [`Médula interna`, `Corteza externa`],
+            items: [
+              { id: `i1`, text: `Adrenalina`, answer: `Médula interna` },
+              { id: `i2`, text: `Noradrenalina`, answer: `Médula interna` },
+              { id: `i3`, text: `Cortisol`, answer: `Corteza externa` },
+              { id: `i4`, text: `Aldosterona`, answer: `Corteza externa` }
+            ],
+            feedbackOk: `Correcto: la médula interna secreta catecolaminas (adrenalina y noradrenalina) y la corteza externa produce cortisol y aldosterona.`,
+            feedbackBad: `Revisa la ubicación: adrenalina y noradrenalina proceden de la médula; cortisol y aldosterona pertenecen a la corteza suprarrenal.`
+          },
+          {
+            id: `s3-a2`,
+            type: `tf`,
+            label: `Actividad 2 · Verdadero o falso`,
+            prompt: `Valora la siguiente afirmación: «La médula y la corteza suprarrenal actúan exactamente con la misma rapidez y duración ante una exigencia física.»`,
+            answer: `Falso`,
+            feedbackOk: `Correcto, es falso. La médula produce una respuesta rápida y transitoria (minutos), mientras que las hormonas de la corteza tienen efectos más lentos y duraderos.`,
+            feedbackBad: `Cuidado: la afirmación es falsa. La médula responde en segundos/minutos; la corteza sostiene respuestas más lentas y prolongadas.`
+          }
+        ]
+      },
+      {
+        id: `slide-4`,
+        numberLabel: `Diapositiva 13`,
+        category: `medula`,
+        categoryLabel: `Médula suprarrenal`,
+        title: `Catecolaminas: respuesta de lucha o huida`,
+        explanationHtml: `
+          <p>La <strong>médula suprarrenal</strong> libera hormonas a la sangre en respuesta a la activación del <strong>sistema nervioso simpático</strong>.</p>
+          <ul>
+            <li><strong>¿Cuándo se liberan?</strong> Durante el ejercicio físico; ante peligro, miedo o estrés; y en situaciones de excitación emocional.</li>
+            <li><strong>¿Qué efectos tienen?</strong> Aumentan la frecuencia y fuerza de contracción cardíaca, elevan la presión arterial, dilatan los bronquios (sobre todo la adrenalina) y aumentan la disponibilidad de glucosa y ácidos grasos.</li>
+            <li><strong>Duración:</strong> respuesta <strong>rápida y transitoria (minutos)</strong>.</li>
+          </ul>
+        `,
+        activities: [
+          {
+            id: `s4-a1`,
+            type: `mcq`,
+            label: `Actividad 1 · Pregunta 2 de la presentación`,
+            prompt: `¿Qué hormonas libera la médula suprarrenal cuando se activa el sistema nervioso simpático?`,
+            options: [
+              `Cortisol y aldosterona.`,
+              `T3 y T4.`,
+              `Adrenalina y noradrenalina.`,
+              `TSH y ACTH.`
+            ],
+            answerIndex: 2,
+            feedbackOk: `Correcto. La activación simpática induce la liberación sanguínea de adrenalina y noradrenalina desde la médula interna.`,
+            feedbackBad: `No es correcto. El sistema nervioso simpático activa la médula suprarrenal para liberar adrenalina y noradrenalina.`
+          },
+          {
+            id: `s4-a2`,
+            type: `multi`,
+            label: `Actividad 2 · Efectos fisiológicos`,
+            prompt: `Marca todas las opciones que describen efectos reales de las catecolaminas en la respuesta de lucha o huida:`,
+            options: [
+              `Aumentan la frecuencia y la fuerza de contracción cardíaca.`,
+              `Favorecen la dilatación de los bronquios (principalmente la adrenalina).`,
+              `Reducen la disponibilidad de glucosa para ahorrar energía.`,
+              `Aumentan la disponibilidad de glucosa y ácidos grasos en sangre.`,
+              `Generan una respuesta rápida y transitoria de minutos.`
+            ],
+            correctIndices: [0, 1, 3, 4],
+            feedbackOk: `Muy bien: las catecolaminas preparan corazón, presión arterial, bronquios y sustratos energéticos en cuestión de minutos.`,
+            feedbackBad: `Revisa tu selección: las catecolaminas aumentan la glucosa y ácidos grasos (no los reducen), aceleran el corazón, dilatan bronquios y actúan de forma rápida y transitoria.`
+          }
+        ]
+      },
+      {
+        id: `slide-5`,
+        numberLabel: `Diapositiva 14`,
+        category: `medula`,
+        categoryLabel: `Médula suprarrenal`,
+        title: `Activación moderada frente a activación excesiva`,
+        explanationHtml: `
+          <p>En el rendimiento escénico y técnico no basta con «tener mucha adrenalina»; el nivel de activación marca la diferencia:</p>
+          <ul>
+            <li><strong>Activación moderada:</strong> favorece la atención y el estado de alerta, la velocidad de reacción y la preparación para el esfuerzo físico.</li>
+            <li><strong>Activación excesiva:</strong> dificulta la precisión de los movimientos, el control motor fino (temblor), la concentración y la ejecución de secuencias complejas.</li>
+            <li><strong>Matiz clave:</strong> estos efectos dependen del conjunto de respuestas fisiológicas y psicológicas del organismo, no solo de las catecolaminas.</li>
+          </ul>
+        `,
+        activities: [
+          {
+            id: `s5-a1`,
+            type: `classify`,
+            label: `Actividad 1 · Efecto sobre la técnica`,
+            prompt: `Clasifica cada consecuencia en el ensayo según corresponda a un nivel moderado o a una activación excesiva:`,
+            categories: [`Activación moderada`, `Activación excesiva`],
+            items: [
+              { id: `i1`, text: `Mejora la atención y el estado de alerta`, answer: `Activación moderada` },
+              { id: `i2`, text: `Aumenta la velocidad de reacción`, answer: `Activación moderada` },
+              { id: `i3`, text: `Aparece temblor y cae el control motor fino`, answer: `Activación excesiva` },
+              { id: `i4`, text: `Se dificulta ejecutar secuencias complejas`, answer: `Activación excesiva` }
+            ],
+            feedbackOk: `Exacto. La activación moderada optimiza alerta y reacción; el exceso compromete precisión, control fino y secuencias complejas.`,
+            feedbackBad: `Comprueba el contraste: el exceso entorpece el control fino, la concentración y las secuencias complejas, mientras que un nivel moderado prepara y enfoca.`
+          },
+          {
+            id: `s5-a2`,
+            type: `mcq`,
+            label: `Actividad 2 · Enfoque integral`,
+            prompt: `Si una intérprete sufre pérdida de precisión y dificultad para concentrarse antes de una variación compleja, ¿qué matiz señala la presentación sobre el origen de estos efectos?`,
+            options: [
+              `Que dependen únicamente de la cantidad exacta de noradrenalina en el músculo.`,
+              `Que responden al conjunto de respuestas fisiológicas y psicológicas del organismo ante la activación.`,
+              `Que se deben exclusivamente a un déficit agudo de aldosterona.`,
+              `Que la activación moderada siempre produce temblor en los giros.`
+            ],
+            answerIndex: 1,
+            feedbackOk: `Correcto. La presentación subraya que el rendimiento resulta de la interacción de respuestas fisiológicas y psicológicas, no solo de las catecolaminas aisladas.`,
+            feedbackBad: `Revisa ese matiz: los efectos sobre la precisión y la concentración derivan del conjunto de respuestas fisiológicas y psicológicas ante la activación.`
+          }
+        ]
+      },
+      {
+        id: `slide-6`,
+        numberLabel: `Diapositiva 15`,
+        category: `cortisol`,
+        categoryLabel: `Corteza · Cortisol`,
+        title: `Cortisol y eje hipotálamo-hipófisis-suprarrenal`,
+        explanationHtml: `
+          <p>La <strong>corteza suprarrenal</strong> produce <strong>cortisol</strong>, una hormona esencial en la regulación del metabolismo y en la adaptación al estrés.</p>
+          <ul>
+            <li>Su secreción está regulada principalmente por el <strong>eje hipotálamo-hipófisis-suprarrenal (HHA)</strong>.</li>
+            <li>Secuencia del eje: el <strong>hipotálamo</strong> libera <strong>CRH</strong> → la <strong>hipófisis</strong> secreta <strong>ACTH</strong> → la <strong>corteza suprarrenal</strong> produce <strong>cortisol</strong>.</li>
+          </ul>
+        `,
+        activities: [
+          {
+            id: `s6-a1`,
+            type: `order`,
+            label: `Actividad 1 · Ordena el eje HHA`,
+            prompt: `Ordena del 1 al 3 la cascada hormonal que regula la secreción de cortisol:`,
+            steps: [
+              { id: `step-1`, text: `La corteza suprarrenal libera cortisol a la sangre.`, answer: `3` },
+              { id: `step-2`, text: `El hipotálamo libera CRH.`, answer: `1` },
+              { id: `step-3`, text: `La hipófisis responde secretando ACTH.`, answer: `2` }
+            ],
+            feedbackOk: `Secuencia perfecta: Hipotálamo (CRH) → Hipófisis (ACTH) → Corteza suprarrenal (Cortisol).`,
+            feedbackBad: `El orden correcto sigue el eje de arriba abajo: 1.º hipotálamo (CRH), 2.º hipófisis (ACTH) y 3.º corteza suprarrenal (cortisol).`
+          },
+          {
+            id: `s6-a2`,
+            type: `mcq`,
+            label: `Actividad 2 · Síntesis y función global`,
+            prompt: `¿Dónde se produce el cortisol y en qué dos grandes ámbitos participa principalmente?`,
+            options: [
+              `En la médula suprarrenal; participa en la dilatación bronquial inmediata.`,
+              `En la corteza suprarrenal; participa en la regulación del metabolismo y la adaptación al estrés.`,
+              `En la tiroides; participa en la absorción renal de sodio.`,
+              `En la hipófisis; participa únicamente en la contracción cardíaca.`
+            ],
+            answerIndex: 1,
+            feedbackOk: `Correcto. El cortisol se produce en la corteza suprarrenal y regula el metabolismo y la adaptación al estrés.`,
+            feedbackBad: `No es esa opción: el cortisol procede de la corteza suprarrenal y actúa sobre el metabolismo y la adaptación al estrés.`
+          }
+        ]
+      },
+      {
+        id: `slide-7`,
+        numberLabel: `Diapositiva 16`,
+        category: `cortisol`,
+        categoryLabel: `Corteza · Cortisol`,
+        title: `Estímulos de liberación y ritmo circadiano`,
+        explanationHtml: `
+          <p><strong>¿Cuándo aumenta la liberación de cortisol?</strong></p>
+          <ul>
+            <li>Durante el ejercicio físico intenso o prolongado.</li>
+            <li>Ante situaciones de estrés físico o psicológico.</li>
+            <li>En situaciones de hipoglucemia.</li>
+            <li>Durante enfermedades o lesiones.</li>
+          </ul>
+          <p><strong>Ritmo circadiano:</strong> en una persona con sueño nocturno habitual, el cortisol alcanza su nivel máximo <strong>por la mañana, alrededor del despertar</strong>, y desciende progresivamente hacia la noche.</p>
+          <div class="circadian-mini">
+            <p class="circadian-caption">Perfil orientativo del ritmo circadiano del cortisol (sueño nocturno habitual)</p>
+            <svg viewBox="0 0 320 96" width="100%" height="96" role="img" aria-label="Curva esquemática del cortisol con pico al despertar por la mañana y mínimos nocturnos">
+              <line x1="20" y1="76" x2="300" y2="76" stroke="var(--outline-variant)" stroke-width="1" />
+              <line x1="20" y1="45" x2="300" y2="45" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+              <path d="M 20 68 C 48 64, 62 20, 86 18 C 118 16, 155 48, 210 58 C 250 65, 278 68, 300 68" fill="none" stroke="var(--data-1)" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="86" cy="18" r="4" fill="var(--data-2)" />
+              <text x="86" y="12" text-anchor="middle" font-family="Figtree, sans-serif" font-size="9" font-weight="700" fill="var(--secondary)">Pico al despertar</text>
+              <text x="28" y="89" font-family="Figtree, sans-serif" font-size="9" fill="var(--on-surface-variant)">00:00</text>
+              <text x="86" y="89" text-anchor="middle" font-family="Figtree, sans-serif" font-size="9" fill="var(--on-surface-variant)">Mañana</text>
+              <text x="190" y="89" text-anchor="middle" font-family="Figtree, sans-serif" font-size="9" fill="var(--on-surface-variant)">Tarde</text>
+              <text x="292" y="89" text-anchor="end" font-family="Figtree, sans-serif" font-size="9" fill="var(--on-surface-variant)">Noche</text>
+            </svg>
+          </div>
+        `,
+        activities: [
+          {
+            id: `s7-a1`,
+            type: `mcq`,
+            label: `Actividad 1 · Pregunta 3 de la presentación`,
+            prompt: `En una persona con un ritmo habitual de sueño nocturno, ¿cuándo suelen ser más elevados los niveles de cortisol?`,
+            options: [
+              `A. Alrededor de la medianoche.`,
+              `B. A última hora de la tarde.`,
+              `C. Durante las primeras horas de sueño.`,
+              `D. Por la mañana, alrededor del despertar.`
+            ],
+            answerIndex: 3,
+            feedbackOk: `Correcto (D). El ritmo circadiano eleva el cortisol por la mañana alrededor del despertar para activar el organismo al iniciar el día.`,
+            feedbackBad: `Incorrecto. En un patrón de sueño nocturno habitual, el pico máximo de cortisol ocurre por la mañana, alrededor del despertar (opción D).`
+          },
+          {
+            id: `s7-a2`,
+            type: `mcq`,
+            label: `Actividad 2 · Disparadores fisiológicos`,
+            prompt: `¿Cuál de las siguientes situaciones NO aparece entre las causas que aumentan la liberación de cortisol en la presentación?`,
+            options: [
+              `Ejercicio físico intenso o prolongado.`,
+              `Situaciones de hipoglucemia.`,
+              `Enfermedades o lesiones.`,
+              `Reposo nocturno profundo sin estrés ni hipoglucemia.`
+            ],
+            answerIndex: 3,
+            feedbackOk: `Bien detectado. El ejercicio intenso/prolongado, el estrés físico o psicológico, la hipoglucemia y las enfermedades o lesiones sí elevan el cortisol.`,
+            feedbackBad: `Fíjate bien: la hipoglucemia, las lesiones y el ejercicio intenso sí disparan el cortisol; el reposo nocturno profundo es precisamente el momento de niveles más bajos.`
+          }
+        ]
+      },
+      {
+        id: `slide-8`,
+        numberLabel: `Diapositiva 17`,
+        category: `cortisol`,
+        categoryLabel: `Corteza · Cortisol`,
+        title: `Retroalimentación negativa y funciones del cortisol`,
+        explanationHtml: `
+          <p><strong>Retroalimentación negativa:</strong> cuando el cortisol se eleva en sangre, frena al hipotálamo y a la hipófisis, <strong>reduciendo la liberación de CRH y ACTH</strong> para evitar una sobreproducción continua.</p>
+          <p><strong>Cuatro funciones principales del cortisol:</strong></p>
+          <ul>
+            <li><strong>Energía:</strong> mantiene la disponibilidad de glucosa y moviliza las reservas energéticas.</li>
+            <li><strong>Inflamación:</strong> regula el sistema inmunitario y limita la inflamación excesiva.</li>
+            <li><strong>Presión arterial:</strong> contribuye a mantenerla.</li>
+            <li><strong>Adaptación al estrés:</strong> ayuda a afrontar situaciones de elevada demanda física o emocional.</li>
+          </ul>
+          <p>A diferencia de la adrenalina, sus efectos son <strong>más lentos y duraderos</strong>.</p>
+        `,
+        activities: [
+          {
+            id: `s8-a1`,
+            type: `mcq`,
+            label: `Actividad 1 · Pregunta 4 de la presentación`,
+            prompt: `¿Qué ocurre mediante la retroalimentación negativa del cortisol?`,
+            options: [
+              `Se reduce la liberación de CRH y ACTH.`,
+              `Se estimula la producción de hormonas tiroideas.`,
+              `Aumenta la liberación de ACTH.`,
+              `Se estimula la secreción de adrenalina.`
+            ],
+            answerIndex: 0,
+            feedbackOk: `Correcto. Al alcanzar niveles suficientes, el cortisol inhibe el eje reduciendo la liberación de CRH (hipotálamo) y ACTH (hipófisis).`,
+            feedbackBad: `Revisa el mecanismo: la retroalimentación negativa actúa como freno, reduciendo la liberación de CRH y ACTH.`
+          },
+          {
+            id: `s8-a2`,
+            type: `match`,
+            label: `Actividad 2 · Funciones y perfil temporal`,
+            prompt: `Empareja cada dimensión del cortisol con la descripción que figura en la diapositiva:`,
+            rows: [
+              {
+                id: `r1`,
+                text: `Energía`,
+                options: [
+                  `Mantiene la glucosa disponible y moviliza reservas`,
+                  `Limita la inflamación excesiva`,
+                  `Efectos más lentos y duraderos que la adrenalina`
+                ],
+                answer: `Mantiene la glucosa disponible y moviliza reservas`
+              },
+              {
+                id: `r2`,
+                text: `Inflamación`,
+                options: [
+                  `Mantiene la glucosa disponible y moviliza reservas`,
+                  `Regula el sistema inmunitario y limita la inflamación excesiva`,
+                  `Aumenta la pérdida de sodio por el sudor`
+                ],
+                answer: `Regula el sistema inmunitario y limita la inflamación excesiva`
+              },
+              {
+                id: `r3`,
+                text: `Presión arterial`,
+                options: [
+                  `Contribuye a mantenerla`,
+                  `La reduce bruscamente en segundos`,
+                  `La sustituye por TSH`
+                ],
+                answer: `Contribuye a mantenerla`
+              },
+              {
+                id: `r4`,
+                text: `Diferencia frente a la adrenalina`,
+                options: [
+                  `Efectos más rápidos y de pocos segundos`,
+                  `Efectos generalmente más lentos y duraderos`,
+                  `Se libera solo en la médula suprarrenal`
+                ],
+                answer: `Efectos generalmente más lentos y duraderos`
+              }
+            ],
+            feedbackOk: `Excelente. Has integrado las funciones del cortisol (energía, inflamación, presión arterial y adaptación) y su cinética más lenta y duradera.`,
+            feedbackBad: `Algún emparejamiento no coincide. Recuerda: energía = glucosa/reservas; inflamación = regulación inmunitaria; presión arterial = mantenimiento; frente a adrenalina = efectos más lentos y duraderos.`
+          }
+        ]
+      },
+      {
+        id: `slide-9`,
+        numberLabel: `Diapositiva 18`,
+        category: `cortisol`,
+        categoryLabel: `Cortisol · Recuperación`,
+        title: `Cortisol agudo frente a crónico y pausas de descanso`,
+        explanationHtml: `
+          <p><strong>Para recordar:</strong> <em>Cortisol agudo = energía. Cortisol crónico = desgaste.</em></p>
+          <p>Una subida puntual ayuda a responder a una demanda exigente, pero mantener la activación de forma crónica sin recuperación genera desgaste físico y mental. Por ello la diapositiva invita a identificar:</p>
+          <ul>
+            <li>¿En qué momento del día desconectas realmente de tus obligaciones?</li>
+            <li>¿Qué pequeña pausa puedes incorporar a tu rutina diaria?</li>
+          </ul>
+        `,
+        activities: [
+          {
+            id: `s9-a1`,
+            type: `match`,
+            label: `Actividad 1 · Agudo frente a crónico`,
+            prompt: `Aplica la regla «Cortisol agudo = energía. Cortisol crónico = desgaste» a estos dos escenarios:`,
+            rows: [
+              {
+                id: `r1`,
+                text: `Escenario A: Subida puntual durante un ensayo intenso que moviliza energía para rendir`,
+                options: [
+                  `Cortisol agudo (energía)`,
+                  `Cortisol crónico (desgaste)`
+                ],
+                answer: `Cortisol agudo (energía)`
+              },
+              {
+                id: `r2`,
+                text: `Escenario B: Semanas continuas de exigencia elevada sin pausas ni desconexión real`,
+                options: [
+                  `Cortisol agudo (energía)`,
+                  `Cortisol crónico (desgaste)`
+                ],
+                answer: `Cortisol crónico (desgaste)`
+              }
+            ],
+            feedbackOk: `Correcto: la respuesta aguda aporta energía adaptativa; la exposición sostenida sin recuperación conduce al desgaste.`,
+            feedbackBad: `Recuerda la síntesis de la diapositiva: el cortisol agudo aporta energía puntual, mientras que el cortisol crónico produce desgaste.`
+          },
+          {
+            id: `s9-a2`,
+            type: `planner`,
+            label: `Actividad 2 · Diseño de pausa diaria`,
+            prompt: `Responde a las dos preguntas prácticas de la diapositiva definiendo una pausa realista en tu jornada:`,
+            moments: [
+              `Al salir del ensayo o clase`,
+              `A media tarde entre bloques`,
+              `Por la noche antes de dormir`
+            ],
+            pauses: [
+              `10 minutos de respiración y silencio sin pantallas`,
+              `Estiramiento suave y descarga muscular tranquila`,
+              `Caminar al aire libre sin revisar mensajes`
+            ],
+            feedbackOk: `Pausa registrada. Incorporar un momento real de desconexión diaria ayuda a cerrar el ciclo de activación y prevenir el desgaste por cortisol crónico.`
+          }
+        ]
+      },
+      {
+        id: `slide-10`,
+        numberLabel: `Diapositiva 19`,
+        category: `aldosterona`,
+        categoryLabel: `Corteza · Aldosterona`,
+        title: `Aldosterona e hidratación en el ensayo prolongado`,
+        explanationHtml: `
+          <p>La <strong>aldosterona</strong> (producida en la corteza suprarrenal) interviene cuando en un ensayo prolongado se pierden agua y sales por el sudor:</p>
+          <ul>
+            <li><strong>Mecanismo renal:</strong> aumenta la <strong>reabsorción renal de sodio</strong> (y con ello de agua), ayudando a mantener el <strong>volumen sanguíneo</strong>.</li>
+            <li><strong>Pauta práctica en danza:</strong> «Ten tu botella junto a la barra y bebe sorbos cada <strong>15–25 minutos</strong>».</li>
+            <li><strong>Para recordar:</strong> <em>Deshidratación leve = fuente extra de estrés hormonal</em>.</li>
+          </ul>
+        `,
+        activities: [
+          {
+            id: `s10-a1`,
+            type: `mcq`,
+            label: `Actividad 1 · Pregunta 5 de la presentación`,
+            prompt: `Durante un ensayo prolongado se pierde agua y sales a través del sudor. ¿Qué efecto de la aldosterona ayuda a mantener el volumen sanguíneo?`,
+            options: [
+              `A. Aumenta la eliminación de sodio por la orina.`,
+              `B. Disminuye la reabsorción renal de sodio.`,
+              `C. Aumenta la reabsorción renal de sodio.`,
+              `D. Aumenta la sudoración.`
+            ],
+            answerIndex: 2,
+            feedbackOk: `Correcto (C). Al aumentar la reabsorción renal de sodio, el riñón retiene agua y contribuye a sostener el volumen sanguíneo.`,
+            feedbackBad: `No es esa opción. Para conservar volumen sanguíneo cuando sudas, la aldosterona aumenta la reabsorción renal de sodio (opción C).`
+          },
+          {
+            id: `s10-a2`,
+            type: `hydration`,
+            label: `Actividad 2 · Simulador de pauta junto a la barra`,
+            prompt: `En un ensayo prolongado de 90 minutos, elige con qué frecuencia bebes sorbos de agua junto a la barra para comprobar el impacto hormonal:`,
+            intervals: [
+              { id: `opt-1`, label: `Sorbos cada 15–25 minutos`, intervalMin: 20, status: `ok` },
+              { id: `opt-2`, label: `Esperar cada 45–60 minutos`, intervalMin: 50, status: `warn` },
+              { id: `opt-3`, label: `Beber solo al terminar el ensayo`, intervalMin: 90, status: `alert` }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const appState = {
+      filter: `all`,
+      openExplanations: {},
+      answers: {},
+      checked: {},
+      plannerData: {}
+    };
+
+    function getAllActivityCount() {
+      let total = 0;
+      for (let i = 0; i < SLIDES.length; i++) {
+        total += SLIDES[i].activities.length;
+      }
+      return total;
+    }
+
+    function isActivityAnswered(act) {
+      const val = appState.answers[act.id];
+      if (act.type === `mcq` || act.type === `tf` || act.type === `hydration`) {
+        return val !== undefined && val !== null;
+      }
+      if (act.type === `multi`) {
+        return Array.isArray(val) && val.length > 0;
+      }
+      if (act.type === `classify`) {
+        return val && Object.keys(val).length === act.items.length;
+      }
+      if (act.type === `match`) {
+        return val && Object.keys(val).length === act.rows.length && act.rows.every(function (r) { return Boolean(val[r.id]); });
+      }
+      if (act.type === `order`) {
+        return val && Object.keys(val).length === act.steps.length && act.steps.every(function (s) { return Boolean(val[s.id]); });
+      }
+      if (act.type === `planner`) {
+        const p = appState.plannerData[act.id];
+        return Boolean(p && p.moment && p.pause);
+      }
+      return false;
+    }
+
+    function gradeActivity(act) {
+      const val = appState.answers[act.id];
+      if (act.type === `mcq`) {
+        return val === act.answerIndex;
+      }
+      if (act.type === `tf`) {
+        return val === act.answer;
+      }
+      if (act.type === `multi`) {
+        if (!Array.isArray(val)) return false;
+        const sortedA = val.slice().sort(function (a, b) { return a - b; });
+        const sortedB = act.correctIndices.slice().sort(function (a, b) { return a - b; });
+        if (sortedA.length !== sortedB.length) return false;
+        for (let i = 0; i < sortedA.length; i++) {
+          if (sortedA[i] !== sortedB[i]) return false;
+        }
+        return true;
+      }
+      if (act.type === `classify`) {
+        if (!val) return false;
+        return act.items.every(function (it) { return val[it.id] === it.answer; });
+      }
+      if (act.type === `match`) {
+        if (!val) return false;
+        return act.rows.every(function (r) { return val[r.id] === r.answer; });
+      }
+      if (act.type === `order`) {
+        if (!val) return false;
+        return act.steps.every(function (s) { return val[s.id] === s.answer; });
+      }
+      if (act.type === `planner`) {
+        const p = appState.plannerData[act.id];
+        return Boolean(p && p.moment && p.pause);
+      }
+      if (act.type === `hydration`) {
+        return val === `opt-1`;
+      }
+      return false;
+    }
+
+    function getSlideStatus(slide) {
+      let checkedCount = 0;
+      let correctCount = 0;
+      for (let i = 0; i < slide.activities.length; i++) {
+        const act = slide.activities[i];
+        if (appState.checked[act.id]) {
+          checkedCount++;
+          if (gradeActivity(act)) {
+            correctCount++;
+          }
+        }
+      }
+      if (checkedCount === 0) return `pending`;
+      if (checkedCount === slide.activities.length && correctCount === slide.activities.length) return `ok`;
+      if (checkedCount > 0 && correctCount === 0) return `alert`;
+      return `partial`;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            filter: appState.filter,
+            openExplanations: appState.openExplanations,
+            answers: appState.answers,
+            checked: appState.checked,
+            plannerData: appState.plannerData
+          });
+        } catch (err) {
+          /* Persistencia silenciosa si falla el canal del visor */
+        }
+      }
+    }
+
+    function setFilter(nextFilter) {
+      appState.filter = nextFilter;
+      const buttons = document.querySelectorAll(`.filter-btn`);
+      for (let i = 0; i < buttons.length; i++) {
+        const btn = buttons[i];
+        const isMatch = btn.getAttribute(`data-filter`) === nextFilter;
+        btn.setAttribute(`aria-pressed`, isMatch ? `true` : `false`);
+      }
+      renderSlides();
+      persistState();
+    }
+
+    function toggleExplanation(slideId) {
+      appState.openExplanations[slideId] = !appState.openExplanations[slideId];
+      renderSlides();
+      updateStats();
+      persistState();
+    }
+
+    function selectMcq(actId, idx) {
+      appState.answers[actId] = idx;
+      appState.checked[actId] = false;
+      renderSlides();
+      updateStats();
+      persistState();
+    }
+
+    function toggleMulti(actId, idx) {
+      const current = Array.isArray(appState.answers[actId]) ? appState.answers[actId].slice() : [];
+      const pos = current.indexOf(idx);
+      if (pos >= 0) {
+        current.splice(pos, 1);
+      } else {
+        current.push(idx);
+      }
+      appState.answers[actId] = current;
+      appState.checked[actId] = false;
+      renderSlides();
+      updateStats();
+      persistState();
+    }
+
+    function selectTf(actId, choice) {
+      appState.answers[actId] = choice;
+      appState.checked[actId] = false;
+      renderSlides();
+      updateStats();
+      persistState();
+    }
+
+    function setClassify(actId, itemId, category) {
+      if (!appState.answers[actId] || typeof appState.answers[actId] !== `object`) {
+        appState.answers[actId] = {};
+      }
+      appState.answers[actId][itemId] = category;
+      appState.checked[actId] = false;
+      renderSlides();
+      updateStats();
+      persistState();
+    }
+
+    function setMatch(actId, rowId, value) {
+      if (!appState.answers[actId] || typeof appState.answers[actId] !== `object`) {
+        appState.answers[actId] = {};
+      }
+      appState.answers[actId][rowId] = value;
+      appState.checked[actId] = false;
+      renderSlides();
+      updateStats();
+      persistState();
+    }
+
+    function setOrder(actId, stepId, value) {
+      if (!appState.answers[actId] || typeof appState.answers[actId] !== `object`) {
+        appState.answers[actId] = {};
+      }
+      appState.answers[actId][stepId] = value;
+      appState.checked[actId] = false;
+      renderSlides();
+      updateStats();
+      persistState();
+    }
+
+    function setPlannerField(actId, field, value) {
+      if (!appState.plannerData[actId] || typeof appState.plannerData[actId] !== `object`) {
+        appState.plannerData[actId] = { moment: ``, pause: ``, note: `` };
+      }
+      appState.plannerData[actId][field] = value;
+      appState.checked[actId] = false;
+      updateStats();
+      persistState();
+    }
+
+    function selectHydration(actId, optionId) {
+      appState.answers[actId] = optionId;
+      appState.checked[actId] = true;
+      renderSlides();
+      updateStats();
+      persistState();
+    }
+
+    function checkActivity(actId) {
+      appState.checked[actId] = true;
+      renderSlides();
+      updateStats();
+      persistState();
+    }
+
+    function jumpToSlide(slideId) {
+      if (appState.filter !== `all`) {
+        setFilter(`all`);
+      }
+      const target = document.getElementById(slideId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.getAttribute(`data-armed`) !== `true`) {
+        btn.setAttribute(`data-armed`, `true`);
+        btn.textContent = `Pulsa otra vez para reiniciar`;
+        return;
+      }
+      btn.setAttribute(`data-armed`, `false`);
+      btn.textContent = `Reiniciar repaso`;
+      appState.answers = {};
+      appState.checked = {};
+      appState.openExplanations = {};
+      appState.plannerData = {};
+      setFilter(`all`);
+      updateStats();
+      persistState();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function buildHelpIcon(isOpen) {
+      if (isOpen) {
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
+      }
+      return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>`;
+    }
+
+    function renderActivityHtml(act) {
+      const isChecked = Boolean(appState.checked[act.id]);
+      const answered = isActivityAnswered(act);
+      const isCorrect = isChecked && gradeActivity(act);
+      let boxState = ``;
+      if (isChecked) {
+        boxState = isCorrect ? `correct` : `incorrect`;
+      }
+
+      let statusChip = `<span class="chip" data-status="info">Pendiente</span>`;
+      if (isChecked && isCorrect) {
+        statusChip = `<span class="chip" data-status="ok">Correcto</span>`;
+      } else if (isChecked && !isCorrect) {
+        statusChip = `<span class="chip" data-status="alert">Revisar</span>`;
+      } else if (answered) {
+        statusChip = `<span class="chip" data-status="warn">Listo para comprobar</span>`;
+      }
+
+      let bodyHtml = ``;
+      let footerHtml = ``;
+      let feedbackHtml = ``;
+
+      if (act.type === `mcq`) {
+        const selected = appState.answers[act.id];
+        const letters = [`A`, `B`, `C`, `D`];
+        bodyHtml = `<div class="options-list" role="radiogroup" aria-label="${escapeHtml(act.label)}">`;
+        for (let i = 0; i < act.options.length; i++) {
+          const isSel = selected === i;
+          let gradeAttr = ``;
+          if (isChecked) {
+            if (i === act.answerIndex) gradeAttr = `data-grade="correct"`;
+            else if (isSel && i !== act.answerIndex) gradeAttr = `data-grade="wrong"`;
+          }
+          bodyHtml += `
+            <button type="button" class="option-btn" role="radio" aria-checked="${isSel ? `true` : `false`}" data-selected="${isSel ? `true` : `false`}" ${gradeAttr} onclick="selectMcq('${act.id}', ${i})">
+              <span class="opt-marker">${letters[i]}</span>
+              <span>${escapeHtml(act.options[i])}</span>
+            </button>
+          `;
+        }
+        bodyHtml += `</div>`;
+        footerHtml = `
+          <div class="activity-footer">
+            <button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">Comprobar respuesta</button>
+          </div>
+        `;
+        if (isChecked) {
+          feedbackHtml = `<div class="feedback-banner" data-status="${isCorrect ? `ok` : `alert`}">${escapeHtml(isCorrect ? act.feedbackOk : act.feedbackBad)}</div>`;
+        }
+      } else if (act.type === `multi`) {
+        const selectedList = Array.isArray(appState.answers[act.id]) ? appState.answers[act.id] : [];
+        bodyHtml = `<div class="options-list" role="group" aria-label="${escapeHtml(act.label)}">`;
+        for (let i = 0; i < act.options.length; i++) {
+          const isSel = selectedList.indexOf(i) >= 0;
+          const isTarget = act.correctIndices.indexOf(i) >= 0;
+          let gradeAttr = ``;
+          if (isChecked) {
+            if (isSel && isTarget) gradeAttr = `data-grade="correct"`;
+            else if (isSel && !isTarget) gradeAttr = `data-grade="wrong"`;
+            else if (!isSel && isTarget) gradeAttr = `data-grade="correct"`;
+          }
+          bodyHtml += `
+            <button type="button" class="option-btn" role="checkbox" aria-checked="${isSel ? `true` : `false`}" data-selected="${isSel ? `true` : `false`}" ${gradeAttr} onclick="toggleMulti('${act.id}', ${i})">
+              <span class="opt-marker">${isSel ? `✓` : ``}</span>
+              <span>${escapeHtml(act.options[i])}</span>
+            </button>
+          `;
+        }
+        bodyHtml += `</div>`;
+        footerHtml = `
+          <div class="activity-footer">
+            <button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">Comprobar selección</button>
+          </div>
+        `;
+        if (isChecked) {
+          feedbackHtml = `<div class="feedback-banner" data-status="${isCorrect ? `ok` : `alert`}">${escapeHtml(isCorrect ? act.feedbackOk : act.feedbackBad)}</div>`;
+        }
+      } else if (act.type === `tf`) {
+        const selected = appState.answers[act.id];
+        const opts = [`Verdadero`, `Falso`];
+        bodyHtml = `<div class="seg-row" role="radiogroup" aria-label="${escapeHtml(act.label)}">`;
+        for (let i = 0; i < opts.length; i++) {
+          const opt = opts[i];
+          const isSel = selected === opt;
+          bodyHtml += `
+            <button type="button" class="seg-btn" aria-pressed="${isSel ? `true` : `false`}" onclick="selectTf('${act.id}', '${opt}')">${opt}</button>
+          `;
+        }
+        bodyHtml += `</div>`;
+        footerHtml = `
+          <div class="activity-footer">
+            <button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">Comprobar</button>
+          </div>
+        `;
+        if (isChecked) {
+          feedbackHtml = `<div class="feedback-banner" data-status="${isCorrect ? `ok` : `alert`}">${escapeHtml(isCorrect ? act.feedbackOk : act.feedbackBad)}</div>`;
+        }
+      } else if (act.type === `classify`) {
+        const map = appState.answers[act.id] || {};
+        bodyHtml = `<div class="classify-list">`;
+        for (let i = 0; i < act.items.length; i++) {
+          const item = act.items[i];
+          const chosen = map[item.id] || ``;
+          let rowGrade = ``;
+          if (isChecked) {
+            rowGrade = chosen === item.answer ? `data-grade="correct"` : `data-grade="wrong"`;
+          }
+          bodyHtml += `<div class="classify-row" ${rowGrade}><span class="classify-text">${escapeHtml(item.text)}</span><div class="seg-row">`;
+          for (let c = 0; c < act.categories.length; c++) {
+            const cat = act.categories[c];
+            const isSel = chosen === cat;
+            bodyHtml += `<button type="button" class="seg-btn" aria-pressed="${isSel ? `true` : `false`}" onclick="setClassify('${act.id}', '${item.id}', '${escapeHtml(cat)}')">${escapeHtml(cat)}</button>`;
+          }
+          bodyHtml += `</div></div>`;
+        }
+        bodyHtml += `</div>`;
+        footerHtml = `
+          <div class="activity-footer">
+            <button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">Comprobar clasificación</button>
+          </div>
+        `;
+        if (isChecked) {
+          feedbackHtml = `<div class="feedback-banner" data-status="${isCorrect ? `ok` : `alert`}">${escapeHtml(isCorrect ? act.feedbackOk : act.feedbackBad)}</div>`;
+        }
+      } else if (act.type === `match`) {
+        const map = appState.answers[act.id] || {};
+        bodyHtml = `<div class="classify-list">`;
+        for (let i = 0; i < act.rows.length; i++) {
+          const row = act.rows[i];
+          const chosen = map[row.id] || ``;
+          const selectId = `${act.id}-${row.id}`;
+          let rowGrade = ``;
+          if (isChecked) {
+            rowGrade = chosen === row.answer ? `data-grade="correct"` : `data-grade="wrong"`;
+          }
+          bodyHtml += `
+            <div class="classify-row" ${rowGrade}>
+              <div class="field-group">
+                <label class="field-label" for="${selectId}">${escapeHtml(row.text)}</label>
+                <select class="field-select" id="${selectId}" onchange="setMatch('${act.id}', '${row.id}', this.value)">
+                  <option value="">Selecciona una correspondencia…</option>
+                  ${row.options.map(function (opt) {
+                    return `<option value="${escapeHtml(opt)}" ${chosen === opt ? `selected` : ``}>${escapeHtml(opt)}</option>`;
+                  }).join(``)}
+                </select>
+              </div>
+            </div>
+          `;
+        }
+        bodyHtml += `</div>`;
+        footerHtml = `
+          <div class="activity-footer">
+            <button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">Comprobar parejas</button>
+          </div>
+        `;
+        if (isChecked) {
+          feedbackHtml = `<div class="feedback-banner" data-status="${isCorrect ? `ok` : `alert`}">${escapeHtml(isCorrect ? act.feedbackOk : act.feedbackBad)}</div>`;
+        }
+      } else if (act.type === `order`) {
+        const map = appState.answers[act.id] || {};
+        bodyHtml = `<div class="classify-list">`;
+        for (let i = 0; i < act.steps.length; i++) {
+          const st = act.steps[i];
+          const chosen = map[st.id] || ``;
+          const selectId = `${act.id}-${st.id}`;
+          let rowGrade = ``;
+          if (isChecked) {
+            rowGrade = chosen === st.answer ? `data-grade="correct"` : `data-grade="wrong"`;
+          }
+          bodyHtml += `
+            <div class="order-row" ${rowGrade}>
+              <span class="classify-text">${escapeHtml(st.text)}</span>
+              <div class="field-group order-select-wrap">
+                <label class="field-label" for="${selectId}">Orden</label>
+                <select class="field-select" id="${selectId}" onchange="setOrder('${act.id}', '${st.id}', this.value)">
+                  <option value="">Paso…</option>
+                  <option value="1" ${chosen === `1` ? `selected` : ``}>1.º paso</option>
+                  <option value="2" ${chosen === `2` ? `selected` : ``}>2.º paso</option>
+                  <option value="3" ${chosen === `3` ? `selected` : ``}>3.º paso</option>
+                </select>
+              </div>
+            </div>
+          `;
+        }
+        bodyHtml += `</div>`;
+        footerHtml = `
+          <div class="activity-footer">
+            <button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">Comprobar orden</button>
+          </div>
+        `;
+        if (isChecked) {
+          feedbackHtml = `<div class="feedback-banner" data-status="${isCorrect ? `ok` : `alert`}">${escapeHtml(isCorrect ? act.feedbackOk : act.feedbackBad)}</div>`;
+        }
+      } else if (act.type === `planner`) {
+        const p = appState.plannerData[act.id] || { moment: ``, pause: ``, note: `` };
+        const momentId = `${act.id}-moment`;
+        const pauseId = `${act.id}-pause`;
+        const noteId = `${act.id}-note`;
+        bodyHtml = `
+          <div class="classify-list">
+            <div class="field-group">
+              <label class="field-label" for="${momentId}">Momento del día para desconectar</label>
+              <select class="field-select" id="${momentId}" onchange="setPlannerField('${act.id}', 'moment', this.value); renderSlides();">
+                <option value="">Elige un momento…</option>
+                ${act.moments.map(function (m) {
+                  return `<option value="${escapeHtml(m)}" ${p.moment === m ? `selected` : ``}>${escapeHtml(m)}</option>`;
+                }).join(``)}
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="${pauseId}">Pequeña pausa en tu rutina</label>
+              <select class="field-select" id="${pauseId}" onchange="setPlannerField('${act.id}', 'pause', this.value); renderSlides();">
+                <option value="">Elige una pausa breve…</option>
+                ${act.pauses.map(function (ps) {
+                  return `<option value="${escapeHtml(ps)}" ${p.pause === ps ? `selected` : ``}>${escapeHtml(ps)}</option>`;
+                }).join(``)}
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="${noteId}">Nota personal opcional (qué vas a hacer exactamente)</label>
+              <input type="text" class="field-input" id="${noteId}" value="${escapeHtml(p.note || ``)}" oninput="setPlannerField('${act.id}', 'note', this.value)" placeholder="Ejemplo: dejar el móvil en la mochila 10 min">
+            </div>
+          </div>
+        `;
+        footerHtml = `
+          <div class="activity-footer">
+            <button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">Registrar pausa</button>
+          </div>
+        `;
+        if (isChecked) {
+          feedbackHtml = `<div class="feedback-banner" data-status="ok">${escapeHtml(act.feedbackOk)} Plan: ${escapeHtml(p.moment)} — ${escapeHtml(p.pause)}.</div>`;
+        }
+      } else if (act.type === `hydration`) {
+        const chosenId = appState.answers[act.id];
+        let selectedInterval = null;
+        bodyHtml = `<div class="options-list" role="radiogroup" aria-label="${escapeHtml(act.label)}">`;
+        for (let i = 0; i < act.intervals.length; i++) {
+          const item = act.intervals[i];
+          const isSel = chosenId === item.id;
+          if (isSel) selectedInterval = item;
+          let gradeAttr = ``;
+          if (isSel) {
+            gradeAttr = item.status === `ok` ? `data-grade="correct"` : `data-grade="wrong"`;
+          }
+          bodyHtml += `
+            <button type="button" class="option-btn" role="radio" aria-checked="${isSel ? `true` : `false`}" data-selected="${isSel ? `true` : `false`}" ${gradeAttr} onclick="selectHydration('${act.id}', '${item.id}')">
+              <span class="opt-marker">${i + 1}</span>
+              <span>${escapeHtml(item.label)}</span>
+            </button>
+          `;
+        }
+        bodyHtml += `</div>`;
+        if (selectedInterval) {
+          const sips = Math.floor(90 / selectedInterval.intervalMin);
+          if (selectedInterval.status === `ok`) {
+            feedbackHtml = `<div class="feedback-banner" data-status="ok">Pauta óptima (~${sips} tomas en 90 min). Beber sorbos junto a la barra cada 15–25 minutos previene la deshidratación leve y evita una fuente extra de estrés hormonal.</div>`;
+          } else if (selectedInterval.status === `warn`) {
+            feedbackHtml = `<div class="feedback-banner" data-status="warn">Intervalo demasiado espaciado (~${sips} toma en 90 min). Puede aparecer deshidratación leve, que actúa como fuente extra de estrés hormonal.</div>`;
+          } else {
+            feedbackHtml = `<div class="feedback-banner" data-status="alert">Riesgo alto de deshidratación leve durante el ensayo: aumentas el estrés hormonal y sobrecargas la respuesta de aldosterona.</div>`;
+          }
+        }
+      }
+
+      return `
+        <article class="activity-box" data-result="${boxState}">
+          <div class="activity-top">
+            <span class="activity-kicker">${escapeHtml(act.label)}</span>
+            ${statusChip}
+          </div>
+          <p class="activity-prompt">${escapeHtml(act.prompt)}</p>
+          ${bodyHtml}
+          ${footerHtml}
+          ${feedbackHtml}
+        </article>
+      `;
+    }
+
+    function renderSlideNav() {
+      const nav = document.getElementById(`slide-nav`);
+      if (!nav) return;
+      let html = ``;
+      for (let i = 0; i < SLIDES.length; i++) {
+        const s = SLIDES[i];
+        const st = getSlideStatus(s);
+        html += `<button type="button" class="slide-pill" data-state="${st}" onclick="jumpToSlide('${s.id}')">${escapeHtml(s.numberLabel)}</button>`;
+      }
+      nav.innerHTML = html;
+    }
+
+    function renderSlides() {
+      const container = document.getElementById(`slides-container`);
+      if (!container) return;
+
+      const visibleSlides = SLIDES.filter(function (s) {
+        if (appState.filter === `all`) return true;
+        if (appState.filter === `pending`) return getSlideStatus(s) !== `ok`;
+        return s.category === appState.filter;
+      });
+
+      renderSlideNav();
+
+      if (visibleSlides.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h2 class="slide-heading">No quedan diapositivas pendientes</h2>
+            <p class="lede">Has completado correctamente todas las actividades de los bloques visibles.</p>
+            <button type="button" class="btn-primary" onclick="setFilter('all')">Mostrar todas las diapositivas</button>
+          </div>
+        `;
+        return;
+      }
+
+      let html = ``;
+      for (let i = 0; i < visibleSlides.length; i++) {
+        const s = visibleSlides[i];
+        const status = getSlideStatus(s);
+        const isHelpOpen = Boolean(appState.openExplanations[s.id]);
+        const expId = `exp-${s.id}`;
+        let chipText = `2 actividades`;
+        let chipStatus = `info`;
+        if (status === `ok`) {
+          chipText = `Dominada (2/2)`;
+          chipStatus = `ok`;
+        } else if (status === `partial`) {
+          chipText = `En progreso`;
+          chipStatus = `warn`;
+        } else if (status === `alert`) {
+          chipText = `Requiere repaso`;
+          chipStatus = `alert`;
+        }
+
+        html += `
+          <section class="slide-card" id="${s.id}" data-status="${status}">
+            <div class="slide-header">
+              <div class="slide-title-group">
+                <div class="slide-meta-row">
+                  <span class="kicker">${escapeHtml(s.numberLabel)} · ${escapeHtml(s.categoryLabel)}</span>
+                  <span class="chip" data-status="${chipStatus}">${chipText}</span>
+                </div>
+                <h2 class="slide-heading">${escapeHtml(s.title)}</h2>
+              </div>
+              <div class="slide-actions">
+                <button type="button" class="btn-help" aria-expanded="${isHelpOpen ? `true` : `false`}" aria-controls="${expId}" onclick="toggleExplanation('${s.id}')">
+                  ${buildHelpIcon(isHelpOpen)}
+                  <span>${isHelpOpen ? `Ocultar explicación` : `Necesito ayuda · Ver explicación`}</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="explanation-drawer" id="${expId}" ${isHelpOpen ? `` : `hidden`}>
+              <div class="explanation-header">
+                <h3 class="explanation-title">Explicación del contenido · ${escapeHtml(s.numberLabel)}</h3>
+                <button type="button" class="btn-secondary" onclick="toggleExplanation('${s.id}')">Ocultar explicación</button>
+              </div>
+              <div class="explanation-body">
+                ${s.explanationHtml}
+              </div>
+            </div>
+
+            <div class="activities-grid">
+              ${renderActivityHtml(s.activities[0])}
+              ${renderActivityHtml(s.activities[1])}
+            </div>
+          </section>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function updateStats() {
+      const total = getAllActivityCount();
+      let completed = 0;
+      let correct = 0;
+
+      for (let i = 0; i < SLIDES.length; i++) {
+        const s = SLIDES[i];
+        for (let j = 0; j < s.activities.length; j++) {
+          const act = s.activities[j];
+          if (appState.checked[act.id]) {
+            completed++;
+            if (gradeActivity(act)) {
+              correct++;
+            }
+          }
+        }
+      }
+
+      let helps = 0;
+      for (let i = 0; i < SLIDES.length; i++) {
+        if (appState.openExplanations[SLIDES[i].id]) helps++;
+      }
+
+      const statCompleted = document.getElementById(`stat-completed`);
+      const statCorrect = document.getElementById(`stat-correct`);
+      const statHelps = document.getElementById(`stat-helps`);
+      const progressFill = document.getElementById(`progress-fill`);
+      const statCorrectCap = document.getElementById(`stat-correct-cap`);
+      const cardProgress = document.getElementById(`card-progress`);
+
+      if (statCompleted) statCompleted.textContent = `${completed} / ${total}`;
+      if (statCorrect) statCorrect.textContent = `${correct} / ${total}`;
+      if (statHelps) statHelps.textContent = `${helps} / ${SLIDES.length}`;
+
+      if (progressFill) {
+        const pct = Math.round((completed / total) * 100);
+        progressFill.style.width = `${pct}%`;
+        progressFill.setAttribute(`data-complete`, completed === total ? `true` : `false`);
+      }
+
+      if (cardProgress) {
+        cardProgress.setAttribute(`data-status`, completed === total ? `ok` : `info`);
+      }
+
+      if (statCorrectCap) {
+        if (completed === 0) {
+          statCorrectCap.textContent = `Comprueba cada ejercicio para ver tu resultado`;
+          statCorrectCap.removeAttribute(`data-status`);
+        } else {
+          const acc = Math.round((correct / completed) * 100);
+          statCorrectCap.textContent = `Precisión actual: ${acc}% sobre lo comprobado`;
+          if (acc >= 75) statCorrectCap.setAttribute(`data-status`, `ok`);
+          else statCorrectCap.removeAttribute(`data-status`);
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.filter === `string`) appState.filter = saved.filter;
+            if (saved.openExplanations && typeof saved.openExplanations === `object`) appState.openExplanations = saved.openExplanations;
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (saved.checked && typeof saved.checked === `object`) appState.checked = saved.checked;
+            if (saved.plannerData && typeof saved.plannerData === `object`) appState.plannerData = saved.plannerData;
+          }
+        } catch (err) {
+          /* Inicia con estado vacío si no hay estado previo */
+        }
+      }
+
+      const buttons = document.querySelectorAll(`.filter-btn`);
+      for (let i = 0; i < buttons.length; i++) {
+        const btn = buttons[i];
+        btn.setAttribute(`aria-pressed`, btn.getAttribute(`data-filter`) === appState.filter ? `true` : `false`);
+      }
+
+      renderSlides();
+      updateStats();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
