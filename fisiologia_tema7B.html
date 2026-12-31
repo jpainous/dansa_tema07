@@ -10,22 +10,14 @@
   <style>
     :root {
       color-scheme: light;
-
-      /* Page and surfaces (Vitals) */
       --background: #ffffff;
       --surface-container-low: #f1f7f8;
       --surface-container: #e3f1f3;
       --surface-container-high: #d5e9ec;
-
-      /* Text */
       --on-surface: #1b2b33;
       --on-surface-variant: #46585f;
-
-      /* Rules */
       --outline: #7b9198;
       --outline-variant: #d5e3e5;
-
-      /* Accents */
       --primary: #0f7c8a;
       --primary-hover: #0b636f;
       --on-primary: #ffffff;
@@ -35,31 +27,21 @@
       --tertiary: #2e7d4f;
       --error: #b3261e;
       --on-error: #ffffff;
-
-      /* Data series */
       --data-1: #0f7c8a;
       --data-2: #2e7d4f;
       --data-3: #b86e00;
       --data-4: #5c5fb0;
       --data-context: #b8c7ca;
-
-      /* Fonts */
       --font-headline: 'Figtree', sans-serif;
       --font-body: 'Atkinson Hyperlegible', sans-serif;
       --font-label: 'Figtree', sans-serif;
-
-      /* Shape */
       --rounded: 0.625rem;
       --rounded-lg: 0.875rem;
       --rounded-full: 9999px;
-
-      /* Style effects */
       --top-bar: 6px solid var(--primary);
       --status-bar-width: 4px;
       --card-border: 1px solid var(--outline-variant);
       --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
-
-      /* Shared semantic & derived surface tokens */
       --positive: var(--tertiary);
       --warning: var(--data-3);
       --focus: var(--primary);
@@ -69,15 +51,11 @@
       --warn-text: #734400;
       --error-container: color-mix(in srgb, var(--error) 9%, var(--background));
       --error-border: color-mix(in srgb, var(--error) 35%, var(--background));
-
-      /* Type scale (Focused Tool) */
       --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
       --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
       --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
       --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
       --label-size: 0.75rem;
-
-      /* Spacing scale */
       --space-xs: 0.25rem;
       --space-sm: 0.5rem;
       --space-md: 1rem;
@@ -85,8 +63,6 @@
       --space-xl: 2.5rem;
       --space-2xl: 4rem;
       --space-3xl: 6rem;
-
-      /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
       --dur-micro: 120ms;
@@ -94,7 +70,6 @@
       --dur-long: 420ms;
     }
 
-    /* Base reset */
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       overflow-x: clip;
@@ -120,10 +95,7 @@
       outline-offset: 2px;
     }
 
-    .page-shell {
-      border-top: var(--top-bar);
-      min-height: 100vh;
-    }
+    .page-shell { border-top: var(--top-bar); min-height: 100vh; }
 
     .page-grid {
       display: grid;
@@ -136,7 +108,105 @@
     }
     .page-grid * { min-width: 0; }
 
-    /* Header & Title block */
+    .session-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .session-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .session-field label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .session-field input,
+    .session-field select {
+      min-height: 40px;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-body);
+    }
+
+    .session-field input:focus,
+    .session-field select:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+
+    .session-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      grid-column: 1 / -1;
+      align-items: center;
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+
+    .session-message {
+      font-size: 0.85rem;
+      color: var(--tertiary);
+      margin-left: auto;
+      font-family: var(--font-label);
+      font-weight: 600;
+    }
+
+    .session-message[data-status="alert"] { color: var(--error); }
+    .session-message[data-status="warn"] { color: var(--warn-text); }
+
+    .btn-mini {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--background);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-mini:hover { background: var(--primary-container); }
+    .btn-mini[data-variant="solid"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-mini[data-variant="solid"]:hover { background: var(--primary-hover); }
+    .btn-mini[data-variant="print"] {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .btn-mini[data-variant="print"]:hover {
+      background: var(--ok-container);
+    }
+    .btn-mini svg { width: 14px; height: 14px; }
+
     .hero-header {
       display: flex;
       flex-direction: column;
@@ -172,7 +242,6 @@
       margin: 0;
     }
 
-    /* Stats strip */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
@@ -218,7 +287,6 @@
     }
     .stat-caption[data-status="ok"] { color: var(--secondary); font-weight: 700; }
 
-    /* Progress meter with Vitals reference band */
     .meter-track {
       position: relative;
       height: 10px;
@@ -245,11 +313,8 @@
       border-radius: var(--rounded-full);
       transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-in-out);
     }
-    .meter-fill[data-complete="true"] {
-      background: var(--tertiary);
-    }
+    .meter-fill[data-complete="true"] { background: var(--tertiary); }
 
-    /* Controls bar: filters + reset */
     .controls-panel {
       background: var(--background);
       border: var(--card-border);
@@ -301,7 +366,6 @@
       gap: var(--space-sm);
     }
 
-    /* Buttons */
     .btn-primary {
       min-height: 44px;
       padding: var(--space-sm) var(--space-lg);
@@ -379,7 +443,6 @@
       color: var(--error);
     }
 
-    /* Slide jump index */
     .slide-nav {
       display: flex;
       flex-wrap: wrap;
@@ -417,7 +480,6 @@
       color: var(--warn-text);
     }
 
-    /* Slide section card */
     .slides-stack {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -482,7 +544,6 @@
       gap: var(--space-sm);
     }
 
-    /* Reassurance chip */
     .chip {
       font-family: var(--font-label);
       font-weight: 600;
@@ -509,7 +570,6 @@
       color: var(--error);
     }
 
-    /* Hidden-by-default explanation drawer */
     .explanation-drawer {
       background: var(--primary-container);
       border-left: var(--status-bar-width) solid var(--primary);
@@ -521,9 +581,7 @@
       gap: var(--space-sm);
       animation: fadeSlide var(--dur-short) var(--ease-out);
     }
-    .explanation-drawer[hidden] {
-      display: none !important;
-    }
+    .explanation-drawer[hidden] { display: none !important; }
 
     .explanation-header {
       display: flex;
@@ -546,19 +604,13 @@
       font-size: var(--body-size);
       line-height: 1.6;
     }
-    .explanation-body p {
-      margin: 0 0 var(--space-sm) 0;
-    }
-    .explanation-body p:last-child {
-      margin-bottom: 0;
-    }
+    .explanation-body p { margin: 0 0 var(--space-sm) 0; }
+    .explanation-body p:last-child { margin-bottom: 0; }
     .explanation-body ul {
       margin: var(--space-xs) 0 var(--space-sm) 0;
       padding-left: 1.25rem;
     }
-    .explanation-body li + li {
-      margin-top: var(--space-xs);
-    }
+    .explanation-body li + li { margin-top: var(--space-xs); }
 
     .circadian-mini {
       background: var(--background);
@@ -576,7 +628,6 @@
       margin: 0 0 var(--space-xs) 0;
     }
 
-    /* Two-question layout inside slide */
     .activities-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -633,7 +684,6 @@
       max-width: 65ch;
     }
 
-    /* Multiple choice & checkbox options */
     .options-list {
       display: flex;
       flex-direction: column;
@@ -710,7 +760,6 @@
       color: var(--on-error);
     }
 
-    /* Classification / matching rows */
     .classify-list {
       display: flex;
       flex-direction: column;
@@ -760,16 +809,13 @@
       cursor: pointer;
       transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
     }
-    .seg-btn:hover {
-      background: var(--surface-container-low);
-    }
+    .seg-btn:hover { background: var(--surface-container-low); }
     .seg-btn[aria-pressed="true"] {
       background: var(--primary);
       border-color: var(--primary);
       color: var(--on-primary);
     }
 
-    /* Inputs & selects (always-visible labels above) */
     .field-group {
       display: flex;
       flex-direction: column;
@@ -794,9 +840,7 @@
       padding: var(--space-xs) var(--space-md);
       line-height: 1.4;
     }
-    .field-select {
-      padding-right: var(--space-xl);
-    }
+    .field-select { padding-right: var(--space-xl); }
     .field-select:focus,
     .field-input:focus {
       border-color: var(--primary);
@@ -804,7 +848,6 @@
       box-shadow: 0 0 0 2px var(--primary-container);
     }
 
-    /* Sequence ordering */
     .order-row {
       background: var(--background);
       border: 1px solid var(--outline-variant);
@@ -824,11 +867,8 @@
       background: var(--error-container);
     }
 
-    .order-select-wrap {
-      min-width: 115px;
-    }
+    .order-select-wrap { min-width: 115px; }
 
-    /* Feedback banner inside activity */
     .activity-footer {
       display: flex;
       flex-wrap: wrap;
@@ -863,7 +903,6 @@
       color: var(--warn-text);
     }
 
-    /* Empty filter state */
     .empty-state {
       background: var(--background);
       border: var(--card-border);
@@ -876,7 +915,6 @@
       gap: var(--space-md);
     }
 
-    /* Footer source attribution */
     .source-footer {
       padding: var(--space-md) 0 var(--space-xl) 0;
       border-top: 1px solid var(--outline-variant);
@@ -901,14 +939,146 @@
     }
 
     @keyframes fadeSlide {
-      from {
-        opacity: 0;
-        transform: translateY(4px);
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fullscreen-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--background);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .fullscreen-overlay[hidden] { display: none !important; }
+
+    .fs-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+
+    .fs-progress {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.05em;
+    }
+
+    .fs-title {
+      flex: 1;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .fs-content {
+      flex: 1;
+      overflow: auto;
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      justify-content: center;
+    }
+
+    .fs-content > .activity-box {
+      max-width: 800px;
+      width: 100%;
+      background: var(--background);
+      border-left: var(--status-bar-width) solid var(--primary);
+      box-shadow: var(--card-lift);
+    }
+
+    .fs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .print-header {
+      display: none;
+      border-bottom: 3px solid var(--primary);
+      padding: var(--space-md) 0;
+      margin-bottom: var(--space-lg);
+    }
+
+    .print-header h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.5rem;
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .print-header .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-xs) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+    }
+
+    .print-header .meta-grid strong {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    @media print {
+      html, body {
+        background: white !important;
+        font-size: 11pt;
       }
-      to {
-        opacity: 1;
-        transform: translateY(0);
+      .page-shell { border-top: none; }
+      .page-grid {
+        padding: 0;
+        max-width: none;
       }
+      .no-print,
+      .session-panel,
+      .controls-panel,
+      .slide-nav,
+      .btn-help,
+      .action-row,
+      .source-footer,
+      .filter-group,
+      .stats-grid,
+      .slide-actions,
+      .activity-footer,
+      .hero-header,
+      .btn-reset { display: none !important; }
+
+      .print-header {
+        display: block !important;
+      }
+
+      .slide-card {
+        box-shadow: none;
+        border: 1px solid #999;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 20px;
+      }
+
+      .activity-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .explanation-drawer {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      a { text-decoration: none; color: inherit; }
+
+      @page { margin: 1.5cm; }
     }
 
     @media (max-width: 640px) {
@@ -917,15 +1087,12 @@
         gap: var(--space-md);
       }
       .slide-card,
-      .controls-panel {
-        padding: var(--space-md);
-      }
-      .activity-box {
-        padding: var(--space-md);
-      }
-      .order-row {
-        grid-template-columns: minmax(0, 1fr);
-      }
+      .controls-panel { padding: var(--space-md); }
+      .activity-box { padding: var(--space-md); }
+      .order-row { grid-template-columns: minmax(0, 1fr); }
+      .session-panel { grid-template-columns: 1fr; }
+      .fs-toolbar { padding: var(--space-sm); }
+      .fs-content { padding: var(--space-md); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -940,497 +1107,467 @@
 <body>
   <div class="page-shell">
     <main class="page-grid">
+
+      <section class="session-panel no-print" aria-label="Sesión del alumno">
+        <div class="session-field">
+          <label for="student-name" data-i18n="session.name">Nombre del alumno/a</label>
+          <input type="text" id="student-name" placeholder="Ej: María García" autocomplete="name">
+        </div>
+        <div class="session-field">
+          <label for="start-date" data-i18n="session.startDate">Fecha de inicio</label>
+          <input type="date" id="start-date">
+        </div>
+        <div class="session-field">
+          <label for="end-date" data-i18n="session.endDate">Fecha final</label>
+          <input type="date" id="end-date">
+        </div>
+        <div class="session-field">
+          <label for="language-selector" data-i18n="session.language">Idioma</label>
+          <select id="language-selector">
+            <option value="ca">Català</option>
+            <option value="es" selected>Castellano</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <div class="session-actions">
+          <button type="button" class="btn-mini" data-variant="solid" id="btn-save" onclick="saveSession()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span data-i18n="session.save">Guardar sesión</span>
+          </button>
+          <button type="button" class="btn-mini" id="btn-restore" onclick="restoreSession()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span data-i18n="session.restore">Recuperar sesión</span>
+          </button>
+          <button type="button" class="btn-mini" id="btn-export" onclick="exportSession()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="session.export">Exportar (.json)</span>
+          </button>
+          <button type="button" class="btn-mini" id="btn-import" onclick="document.getElementById('file-import').click()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span data-i18n="session.import">Importar</span>
+          </button>
+          <input type="file" id="file-import" accept=".json" style="display:none" onchange="importSession(event)">
+          <button type="button" class="btn-mini" data-variant="print" id="btn-print" onclick="printToPDF()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span data-i18n="session.print">Imprimir / PDF</span>
+          </button>
+          <span class="session-message" id="session-message" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="print-header" id="print-header">
+        <h1 data-i18n="print.title">Repaso de tiroides y glándulas suprarrenales</h1>
+        <div class="meta-grid">
+          <div><strong data-i18n="print.student">Alumno/a:</strong> <span id="print-student"></span></div>
+          <div><strong data-i18n="print.start">Inicio:</strong> <span id="print-start"></span></div>
+          <div><strong data-i18n="print.end">Final:</strong> <span id="print-end"></span></div>
+          <div><strong data-i18n="print.generated">Generado:</strong> <span id="print-generated"></span></div>
+        </div>
+      </section>
+
       <header class="hero-header">
         <p class="kicker">Práctica activa · tiroides y suprarrenal.pptx</p>
-        <h1 class="title">Repaso de tiroides y glándulas suprarrenales</h1>
-        <p class="lede">Dos preguntas o actividades por cada diapositiva para consolidar los conceptos sin distracciones. Si necesitas consultar el contenido de una diapositiva, pulsa el botón de ayuda correspondiente.</p>
+        <h1 class="title" data-i18n="hero.title">Repaso de tiroides y glándulas suprarrenales</h1>
+        <p class="lede" data-i18n="hero.lede">Dos preguntas o actividades por cada diapositiva para consolidar los conceptos sin distracciones. Si necesitas consultar el contenido de una diapositiva, pulsa el botón de ayuda correspondiente.</p>
       </header>
 
       <section class="stats-grid" aria-label="Resumen de progreso">
         <div class="status-card" id="card-progress">
-          <span class="stat-label">Actividades completadas</span>
+          <span class="stat-label" data-i18n="stats.completed">Actividades completadas</span>
           <span class="stat-value" id="stat-completed">0 / 16</span>
           <div class="meter-track" aria-hidden="true">
             <div class="meter-target-band"></div>
             <div class="meter-fill" id="progress-fill"></div>
           </div>
-          <span class="stat-caption" id="stat-completed-cap">2 actividades por diapositiva</span>
+          <span class="stat-caption" id="stat-completed-cap" data-i18n="stats.perSlide">2 actividades por diapositiva</span>
         </div>
 
         <div class="status-card" id="card-score" data-status="ok">
-          <span class="stat-label">Aciertos verificados</span>
+          <span class="stat-label" data-i18n="stats.correct">Aciertos verificados</span>
           <span class="stat-value" id="stat-correct">0 / 16</span>
-          <span class="stat-caption" id="stat-correct-cap">Comprueba cada ejercicio para ver tu resultado</span>
+          <span class="stat-caption" id="stat-correct-cap" data-i18n="stats.checkHint">Comprueba cada ejercicio para ver tu resultado</span>
         </div>
 
         <div class="status-card" id="card-helps">
-          <span class="stat-label">Explicaciones consultadas</span>
+          <span class="stat-label" data-i18n="stats.helps">Explicaciones consultadas</span>
           <span class="stat-value" id="stat-helps">0 / 8</span>
-          <span class="stat-caption">Ocultas por defecto; ábrelas solo bajo demanda</span>
+          <span class="stat-caption" data-i18n="stats.helpsCap">Ocultas por defecto; ábrelas solo bajo demanda</span>
         </div>
       </section>
 
-      <section class="controls-panel" aria-label="Filtros y acciones">
+      <section class="controls-panel no-print" aria-label="Filtros y acciones">
         <div class="filter-group" id="filter-group" role="group" aria-label="Filtrar diapositivas">
-          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" onclick="setFilter('all')">Todas (8)</button>
-          <button type="button" class="filter-btn" data-filter="tiroides" aria-pressed="false" onclick="setFilter('tiroides')">Tiroides</button>
-          <button type="button" class="filter-btn" data-filter="medula" aria-pressed="false" onclick="setFilter('medula')">Médula suprarrenal</button>
-          <button type="button" class="filter-btn" data-filter="cortisol" aria-pressed="false" onclick="setFilter('cortisol')">Corteza: Cortisol</button>
-          <button type="button" class="filter-btn" data-filter="aldosterona" aria-pressed="false" onclick="setFilter('aldosterona')">Corteza: Aldosterona</button>
-          <button type="button" class="filter-btn" data-filter="pending" aria-pressed="false" onclick="setFilter('pending')">Pendientes</button>
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" onclick="setFilter('all')"><span data-i18n="filter.all">Todas</span> (8)</button>
+          <button type="button" class="filter-btn" data-filter="tiroides" aria-pressed="false" onclick="setFilter('tiroides')" data-i18n="filter.tiroides">Tiroides</button>
+          <button type="button" class="filter-btn" data-filter="medula" aria-pressed="false" onclick="setFilter('medula')" data-i18n="filter.medula">Médula suprarrenal</button>
+          <button type="button" class="filter-btn" data-filter="cortisol" aria-pressed="false" onclick="setFilter('cortisol')"><span data-i18n="filter.cortisol">Corteza: Cortisol</span></button>
+          <button type="button" class="filter-btn" data-filter="aldosterona" aria-pressed="false" onclick="setFilter('aldosterona')"><span data-i18n="filter.aldosterona">Corteza: Aldosterona</span></button>
+          <button type="button" class="filter-btn" data-filter="pending" aria-pressed="false" onclick="setFilter('pending')" data-i18n="filter.pending">Pendientes</button>
         </div>
         <div class="action-row">
-          <button type="button" class="btn-secondary btn-reset" id="btn-reset" data-armed="false" onclick="handleReset(this)">Reiniciar repaso</button>
+          <button type="button" class="btn-primary" id="btn-fullscreen" onclick="openFullscreen()" data-i18n="fs.launch">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            Modo pantalla completa
+          </button>
+          <button type="button" class="btn-secondary btn-reset" id="btn-reset" data-armed="false" onclick="handleReset(this)" data-i18n="reset.btn">Reiniciar repaso</button>
         </div>
       </section>
 
-      <nav class="slide-nav" id="slide-nav" aria-label="Acceso rápido a diapositivas"></nav>
+      <nav class="slide-nav no-print" id="slide-nav" aria-label="Acceso rápido a diapositivas"></nav>
 
       <section class="slides-stack" id="slides-container" aria-live="polite"></section>
 
-      <footer class="source-footer">
-        <span>Fuente del contenido: presentación «tiroides y suprarrenal.pptx» (fisiología endocrina aplicada a la danza).</span>
-        <span>Las explicaciones permanecen ocultas hasta que solicites ayuda en cada bloque.</span>
+      <footer class="source-footer no-print">
+        <span data-i18n="footer.source">Fuente del contenido: presentación «tiroides y suprarrenal.pptx» (fisiología endocrina aplicada a la danza).</span>
+        <span data-i18n="footer.helpsHidden">Las explicaciones permanecen ocultas hasta que solicites ayuda en cada bloque.</span>
       </footer>
     </main>
   </div>
 
+  <div class="fullscreen-overlay" id="fullscreen-overlay" hidden>
+    <div class="fs-toolbar no-print">
+      <span class="fs-progress" id="fs-progress">1 / 16</span>
+      <h2 class="fs-title" id="fs-title">Pregunta 1</h2>
+      <div class="fs-nav">
+        <button type="button" class="btn-secondary" id="fs-prev" onclick="fullscreenNav(-1)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          <span data-i18n="fs.prev">Anterior</span>
+        </button>
+        <button type="button" class="btn-primary" id="fs-next" onclick="fullscreenNav(1)">
+          <span data-i18n="fs.next">Siguiente</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button type="button" class="btn-secondary" id="fs-exit" onclick="closeFullscreen()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          <span data-i18n="fs.exit">Salir (Esc)</span>
+        </button>
+      </div>
+    </div>
+    <div class="fs-content" id="fs-content"></div>
+  </div>
+
   <api-shim></api-shim>
   <script>
+    const I18N = {
+      ca: {
+        'session.name': 'Nom de l\'alumne/a',
+        'session.startDate': 'Data d\'inici',
+        'session.endDate': 'Data final',
+        'session.language': 'Idioma',
+        'session.save': 'Desa la sessió',
+        'session.restore': 'Recupera la sessió',
+        'session.export': 'Exporta (.json)',
+        'session.import': 'Importa',
+        'session.print': 'Imprimeix / PDF',
+        'session.saved': 'Sessió desada correctament',
+        'session.restored': 'Sessió recuperada',
+        'session.notFound': 'No s\'ha trobat cap sessió guardada',
+        'session.imported': 'Sessió importada correctament',
+        'session.importError': 'Error en importar la sessió',
+        'print.title': 'Repàs de tiroides i glàndules suprarenals',
+        'print.student': 'Alumne/a:',
+        'print.start': 'Inici:',
+        'print.end': 'Final:',
+        'print.generated': 'Generat:',
+        'hero.title': 'Repàs de tiroides i glàndules suprarenals',
+        'hero.lede': 'Dues preguntes o activitats per cada diapositiva per consolidar els conceptes sense distraccions. Si necessites consultar el contingut d\'una diapositiva, prem el botó d\'ajuda corresponent.',
+        'stats.completed': 'Activitats completades',
+        'stats.perSlide': '2 activitats per diapositiva',
+        'stats.correct': 'Encerts verificats',
+        'stats.checkHint': 'Comprova cada exercici per veure el teu resultat',
+        'stats.helps': 'Explicacions consultades',
+        'stats.helpsCap': 'Ocultes per defecte; obre-les només sota demanda',
+        'filter.all': 'Totes',
+        'filter.tiroides': 'Tiroides',
+        'filter.medula': 'Mèdul·la suprarenal',
+        'filter.cortisol': 'Escorça: Cortisol',
+        'filter.aldosterona': 'Escorça: Aldosterona',
+        'filter.pending': 'Pendents',
+        'fs.launch': 'Mode pantalla completa',
+        'fs.prev': 'Anterior',
+        'fs.next': 'Següent',
+        'fs.exit': 'Surt (Esc)',
+        'fs.question': 'Pregunta',
+        'reset.btn': 'Reinicia el repàs',
+        'reset.confirm': 'Prem una altra vegada per reiniciar',
+        'footer.source': 'Font del contingut: presentació «tiroides i suprarrenal.pptx» (fisiologia endocrina aplicada a la dansa).',
+        'footer.helpsHidden': 'Les explicacions romanen ocultes fins que demanis ajuda a cada bloc.',
+        'chip.pending': 'Pendent',
+        'chip.correct': 'Correcte',
+        'chip.review': 'Revisar',
+        'chip.ready': 'Llest per comprovar',
+        'chip.dominated': 'Dominada (2/2)',
+        'chip.inProgress': 'En progrés',
+        'chip.needsReview': 'Requereix repàs',
+        'help.show': 'Necessito ajuda · Veure explicació',
+        'help.hide': 'Amaga l\'explicació',
+        'help.title': 'Explicació del contingut',
+        'check.answer': 'Comprova la resposta',
+        'check.selection': 'Comprova la selecció',
+        'check.check': 'Comprova',
+        'check.classify': 'Comprova la classificació',
+        'check.match': 'Comprova les parelles',
+        'check.order': 'Comprova l\'ordre',
+        'check.planner': 'Registra la pausa',
+        'accuracy.current': 'Precisió actual',
+        'accuracy.overChecked': 'sobre el comprovat',
+        'empty.title': 'No queden diapositives pendents',
+        'empty.desc': 'Has completat correctament totes les activitats dels blocs visibles.',
+        'empty.showAll': 'Mostra totes les diapositives',
+        'match.placeholder': 'Selecciona una correspondència…',
+        'order.placeholder': 'Pas…',
+        'order.step': '.º pas',
+        'planner.moment': 'Moment del dia per desconnectar',
+        'planner.pause': 'Petita pausa a la teva rutina',
+        'planner.note': 'Nota personal opcional (què faràs exactament)',
+        'planner.chooseMoment': 'Tria un moment…',
+        'planner.choosePause': 'Tria una pausa breu…'
+      },
+      es: {
+        'session.name': 'Nombre del alumno/a',
+        'session.startDate': 'Fecha de inicio',
+        'session.endDate': 'Fecha final',
+        'session.language': 'Idioma',
+        'session.save': 'Guardar sesión',
+        'session.restore': 'Recuperar sesión',
+        'session.export': 'Exportar (.json)',
+        'session.import': 'Importar',
+        'session.print': 'Imprimir / PDF',
+        'session.saved': 'Sesión guardada correctamente',
+        'session.restored': 'Sesión recuperada',
+        'session.notFound': 'No se encontró ninguna sesión guardada',
+        'session.imported': 'Sesión importada correctamente',
+        'session.importError': 'Error al importar la sesión',
+        'print.title': 'Repaso de tiroides y glándulas suprarrenales',
+        'print.student': 'Alumno/a:',
+        'print.start': 'Inicio:',
+        'print.end': 'Final:',
+        'print.generated': 'Generado:',
+        'hero.title': 'Repaso de tiroides y glándulas suprarrenales',
+        'hero.lede': 'Dos preguntas o actividades por cada diapositiva para consolidar los conceptos sin distracciones. Si necesitas consultar el contenido de una diapositiva, pulsa el botón de ayuda correspondiente.',
+        'stats.completed': 'Actividades completadas',
+        'stats.perSlide': '2 actividades por diapositiva',
+        'stats.correct': 'Aciertos verificados',
+        'stats.checkHint': 'Comprueba cada ejercicio para ver tu resultado',
+        'stats.helps': 'Explicaciones consultadas',
+        'stats.helpsCap': 'Ocultas por defecto; ábrelas solo bajo demanda',
+        'filter.all': 'Todas',
+        'filter.tiroides': 'Tiroides',
+        'filter.medula': 'Médula suprarrenal',
+        'filter.cortisol': 'Corteza: Cortisol',
+        'filter.aldosterona': 'Corteza: Aldosterona',
+        'filter.pending': 'Pendientes',
+        'fs.launch': 'Modo pantalla completa',
+        'fs.prev': 'Anterior',
+        'fs.next': 'Siguiente',
+        'fs.exit': 'Salir (Esc)',
+        'fs.question': 'Pregunta',
+        'reset.btn': 'Reiniciar repaso',
+        'reset.confirm': 'Pulsa otra vez para reiniciar',
+        'footer.source': 'Fuente del contenido: presentación «tiroides y suprarrenal.pptx» (fisiología endocrina aplicada a la danza).',
+        'footer.helpsHidden': 'Las explicaciones permanecen ocultas hasta que solicites ayuda en cada bloque.',
+        'chip.pending': 'Pendiente',
+        'chip.correct': 'Correcto',
+        'chip.review': 'Revisar',
+        'chip.ready': 'Listo para comprobar',
+        'chip.dominated': 'Dominada (2/2)',
+        'chip.inProgress': 'En progreso',
+        'chip.needsReview': 'Requiere repaso',
+        'help.show': 'Necesito ayuda · Ver explicación',
+        'help.hide': 'Ocultar explicación',
+        'help.title': 'Explicación del contenido',
+        'check.answer': 'Comprobar respuesta',
+        'check.selection': 'Comprobar selección',
+        'check.check': 'Comprobar',
+        'check.classify': 'Comprobar clasificación',
+        'check.match': 'Comprobar parejas',
+        'check.order': 'Comprobar orden',
+        'check.planner': 'Registrar pausa',
+        'accuracy.current': 'Precisión actual',
+        'accuracy.overChecked': 'sobre lo comprobado',
+        'empty.title': 'No quedan diapositivas pendientes',
+        'empty.desc': 'Has completado correctamente todas las actividades de los bloques visibles.',
+        'empty.showAll': 'Mostrar todas las diapositivas',
+        'match.placeholder': 'Selecciona una correspondencia…',
+        'order.placeholder': 'Paso…',
+        'order.step': '.º paso',
+        'planner.moment': 'Momento del día para desconectar',
+        'planner.pause': 'Pequeña pausa en tu rutina',
+        'planner.note': 'Nota personal opcional (qué vas a hacer exactamente)',
+        'planner.chooseMoment': 'Elige un momento…',
+        'planner.choosePause': 'Elige una pausa breve…'
+      },
+      en: {
+        'session.name': 'Student name',
+        'session.startDate': 'Start date',
+        'session.endDate': 'End date',
+        'session.language': 'Language',
+        'session.save': 'Save session',
+        'session.restore': 'Restore session',
+        'session.export': 'Export (.json)',
+        'session.import': 'Import',
+        'session.print': 'Print / PDF',
+        'session.saved': 'Session saved successfully',
+        'session.restored': 'Session restored',
+        'session.notFound': 'No saved session found',
+        'session.imported': 'Session imported successfully',
+        'session.importError': 'Error importing session',
+        'print.title': 'Thyroid and adrenal glands review',
+        'print.student': 'Student:',
+        'print.start': 'Start:',
+        'print.end': 'End:',
+        'print.generated': 'Generated:',
+        'hero.title': 'Thyroid and adrenal glands review',
+        'hero.lede': 'Two questions or activities per slide to consolidate concepts without distractions. If you need to consult a slide\'s content, press the corresponding help button.',
+        'stats.completed': 'Activities completed',
+        'stats.perSlide': '2 activities per slide',
+        'stats.correct': 'Verified correct answers',
+        'stats.checkHint': 'Check each exercise to see your result',
+        'stats.helps': 'Explanations consulted',
+        'stats.helpsCap': 'Hidden by default; open them on demand',
+        'filter.all': 'All',
+        'filter.tiroides': 'Thyroid',
+        'filter.medula': 'Adrenal medulla',
+        'filter.cortisol': 'Cortex: Cortisol',
+        'filter.aldosterona': 'Cortex: Aldosterone',
+        'filter.pending': 'Pending',
+        'fs.launch': 'Fullscreen mode',
+        'fs.prev': 'Previous',
+        'fs.next': 'Next',
+        'fs.exit': 'Exit (Esc)',
+        'fs.question': 'Question',
+        'reset.btn': 'Reset review',
+        'reset.confirm': 'Press again to reset',
+        'footer.source': 'Content source: presentation «thyroid and adrenal.pptx» (endocrine physiology applied to dance).',
+        'footer.helpsHidden': 'Explanations remain hidden until you request help in each block.',
+        'chip.pending': 'Pending',
+        'chip.correct': 'Correct',
+        'chip.review': 'Review',
+        'chip.ready': 'Ready to check',
+        'chip.dominated': 'Mastered (2/2)',
+        'chip.inProgress': 'In progress',
+        'chip.needsReview': 'Needs review',
+        'help.show': 'I need help · Show explanation',
+        'help.hide': 'Hide explanation',
+        'help.title': 'Content explanation',
+        'check.answer': 'Check answer',
+        'check.selection': 'Check selection',
+        'check.check': 'Check',
+        'check.classify': 'Check classification',
+        'check.match': 'Check matches',
+        'check.order': 'Check order',
+        'check.planner': 'Register break',
+        'accuracy.current': 'Current accuracy',
+        'accuracy.overChecked': 'over checked items',
+        'empty.title': 'No pending slides remaining',
+        'empty.desc': 'You have correctly completed all activities in the visible blocks.',
+        'empty.showAll': 'Show all slides',
+        'match.placeholder': 'Select a match…',
+        'order.placeholder': 'Step…',
+        'order.step': ' step',
+        'planner.moment': 'Time of day to disconnect',
+        'planner.pause': 'Short break in your routine',
+        'planner.note': 'Optional personal note (what will you do exactly)',
+        'planner.chooseMoment': 'Choose a moment…',
+        'planner.choosePause': 'Choose a short break…'
+      }
+    };
+
+    function t(key) {
+      const lang = appState.lang || 'es';
+      return (I18N[lang] && I18N[lang][key]) || (I18N.es[key]) || key;
+    }
+
+    function applyI18N() {
+      const elements = document.querySelectorAll('[data-i18n]');
+      for (let i = 0; i < elements.length; i++) {
+        const el = elements[i];
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      }
+      document.documentElement.lang = appState.lang || 'es';
+    }
+
+    function setLanguage(lang) {
+      appState.lang = lang;
+      const selector = document.getElementById('language-selector');
+      if (selector) selector.value = lang;
+      applyI18N();
+      refreshView();
+      persistState();
+    }
+
     const SLIDES = [
       {
-        id: `slide-1`,
-        numberLabel: `Diapositivas 1–5`,
-        category: `tiroides`,
-        categoryLabel: `Tiroides`,
+        id: `slide-1`, numberLabel: `Diapositivas 1–5`, category: `tiroides`, categoryLabel: `Tiroides`,
         title: `Hormonas tiroideas (T3, T4) y regulación por TSH`,
-        explanationHtml: `
-          <p><strong>Nota sobre la presentación:</strong> las diapositivas iniciales de <em>Tiroides</em> contienen esquemas visuales; su marco conceptual se vincula directamente con los términos recogidos en las preguntas del archivo (<em>hormonas tiroideas</em>, <em>T3 y T4</em>, <em>TSH</em>).</p>
-          <ul>
-            <li>La <strong>TSH</strong> (hormona estimulante de la tiroides, producida en la hipófisis) regula la actividad de la glándula tiroides.</li>
-            <li>La tiroides sintetiza y libera principalmente las hormonas <strong>T3</strong> (triyodotironina) y <strong>T4</strong> (tiroxina).</li>
-            <li>Estas hormonas regulan el <strong>metabolismo basal</strong>, el ritmo al que las células obtienen energía y la producción de calor corporal.</li>
-          </ul>
-        `,
+        explanationHtml: `<p><strong>Nota sobre la presentación:</strong> las diapositivas iniciales de <em>Tiroides</em> contienen esquemas visuales; su marco conceptual se vincula directamente con los términos recogidos en las preguntas del archivo (<em>hormonas tiroideas</em>, <em>T3 y T4</em>, <em>TSH</em>).</p><ul><li>La <strong>TSH</strong> (hormona estimulante de la tiroides, producida en la hipófisis) regula la actividad de la glándula tiroides.</li><li>La tiroides sintetiza y libera principalmente las hormonas <strong>T3</strong> (triyodotironina) y <strong>T4</strong> (tiroxina).</li><li>Estas hormonas regulan el <strong>metabolismo basal</strong>, el ritmo al que las células obtienen energía y la producción de calor corporal.</li></ul>`,
         activities: [
-          {
-            id: `s1-a1`,
-            type: `match`,
-            label: `Actividad 1 · Identificación hormonal`,
-            prompt: `Relaciona cada elemento de la regulación tiroidea citado en la presentación con su función correcta:`,
-            rows: [
-              {
-                id: `r1`,
-                text: `TSH`,
-                options: [
-                  `Hormona hipofisaria que estimula a la tiroides`,
-                  `Hormonas tiroideas liberadas a la sangre`,
-                  `Catecolamina de respuesta inmediata`
-                ],
-                answer: `Hormona hipofisaria que estimula a la tiroides`
-              },
-              {
-                id: `r2`,
-                text: `T3 y T4`,
-                options: [
-                  `Hormona hipofisaria que estimula a la tiroides`,
-                  `Hormonas tiroideas liberadas a la sangre`,
-                  `Hormona renal del equilibrio del sodio`
-                ],
-                answer: `Hormonas tiroideas liberadas a la sangre`
-              }
-            ],
-            feedbackOk: `Correcto: la TSH hipofisaria estimula la glándula tiroides para que libere T3 y T4.`,
-            feedbackBad: `Revisa los papeles: la TSH actúa desde la hipófisis como señal estimulante, mientras que T3 y T4 son las hormonas secretadas por la tiroides.`
-          },
-          {
-            id: `s1-a2`,
-            type: `mcq`,
-            label: `Actividad 2 · Papel en el ensayo`,
-            prompt: `¿Por qué un nivel adecuado de hormonas tiroideas (T3 y T4) resulta clave para sostener un ensayo de danza?`,
-            options: [
-              `Porque regulan el metabolismo energético basal y la producción de calor corporal.`,
-              `Porque son las responsables de la reabsorción renal de sodio tras sudar.`,
-              `Porque se liberan en segundos desde la médula suprarrenal ante un salto.`,
-              `Porque inhiben por completo el ritmo circadiano del cortisol.`
-            ],
-            answerIndex: 0,
-            feedbackOk: `Exacto. T3 y T4 sostienen la tasa metabólica y la termorregulación necesarias para la energía y el tono diario.`,
-            feedbackBad: `No es esa función. La tiroides regula el metabolismo basal y el calor corporal; el sodio depende de la aldosterona y la respuesta en segundos corresponde a la médula suprarrenal.`
-          }
+          { id: `s1-a1`, type: `match`, label: `Actividad 1 · Identificación hormonal`, prompt: `Relaciona cada elemento de la regulación tiroidea citado en la presentación con su función correcta:`, rows: [ { id: `r1`, text: `TSH`, options: [`Hormona hipofisaria que estimula a la tiroides`, `Hormonas tiroideas liberadas a la sangre`, `Catecolamina de respuesta inmediata`], answer: `Hormona hipofisaria que estimula a la tiroides` }, { id: `r2`, text: `T3 y T4`, options: [`Hormona hipofisaria que estimula a la tiroides`, `Hormonas tiroideas liberadas a la sangre`, `Hormona renal del equilibrio del sodio`], answer: `Hormonas tiroideas liberadas a la sangre` } ], feedbackOk: `Correcto: la TSH hipofisaria estimula la glándula tiroides para que libere T3 y T4.`, feedbackBad: `Revisa los papeles: la TSH actúa desde la hipófisis como señal estimulante, mientras que T3 y T4 son las hormonas secretadas por la tiroides.` },
+          { id: `s1-a2`, type: `mcq`, label: `Actividad 2 · Papel en el ensayo`, prompt: `¿Por qué un nivel adecuado de hormonas tiroideas (T3 y T4) resulta clave para sostener un ensayo de danza?`, options: [ `Porque regulan el metabolismo energético basal y la producción de calor corporal.`, `Porque son las responsables de la reabsorción renal de sodio tras sudar.`, `Porque se liberan en segundos desde la médula suprarrenal ante un salto.`, `Porque inhiben por completo el ritmo circadiano del cortisol.` ], answerIndex: 0, feedbackOk: `Exacto. T3 y T4 sostienen la tasa metabólica y la termorregulación necesarias para la energía y el tono diario.`, feedbackBad: `No es esa función. La tiroides regula el metabolismo basal y el calor corporal; el sodio depende de la aldosterona y la respuesta en segundos corresponde a la médula suprarrenal.` }
         ]
       },
       {
-        id: `slide-2`,
-        numberLabel: `Diapositivas 6–11`,
-        category: `tiroides`,
-        categoryLabel: `Tiroides`,
+        id: `slide-2`, numberLabel: `Diapositivas 6–11`, category: `tiroides`, categoryLabel: `Tiroides`,
         title: `Déficit frente a exceso de hormonas tiroideas`,
-        explanationHtml: `
-          <p>En la presentación se plantea un caso práctico de ensayo para distinguir el <strong>déficit</strong> frente al <strong>exceso</strong> de hormonas tiroideas:</p>
-          <ul>
-            <li><strong>Déficit de hormonas tiroideas (hipotiroidismo):</strong> el metabolismo se enlentece, produciendo <em>intolerancia al frío, cansancio y sensación de lentitud</em>.</li>
-            <li><strong>Exceso de hormonas tiroideas (hipertiroidismo):</strong> ocurre el perfil contrario — metabolismo acelerado, sensación de calor y activación aumentada en reposo.</li>
-          </ul>
-        `,
+        explanationHtml: `<p>En la presentación se plantea un caso práctico de ensayo para distinguir el <strong>déficit</strong> frente al <strong>exceso</strong> de hormonas tiroideas:</p><ul><li><strong>Déficit de hormonas tiroideas (hipotiroidismo):</strong> el metabolismo se enlentece, produciendo <em>intolerancia al frío, cansancio y sensación de lentitud</em>.</li><li><strong>Exceso de hormonas tiroideas (hipertiroidismo):</strong> ocurre el perfil contrario — metabolismo acelerado, sensación de calor y activación aumentada en reposo.</li></ul>`,
         activities: [
-          {
-            id: `s2-a1`,
-            type: `mcq`,
-            label: `Actividad 1 · Pregunta 1 de la presentación`,
-            prompt: `Durante un ensayo, una bailarina presenta intolerancia al frío, cansancio y sensación de lentitud. ¿Con qué alteración hormonal podrían relacionarse estos síntomas?`,
-            options: [
-              `A. Exceso de hormonas tiroideas.`,
-              `B. Déficit de hormonas tiroideas.`,
-              `C. Exceso de adrenalina.`,
-              `D. Exceso de aldosterona.`
-            ],
-            answerIndex: 1,
-            feedbackOk: `Correcto (B). La intolerancia al frío, el cansancio y la lentitud reflejan una caída de la actividad metabólica típica del déficit de hormonas tiroideas.`,
-            feedbackBad: `No coincide. El descenso de energía y la intolerancia al frío señalan un enlentecimiento metabólico por déficit de hormonas tiroideas (opción B).`
-          },
-          {
-            id: `s2-a2`,
-            type: `classify`,
-            label: `Actividad 2 · Discriminación clínica`,
-            prompt: `Clasifica cada manifestación según se asocie a un déficit o a un exceso de hormonas tiroideas:`,
-            categories: [`Déficit tiroideo`, `Exceso tiroideo`],
-            items: [
-              { id: `i1`, text: `Intolerancia al frío durante la clase`, answer: `Déficit tiroideo` },
-              { id: `i2`, text: `Sensación de lentitud y fatiga persistente`, answer: `Déficit tiroideo` },
-              { id: `i3`, text: `Metabolismo acelerado e intolerancia al calor`, answer: `Exceso tiroideo` },
-              { id: `i4`, text: `Frecuencia cardíaca elevada incluso en reposo`, answer: `Exceso tiroideo` }
-            ],
-            feedbackOk: `Bien clasificado: el déficit frena la producción de energía y calor, mientras que el exceso acelera el metabolismo y el ritmo basal.`,
-            feedbackBad: `Revisa algún signo: el frío y la lentitud corresponden a déficit; la aceleración metabólica y la intolerancia al calor, a exceso.`
-          }
+          { id: `s2-a1`, type: `mcq`, label: `Actividad 1 · Pregunta 1 de la presentación`, prompt: `Durante un ensayo, una bailarina presenta intolerancia al frío, cansancio y sensación de lentitud. ¿Con qué alteración hormonal podrían relacionarse estos síntomas?`, options: [ `A. Exceso de hormonas tiroideas.`, `B. Déficit de hormonas tiroideas.`, `C. Exceso de adrenalina.`, `D. Exceso de aldosterona.` ], answerIndex: 1, feedbackOk: `Correcto (B). La intolerancia al frío, el cansancio y la lentitud reflejan una caída de la actividad metabólica típica del déficit de hormonas tiroideas.`, feedbackBad: `No coincide. El descenso de energía y la intolerancia al frío señalan un enlentecimiento metabólico por déficit de hormonas tiroideas (opción B).` },
+          { id: `s2-a2`, type: `classify`, label: `Actividad 2 · Discriminación clínica`, prompt: `Clasifica cada manifestación según se asocie a un déficit o a un exceso de hormonas tiroideas:`, categories: [`Déficit tiroideo`, `Exceso tiroideo`], items: [ { id: `i1`, text: `Intolerancia al frío durante la clase`, answer: `Déficit tiroideo` }, { id: `i2`, text: `Sensación de lentitud y fatiga persistente`, answer: `Déficit tiroideo` }, { id: `i3`, text: `Metabolismo acelerado e intolerancia al calor`, answer: `Exceso tiroideo` }, { id: `i4`, text: `Frecuencia cardíaca elevada incluso en reposo`, answer: `Exceso tiroideo` } ], feedbackOk: `Bien clasificado: el déficit frena la producción de energía y calor, mientras que el exceso acelera el metabolismo y el ritmo basal.`, feedbackBad: `Revisa algún signo: el frío y la lentitud corresponden a déficit; la aceleración metabólica y la intolerancia al calor, a exceso.` }
         ]
       },
       {
-        id: `slide-3`,
-        numberLabel: `Diapositiva 12`,
-        category: `medula`,
-        categoryLabel: `Suprarrenales · Estructura`,
+        id: `slide-3`, numberLabel: `Diapositiva 12`, category: `medula`, categoryLabel: `Suprarrenales · Estructura`,
         title: `Glándulas suprarrenales: médula y corteza`,
-        explanationHtml: `
-          <p>Las <strong>glándulas suprarrenales</strong> se dividen en dos regiones con hormonas y tiempos de acción distintos:</p>
-          <ul>
-            <li><strong>Médula interna:</strong> conectada al sistema nervioso simpático; libera <strong>adrenalina y noradrenalina</strong> (catecolaminas) para una respuesta inmediata.</li>
-            <li><strong>Corteza externa:</strong> produce hormonas esteroideas como el <strong>cortisol</strong> (metabolismo y adaptación al estrés) y la <strong>aldosterona</strong> (equilibrio de sodio y volumen sanguíneo).</li>
-          </ul>
-        `,
+        explanationHtml: `<p>Las <strong>glándulas suprarrenales</strong> se dividen en dos regiones con hormonas y tiempos de acción distintos:</p><ul><li><strong>Médula interna:</strong> conectada al sistema nervioso simpático; libera <strong>adrenalina y noradrenalina</strong> (catecolaminas) para una respuesta inmediata.</li><li><strong>Corteza externa:</strong> produce hormonas esteroideas como el <strong>cortisol</strong> (metabolismo y adaptación al estrés) y la <strong>aldosterona</strong> (equilibrio de sodio y volumen sanguíneo).</li></ul>`,
         activities: [
-          {
-            id: `s3-a1`,
-            type: `classify`,
-            label: `Actividad 1 · Mapa anatómico-hormonal`,
-            prompt: `Asigna cada hormona suprarrenal a la capa de la glándula donde se produce:`,
-            categories: [`Médula interna`, `Corteza externa`],
-            items: [
-              { id: `i1`, text: `Adrenalina`, answer: `Médula interna` },
-              { id: `i2`, text: `Noradrenalina`, answer: `Médula interna` },
-              { id: `i3`, text: `Cortisol`, answer: `Corteza externa` },
-              { id: `i4`, text: `Aldosterona`, answer: `Corteza externa` }
-            ],
-            feedbackOk: `Correcto: la médula interna secreta catecolaminas (adrenalina y noradrenalina) y la corteza externa produce cortisol y aldosterona.`,
-            feedbackBad: `Revisa la ubicación: adrenalina y noradrenalina proceden de la médula; cortisol y aldosterona pertenecen a la corteza suprarrenal.`
-          },
-          {
-            id: `s3-a2`,
-            type: `tf`,
-            label: `Actividad 2 · Verdadero o falso`,
-            prompt: `Valora la siguiente afirmación: «La médula y la corteza suprarrenal actúan exactamente con la misma rapidez y duración ante una exigencia física.»`,
-            answer: `Falso`,
-            feedbackOk: `Correcto, es falso. La médula produce una respuesta rápida y transitoria (minutos), mientras que las hormonas de la corteza tienen efectos más lentos y duraderos.`,
-            feedbackBad: `Cuidado: la afirmación es falsa. La médula responde en segundos/minutos; la corteza sostiene respuestas más lentas y prolongadas.`
-          }
+          { id: `s3-a1`, type: `classify`, label: `Actividad 1 · Mapa anatómico-hormonal`, prompt: `Asigna cada hormona suprarrenal a la capa de la glándula donde se produce:`, categories: [`Médula interna`, `Corteza externa`], items: [ { id: `i1`, text: `Adrenalina`, answer: `Médula interna` }, { id: `i2`, text: `Noradrenalina`, answer: `Médula interna` }, { id: `i3`, text: `Cortisol`, answer: `Corteza externa` }, { id: `i4`, text: `Aldosterona`, answer: `Corteza externa` } ], feedbackOk: `Correcto: la médula interna secreta catecolaminas (adrenalina y noradrenalina) y la corteza externa produce cortisol y aldosterona.`, feedbackBad: `Revisa la ubicación: adrenalina y noradrenalina proceden de la médula; cortisol y aldosterona pertenecen a la corteza suprarrenal.` },
+          { id: `s3-a2`, type: `tf`, label: `Actividad 2 · Verdadero o falso`, prompt: `Valora la siguiente afirmación: «La médula y la corteza suprarrenal actúan exactamente con la misma rapidez y duración ante una exigencia física.»`, answer: `Falso`, feedbackOk: `Correcto, es falso. La médula produce una respuesta rápida y transitoria (minutos), mientras que las hormonas de la corteza tienen efectos más lentos y duraderos.`, feedbackBad: `Cuidado: la afirmación es falsa. La médula responde en segundos/minutos; la corteza sostiene respuestas más lentas y prolongadas.` }
         ]
       },
       {
-        id: `slide-4`,
-        numberLabel: `Diapositiva 13`,
-        category: `medula`,
-        categoryLabel: `Médula suprarrenal`,
+        id: `slide-4`, numberLabel: `Diapositiva 13`, category: `medula`, categoryLabel: `Médula suprarrenal`,
         title: `Catecolaminas: respuesta de lucha o huida`,
-        explanationHtml: `
-          <p>La <strong>médula suprarrenal</strong> libera hormonas a la sangre en respuesta a la activación del <strong>sistema nervioso simpático</strong>.</p>
-          <ul>
-            <li><strong>¿Cuándo se liberan?</strong> Durante el ejercicio físico; ante peligro, miedo o estrés; y en situaciones de excitación emocional.</li>
-            <li><strong>¿Qué efectos tienen?</strong> Aumentan la frecuencia y fuerza de contracción cardíaca, elevan la presión arterial, dilatan los bronquios (sobre todo la adrenalina) y aumentan la disponibilidad de glucosa y ácidos grasos.</li>
-            <li><strong>Duración:</strong> respuesta <strong>rápida y transitoria (minutos)</strong>.</li>
-          </ul>
-        `,
+        explanationHtml: `<p>La <strong>médula suprarrenal</strong> libera hormonas a la sangre en respuesta a la activación del <strong>sistema nervioso simpático</strong>.</p><ul><li><strong>¿Cuándo se liberan?</strong> Durante el ejercicio físico; ante peligro, miedo o estrés; y en situaciones de excitación emocional.</li><li><strong>¿Qué efectos tienen?</strong> Aumentan la frecuencia y fuerza de contracción cardíaca, elevan la presión arterial, dilatan los bronquios (sobre todo la adrenalina) y aumentan la disponibilidad de glucosa y ácidos grasos.</li><li><strong>Duración:</strong> respuesta <strong>rápida y transitoria (minutos)</strong>.</li></ul>`,
         activities: [
-          {
-            id: `s4-a1`,
-            type: `mcq`,
-            label: `Actividad 1 · Pregunta 2 de la presentación`,
-            prompt: `¿Qué hormonas libera la médula suprarrenal cuando se activa el sistema nervioso simpático?`,
-            options: [
-              `Cortisol y aldosterona.`,
-              `T3 y T4.`,
-              `Adrenalina y noradrenalina.`,
-              `TSH y ACTH.`
-            ],
-            answerIndex: 2,
-            feedbackOk: `Correcto. La activación simpática induce la liberación sanguínea de adrenalina y noradrenalina desde la médula interna.`,
-            feedbackBad: `No es correcto. El sistema nervioso simpático activa la médula suprarrenal para liberar adrenalina y noradrenalina.`
-          },
-          {
-            id: `s4-a2`,
-            type: `multi`,
-            label: `Actividad 2 · Efectos fisiológicos`,
-            prompt: `Marca todas las opciones que describen efectos reales de las catecolaminas en la respuesta de lucha o huida:`,
-            options: [
-              `Aumentan la frecuencia y la fuerza de contracción cardíaca.`,
-              `Favorecen la dilatación de los bronquios (principalmente la adrenalina).`,
-              `Reducen la disponibilidad de glucosa para ahorrar energía.`,
-              `Aumentan la disponibilidad de glucosa y ácidos grasos en sangre.`,
-              `Generan una respuesta rápida y transitoria de minutos.`
-            ],
-            correctIndices: [0, 1, 3, 4],
-            feedbackOk: `Muy bien: las catecolaminas preparan corazón, presión arterial, bronquios y sustratos energéticos en cuestión de minutos.`,
-            feedbackBad: `Revisa tu selección: las catecolaminas aumentan la glucosa y ácidos grasos (no los reducen), aceleran el corazón, dilatan bronquios y actúan de forma rápida y transitoria.`
-          }
+          { id: `s4-a1`, type: `mcq`, label: `Actividad 1 · Pregunta 2 de la presentación`, prompt: `¿Qué hormonas libera la médula suprarrenal cuando se activa el sistema nervioso simpático?`, options: [`Cortisol y aldosterona.`, `T3 y T4.`, `Adrenalina y noradrenalina.`, `TSH y ACTH.`], answerIndex: 2, feedbackOk: `Correcto. La activación simpática induce la liberación sanguínea de adrenalina y noradrenalina desde la médula interna.`, feedbackBad: `No es correcto. El sistema nervioso simpático activa la médula suprarrenal para liberar adrenalina y noradrenalina.` },
+          { id: `s4-a2`, type: `multi`, label: `Actividad 2 · Efectos fisiológicos`, prompt: `Marca todas las opciones que describen efectos reales de las catecolaminas en la respuesta de lucha o huida:`, options: [ `Aumentan la frecuencia y la fuerza de contracción cardíaca.`, `Favorecen la dilatación de los bronquios (principalmente la adrenalina).`, `Reducen la disponibilidad de glucosa para ahorrar energía.`, `Aumentan la disponibilidad de glucosa y ácidos grasos en sangre.`, `Generan una respuesta rápida y transitoria de minutos.` ], correctIndices: [0, 1, 3, 4], feedbackOk: `Muy bien: las catecolaminas preparan corazón, presión arterial, bronquios y sustratos energéticos en cuestión de minutos.`, feedbackBad: `Revisa tu selección: las catecolaminas aumentan la glucosa y ácidos grasos (no los reducen), aceleran el corazón, dilatan bronquios y actúan de forma rápida y transitoria.` }
         ]
       },
       {
-        id: `slide-5`,
-        numberLabel: `Diapositiva 14`,
-        category: `medula`,
-        categoryLabel: `Médula suprarrenal`,
+        id: `slide-5`, numberLabel: `Diapositiva 14`, category: `medula`, categoryLabel: `Médula suprarrenal`,
         title: `Activación moderada frente a activación excesiva`,
-        explanationHtml: `
-          <p>En el rendimiento escénico y técnico no basta con «tener mucha adrenalina»; el nivel de activación marca la diferencia:</p>
-          <ul>
-            <li><strong>Activación moderada:</strong> favorece la atención y el estado de alerta, la velocidad de reacción y la preparación para el esfuerzo físico.</li>
-            <li><strong>Activación excesiva:</strong> dificulta la precisión de los movimientos, el control motor fino (temblor), la concentración y la ejecución de secuencias complejas.</li>
-            <li><strong>Matiz clave:</strong> estos efectos dependen del conjunto de respuestas fisiológicas y psicológicas del organismo, no solo de las catecolaminas.</li>
-          </ul>
-        `,
+        explanationHtml: `<p>En el rendimiento escénico y técnico no basta con «tener mucha adrenalina»; el nivel de activación marca la diferencia:</p><ul><li><strong>Activación moderada:</strong> favorece la atención y el estado de alerta, la velocidad de reacción y la preparación para el esfuerzo físico.</li><li><strong>Activación excesiva:</strong> dificulta la precisión de los movimientos, el control motor fino (temblor), la concentración y la ejecución de secuencias complejas.</li><li><strong>Matiz clave:</strong> estos efectos dependen del conjunto de respuestas fisiológicas y psicológicas del organismo, no solo de las catecolaminas.</li></ul>`,
         activities: [
-          {
-            id: `s5-a1`,
-            type: `classify`,
-            label: `Actividad 1 · Efecto sobre la técnica`,
-            prompt: `Distingue qué efectos sobre la técnica y la concentración se asocian a una activación moderada y cuáles a una activación excesiva, y relaciona ambos polos con la liberación de catecolaminas (adrenalina y noradrenalina).`,
-            categories: [`Activación moderada`, `Activación excesiva`],
-            items: [
-              { id: `i1`, text: `Mejora la atención y el estado de alerta`, answer: `Activación moderada` },
-              { id: `i2`, text: `Aumenta la velocidad de reacción`, answer: `Activación moderada` },
-              { id: `i3`, text: `Aparece temblor y cae el control motor fino`, answer: `Activación excesiva` },
-              { id: `i4`, text: `Se dificulta ejecutar secuencias complejas`, answer: `Activación excesiva` }
-            ],
-            feedbackOk: `Exacto. La activación moderada optimiza alerta y reacción; el exceso compromete precisión, control fino y secuencias complejas.`,
-            feedbackBad: `Comprueba el contraste: el exceso entorpece el control fino, la concentración y las secuencias complejas, mientras que un nivel moderado prepara y enfoca.`
-          },
-          {
-            id: `s5-a2`,
-            type: `mcq`,
-            label: `Actividad 2 · Enfoque integral`,
-            prompt: `Si una bailarina pierde precisión en sus movimientos y tiene dificultades para concentrarse debido a los nervios antes de una actuación, ¿a qué se deben estos efectos?`,
-            options: [
-              `Que dependen únicamente de la cantidad exacta de noradrenalina en el músculo.`,
-              `Que responden al conjunto de respuestas fisiológicas y psicológicas del organismo ante la activación.`,
-              `Que se deben exclusivamente a un déficit agudo de aldosterona.`,
-              `Que la activación moderada siempre produce temblor en los giros.`
-            ],
-            answerIndex: 1,
-            feedbackOk: `Correcto. La presentación subraya que el rendimiento resulta de la interacción de respuestas fisiológicas y psicológicas, no solo de las catecolaminas aisladas.`,
-            feedbackBad: `Revisa ese matiz: los efectos sobre la precisión y la concentración derivan del conjunto de respuestas fisiológicas y psicológicas ante la activación.`
-          }
+          { id: `s5-a1`, type: `classify`, label: `Actividad 1 · Efecto sobre la técnica`, prompt: `Distingue qué efectos sobre la técnica y la concentración se asocian a una activación moderada y cuáles a una activación excesiva, y relaciona ambos polos con la liberación de catecolaminas (adrenalina y noradrenalina).`, categories: [`Activación moderada`, `Activación excesiva`], items: [ { id: `i1`, text: `Mejora la atención y el estado de alerta`, answer: `Activación moderada` }, { id: `i2`, text: `Aumenta la velocidad de reacción`, answer: `Activación moderada` }, { id: `i3`, text: `Aparece temblor y cae el control motor fino`, answer: `Activación excesiva` }, { id: `i4`, text: `Se dificulta ejecutar secuencias complejas`, answer: `Activación excesiva` } ], feedbackOk: `Exacto. La activación moderada optimiza alerta y reacción; el exceso compromete precisión, control fino y secuencias complejas.`, feedbackBad: `Comprueba el contraste: el exceso entorpece el control fino, la concentración y las secuencias complejas, mientras que un nivel moderado prepara y enfoca.` },
+          { id: `s5-a2`, type: `mcq`, label: `Actividad 2 · Enfoque integral`, prompt: `Si una bailarina pierde precisión en sus movimientos y tiene dificultades para concentrarse debido a los nervios antes de una actuación, ¿a qué se deben estos efectos?`, options: [ `Que dependen únicamente de la cantidad exacta de noradrenalina en el músculo.`, `Que responden al conjunto de respuestas fisiológicas y psicológicas del organismo ante la activación.`, `Que se deben exclusivamente a un déficit agudo de aldosterona.`, `Que la activación moderada siempre produce temblor en los giros.` ], answerIndex: 1, feedbackOk: `Correcto. La presentación subraya que el rendimiento resulta de la interacción de respuestas fisiológicas y psicológicas, no solo de las catecolaminas aisladas.`, feedbackBad: `Revisa ese matiz: los efectos sobre la precisión y la concentración derivan del conjunto de respuestas fisiológicas y psicológicas ante la activación.` }
         ]
       },
       {
-        id: `slide-6`,
-        numberLabel: `Diapositiva 15`,
-        category: `cortisol`,
-        categoryLabel: `Corteza · Cortisol`,
+        id: `slide-6`, numberLabel: `Diapositiva 15`, category: `cortisol`, categoryLabel: `Corteza · Cortisol`,
         title: `Cortisol y eje hipotálamo-hipófisis-suprarrenal`,
-        explanationHtml: `
-          <p>La <strong>corteza suprarrenal</strong> produce <strong>cortisol</strong>, una hormona esencial en la regulación del metabolismo y en la adaptación al estrés.</p>
-          <ul>
-            <li>Su secreción está regulada principalmente por el <strong>eje hipotálamo-hipófisis-suprarrenal (HHA)</strong>.</li>
-            <li>Secuencia del eje: el <strong>hipotálamo</strong> libera <strong>CRH</strong> → la <strong>hipófisis</strong> secreta <strong>ACTH</strong> → la <strong>corteza suprarrenal</strong> produce <strong>cortisol</strong>.</li>
-          </ul>
-        `,
+        explanationHtml: `<p>La <strong>corteza suprarrenal</strong> produce <strong>cortisol</strong>, una hormona esencial en la regulación del metabolismo y en la adaptación al estrés.</p><ul><li>Su secreción está regulada principalmente por el <strong>eje hipotálamo-hipófisis-suprarrenal (HHA)</strong>.</li><li>Secuencia del eje: el <strong>hipotálamo</strong> libera <strong>CRH</strong> → la <strong>hipófisis</strong> secreta <strong>ACTH</strong> → la <strong>corteza suprarrenal</strong> produce <strong>cortisol</strong>.</li></ul>`,
         activities: [
-          {
-            id: `s6-a1`,
-            type: `order`,
-            label: `Actividad 1 · Ordena el eje HHA`,
-            prompt: `Ordena del 1 al 3 la cascada hormonal que regula la secreción de cortisol:`,
-            steps: [
-              { id: `step-1`, text: `La corteza suprarrenal libera cortisol a la sangre.`, answer: `3` },
-              { id: `step-2`, text: `El hipotálamo libera CRH.`, answer: `1` },
-              { id: `step-3`, text: `La hipófisis responde secretando ACTH.`, answer: `2` }
-            ],
-            feedbackOk: `Secuencia perfecta: Hipotálamo (CRH) → Hipófisis (ACTH) → Corteza suprarrenal (Cortisol).`,
-            feedbackBad: `El orden correcto sigue el eje de arriba abajo: 1.º hipotálamo (CRH), 2.º hipófisis (ACTH) y 3.º corteza suprarrenal (cortisol).`
-          },
-          {
-            id: `s6-a2`,
-            type: `mcq`,
-            label: `Actividad 2 · Síntesis y función global`,
-            prompt: `¿Dónde se produce el cortisol y en qué dos grandes ámbitos participa principalmente?`,
-            options: [
-              `En la médula suprarrenal; participa en la dilatación bronquial inmediata.`,
-              `En la corteza suprarrenal; participa en la regulación del metabolismo y la adaptación al estrés.`,
-              `En la tiroides; participa en la absorción renal de sodio.`,
-              `En la hipófisis; participa únicamente en la contracción cardíaca.`
-            ],
-            answerIndex: 1,
-            feedbackOk: `Correcto. El cortisol se produce en la corteza suprarrenal y regula el metabolismo y la adaptación al estrés.`,
-            feedbackBad: `No es esa opción: el cortisol procede de la corteza suprarrenal y actúa sobre el metabolismo y la adaptación al estrés.`
-          }
+          { id: `s6-a1`, type: `order`, label: `Actividad 1 · Ordena el eje HHA`, prompt: `Ordena del 1 al 3 la cascada hormonal que regula la secreción de cortisol:`, steps: [ { id: `step-1`, text: `La corteza suprarrenal libera cortisol a la sangre.`, answer: `3` }, { id: `step-2`, text: `El hipotálamo libera CRH.`, answer: `1` }, { id: `step-3`, text: `La hipófisis responde secretando ACTH.`, answer: `2` } ], feedbackOk: `Secuencia perfecta: Hipotálamo (CRH) → Hipófisis (ACTH) → Corteza suprarrenal (Cortisol).`, feedbackBad: `El orden correcto sigue el eje de arriba abajo: 1.º hipotálamo (CRH), 2.º hipófisis (ACTH) y 3.º corteza suprarrenal (cortisol).` },
+          { id: `s6-a2`, type: `mcq`, label: `Actividad 2 · Síntesis y función global`, prompt: `¿Dónde se produce el cortisol y en qué dos grandes ámbitos participa principalmente?`, options: [ `En la médula suprarrenal; participa en la dilatación bronquial inmediata.`, `En la corteza suprarrenal; participa en la regulación del metabolismo y la adaptación al estrés.`, `En la tiroides; participa en la absorción renal de sodio.`, `En la hipófisis; participa únicamente en la contracción cardíaca.` ], answerIndex: 1, feedbackOk: `Correcto. El cortisol se produce en la corteza suprarrenal y regula el metabolismo y la adaptación al estrés.`, feedbackBad: `No es esa opción: el cortisol procede de la corteza suprarrenal y actúa sobre el metabolismo y la adaptación al estrés.` }
         ]
       },
       {
-        id: `slide-7`,
-        numberLabel: `Diapositiva 16`,
-        category: `cortisol`,
-        categoryLabel: `Corteza · Cortisol`,
+        id: `slide-7`, numberLabel: `Diapositiva 16`, category: `cortisol`, categoryLabel: `Corteza · Cortisol`,
         title: `Estímulos de liberación y ritmo circadiano`,
-        explanationHtml: `
-          <p><strong>¿Cuándo aumenta la liberación de cortisol?</strong></p>
-          <ul>
-            <li>Durante el ejercicio físico intenso o prolongado.</li>
-            <li>Ante situaciones de estrés físico o psicológico.</li>
-            <li>En situaciones de hipoglucemia.</li>
-            <li>Durante enfermedades o lesiones.</li>
-          </ul>
-          <p><strong>Ritmo circadiano:</strong> en una persona con sueño nocturno habitual, el cortisol alcanza su nivel máximo <strong>por la mañana, alrededor del despertar</strong>, y desciende progresivamente hacia la noche.</p>
-          <div class="circadian-mini">
-            <p class="circadian-caption">Perfil orientativo del ritmo circadiano del cortisol (sueño nocturno habitual)</p>
-            <svg viewBox="0 0 320 96" width="100%" height="96" role="img" aria-label="Curva esquemática del cortisol con pico al despertar por la mañana y mínimos nocturnos">
-              <line x1="20" y1="76" x2="300" y2="76" stroke="var(--outline-variant)" stroke-width="1" />
-              <line x1="20" y1="45" x2="300" y2="45" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
-              <path d="M 20 68 C 48 64, 62 20, 86 18 C 118 16, 155 48, 210 58 C 250 65, 278 68, 300 68" fill="none" stroke="var(--data-1)" stroke-width="2.5" stroke-linecap="round" />
-              <circle cx="86" cy="18" r="4" fill="var(--data-2)" />
-              <text x="86" y="12" text-anchor="middle" font-family="Figtree, sans-serif" font-size="9" font-weight="700" fill="var(--secondary)">Pico al despertar</text>
-              <text x="28" y="89" font-family="Figtree, sans-serif" font-size="9" fill="var(--on-surface-variant)">00:00</text>
-              <text x="86" y="89" text-anchor="middle" font-family="Figtree, sans-serif" font-size="9" fill="var(--on-surface-variant)">Mañana</text>
-              <text x="190" y="89" text-anchor="middle" font-family="Figtree, sans-serif" font-size="9" fill="var(--on-surface-variant)">Tarde</text>
-              <text x="292" y="89" text-anchor="end" font-family="Figtree, sans-serif" font-size="9" fill="var(--on-surface-variant)">Noche</text>
-            </svg>
-          </div>
-        `,
+        explanationHtml: `<p><strong>¿Cuándo aumenta la liberación de cortisol?</strong></p><ul><li>Durante el ejercicio físico intenso o prolongado.</li><li>Ante situaciones de estrés físico o psicológico.</li><li>En situaciones de hipoglucemia.</li><li>Durante enfermedades o lesiones.</li></ul><p><strong>Ritmo circadiano:</strong> en una persona con sueño nocturno habitual, el cortisol alcanza su nivel máximo <strong>por la mañana, alrededor del despertar</strong>, y desciende progresivamente hacia la noche.</p><div class="circadian-mini"><p class="circadian-caption">Perfil orientativo del ritmo circadiano del cortisol (sueño nocturno habitual)</p><svg viewBox="0 0 320 96" width="100%" height="96" role="img" aria-label="Curva esquemática del cortisol con pico al despertar por la mañana y mínimos nocturnos"><line x1="20" y1="76" x2="300" y2="76" stroke="var(--outline-variant)" stroke-width="1" /><line x1="20" y1="45" x2="300" y2="45" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" /><path d="M 20 68 C 48 64, 62 20, 86 18 C 118 16, 155 48, 210 58 C 250 65, 278 68, 300 68" fill="none" stroke="var(--data-1)" stroke-width="2.5" stroke-linecap="round" /><circle cx="86" cy="18" r="4" fill="var(--data-2)" /><text x="86" y="12" text-anchor="middle" font-family="Figtree, sans-serif" font-size="9" font-weight="700" fill="var(--secondary)">Pico al despertar</text><text x="28" y="89" font-family="Figtree, sans-serif" font-size="9" fill="var(--on-surface-variant)">00:00</text><text x="86" y="89" text-anchor="middle" font-family="Figtree, sans-serif" font-size="9" fill="var(--on-surface-variant)">Mañana</text><text x="190" y="89" text-anchor="middle" font-family="Figtree, sans-serif" font-size="9" fill="var(--on-surface-variant)">Tarde</text><text x="292" y="89" text-anchor="end" font-family="Figtree, sans-serif" font-size="9" fill="var(--on-surface-variant)">Noche</text></svg></div>`,
         activities: [
-          {
-            id: `s7-a1`,
-            type: `mcq`,
-            label: `Actividad 1 · Pregunta 3 de la presentación`,
-            prompt: `En una persona con un ritmo habitual de sueño nocturno, ¿cuándo suelen ser más elevados los niveles de cortisol?`,
-            options: [
-              `A. Alrededor de la medianoche.`,
-              `B. A última hora de la tarde.`,
-              `C. Durante las primeras horas de sueño.`,
-              `D. Por la mañana, alrededor del despertar.`
-            ],
-            answerIndex: 3,
-            feedbackOk: `Correcto (D). El ritmo circadiano eleva el cortisol por la mañana alrededor del despertar para activar el organismo al iniciar el día.`,
-            feedbackBad: `Incorrecto. En un patrón de sueño nocturno habitual, el pico máximo de cortisol ocurre por la mañana, alrededor del despertar (opción D).`
-          },
-          {
-            id: `s7-a2`,
-            type: `mcq`,
-            label: `Actividad 2 · Disparadores fisiológicos`,
-            prompt: `¿Cuál de las siguientes situaciones NO estimula habitualmente la secreción de cortisol?`,
-            options: [
-              `Ejercicio físico intenso o prolongado.`,
-              `Situaciones de hipoglucemia.`,
-              `Enfermedades o lesiones.`,
-              `Reposo nocturno profundo sin estrés ni hipoglucemia.`
-            ],
-            answerIndex: 3,
-            feedbackOk: `Bien detectado. El ejercicio intenso/prolongado, el estrés físico o psicológico, la hipoglucemia y las enfermedades o lesiones sí elevan el cortisol.`,
-            feedbackBad: `Fíjate bien: la hipoglucemia, las lesiones y el ejercicio intenso sí disparan el cortisol; el reposo nocturno profundo es precisamente el momento de niveles más bajos.`
-          }
+          { id: `s7-a1`, type: `mcq`, label: `Actividad 1 · Pregunta 3 de la presentación`, prompt: `En una persona con un ritmo habitual de sueño nocturno, ¿cuándo suelen ser más elevados los niveles de cortisol?`, options: [`A. Alrededor de la medianoche.`, `B. A última hora de la tarde.`, `C. Durante las primeras horas de sueño.`, `D. Por la mañana, alrededor del despertar.`], answerIndex: 3, feedbackOk: `Correcto (D). El ritmo circadiano eleva el cortisol por la mañana alrededor del despertar para activar el organismo al iniciar el día.`, feedbackBad: `Incorrecto. En un patrón de sueño nocturno habitual, el pico máximo de cortisol ocurre por la mañana, alrededor del despertar (opción D).` },
+          { id: `s7-a2`, type: `mcq`, label: `Actividad 2 · Disparadores fisiológicos`, prompt: `¿Cuál de las siguientes situaciones NO estimula habitualmente la secreción de cortisol?`, options: [ `Ejercicio físico intenso o prolongado.`, `Situaciones de hipoglucemia.`, `Enfermedades o lesiones.`, `Reposo nocturno profundo sin estrés ni hipoglucemia.` ], answerIndex: 3, feedbackOk: `Bien detectado. El ejercicio intenso/prolongado, el estrés físico o psicológico, la hipoglucemia y las enfermedades o lesiones sí elevan el cortisol.`, feedbackBad: `Fíjate bien: la hipoglucemia, las lesiones y el ejercicio intenso sí disparan el cortisol; el reposo nocturno profundo es precisamente el momento de niveles más bajos.` }
         ]
       },
       {
-        id: `slide-8`,
-        numberLabel: `Diapositiva 17`,
-        category: `cortisol`,
-        categoryLabel: `Corteza · Cortisol`,
+        id: `slide-8`, numberLabel: `Diapositiva 17`, category: `cortisol`, categoryLabel: `Corteza · Cortisol`,
         title: `Retroalimentación negativa y funciones del cortisol`,
-        explanationHtml: `
-          <p><strong>Retroalimentación negativa:</strong> cuando el cortisol se eleva en sangre, frena al hipotálamo y a la hipófisis, <strong>reduciendo la liberación de CRH y ACTH</strong> para evitar una sobreproducción continua.</p>
-          <p><strong>Cuatro funciones principales del cortisol:</strong></p>
-          <ul>
-            <li><strong>Energía:</strong> mantiene la disponibilidad de glucosa y moviliza las reservas energéticas.</li>
-            <li><strong>Inflamación:</strong> regula el sistema inmunitario y limita la inflamación excesiva.</li>
-            <li><strong>Presión arterial:</strong> contribuye a mantenerla.</li>
-            <li><strong>Adaptación al estrés:</strong> ayuda a afrontar situaciones de elevada demanda física o emocional.</li>
-          </ul>
-          <p>A diferencia de la adrenalina, sus efectos son <strong>más lentos y duraderos</strong>.</p>
-        `,
+        explanationHtml: `<p><strong>Retroalimentación negativa:</strong> cuando el cortisol se eleva en sangre, frena al hipotálamo y a la hipófisis, <strong>reduciendo la liberación de CRH y ACTH</strong> para evitar una sobreproducción continua.</p><p><strong>Cuatro funciones principales del cortisol:</strong></p><ul><li><strong>Energía:</strong> mantiene la disponibilidad de glucosa y moviliza las reservas energéticas.</li><li><strong>Inflamación:</strong> regula el sistema inmunitario y limita la inflamación excesiva.</li><li><strong>Presión arterial:</strong> contribuye a mantenerla.</li><li><strong>Adaptación al estrés:</strong> ayuda a afrontar situaciones de elevada demanda física o emocional.</li></ul><p>A diferencia de la adrenalina, sus efectos son <strong>más lentos y duraderos</strong>.</p>`,
         activities: [
-          {
-            id: `s8-a1`,
-            type: `mcq`,
-            label: `Actividad 1 · Pregunta 4 de la presentación`,
-            prompt: `¿Qué ocurre mediante la retroalimentación negativa del cortisol?`,
-            options: [
-              `Se reduce la liberación de CRH y ACTH.`,
-              `Se estimula la producción de hormonas tiroideas.`,
-              `Aumenta la liberación de ACTH.`,
-              `Se estimula la secreción de adrenalina.`
-            ],
-            answerIndex: 0,
-            feedbackOk: `Correcto. Al alcanzar niveles suficientes, el cortisol inhibe el eje reduciendo la liberación de CRH (hipotálamo) y ACTH (hipófisis).`,
-            feedbackBad: `Revisa el mecanismo: la retroalimentación negativa actúa como freno, reduciendo la liberación de CRH y ACTH.`
-          },
-          {
-            id: `s8-a2`,
-            type: `match`,
-            label: `Actividad 2 · Funciones y perfil temporal`,
-            prompt: `Empareja cada dimensión del cortisol con la descripción que figura en la diapositiva:`,
-            rows: [
-              {
-                id: `r1`,
-                text: `Energía`,
-                options: [
-                  `Mantiene la glucosa disponible y moviliza reservas`,
-                  `Limita la inflamación excesiva`,
-                  `Efectos más lentos y duraderos que la adrenalina`
-                ],
-                answer: `Mantiene la glucosa disponible y moviliza reservas`
-              },
-              {
-                id: `r2`,
-                text: `Inflamación`,
-                options: [
-                  `Mantiene la glucosa disponible y moviliza reservas`,
-                  `Regula el sistema inmunitario y limita la inflamación excesiva`,
-                  `Aumenta la pérdida de sodio por el sudor`
-                ],
-                answer: `Regula el sistema inmunitario y limita la inflamación excesiva`
-              },
-              {
-                id: `r3`,
-                text: `Presión arterial`,
-                options: [
-                  `Contribuye a mantenerla`,
-                  `La reduce bruscamente en segundos`,
-                  `La sustituye por TSH`
-                ],
-                answer: `Contribuye a mantenerla`
-              },
-              {
-                id: `r4`,
-                text: `Diferencia frente a la adrenalina`,
-                options: [
-                  `Efectos más rápidos y de pocos segundos`,
-                  `Efectos generalmente más lentos y duraderos`,
-                  `Se libera solo en la médula suprarrenal`
-                ],
-                answer: `Efectos generalmente más lentos y duraderos`
-              }
-            ],
-            feedbackOk: `Excelente. Has integrado las funciones del cortisol (energía, inflamación, presión arterial y adaptación) y su cinética más lenta y duradera.`,
-            feedbackBad: `Algún emparejamiento no coincide. Recuerda: energía = glucosa/reservas; inflamación = regulación inmunitaria; presión arterial = mantenimiento; frente a adrenalina = efectos más lentos y duraderos.`
-          }
+          { id: `s8-a1`, type: `mcq`, label: `Actividad 1 · Pregunta 4 de la presentación`, prompt: `¿Qué ocurre mediante la retroalimentación negativa del cortisol?`, options: [ `Se reduce la liberación de CRH y ACTH.`, `Se estimula la producción de hormonas tiroideas.`, `Aumenta la liberación de ACTH.`, `Se estimula la secreción de adrenalina.` ], answerIndex: 0, feedbackOk: `Correcto. Al alcanzar niveles suficientes, el cortisol inhibe el eje reduciendo la liberación de CRH (hipotálamo) y ACTH (hipófisis).`, feedbackBad: `Revisa el mecanismo: la retroalimentación negativa actúa como freno, reduciendo la liberación de CRH y ACTH.` },
+          { id: `s8-a2`, type: `match`, label: `Actividad 2 · Funciones y perfil temporal`, prompt: `Empareja cada dimensión del cortisol con la descripción que figura en la diapositiva:`, rows: [ { id: `r1`, text: `Energía`, options: [`Mantiene la glucosa disponible y moviliza reservas`, `Limita la inflamación excesiva`, `Efectos más lentos y duraderos que la adrenalina`], answer: `Mantiene la glucosa disponible y moviliza reservas` }, { id: `r2`, text: `Inflamación`, options: [`Mantiene la glucosa disponible y moviliza reservas`, `Regula el sistema inmunitario y limita la inflamación excesiva`, `Aumenta la pérdida de sodio por el sudor`], answer: `Regula el sistema inmunitario y limita la inflamación excesiva` }, { id: `r3`, text: `Presión arterial`, options: [`Contribuye a mantenerla`, `La reduce bruscamente en segundos`, `La sustituye por TSH`], answer: `Contribuye a mantenerla` }, { id: `r4`, text: `Diferencia frente a la adrenalina`, options: [`Efectos más rápidos y de pocos segundos`, `Efectos generalmente más lentos y duraderos`, `Se libera solo en la médula suprarrenal`], answer: `Efectos generalmente más lentos y duraderos` } ], feedbackOk: `Excelente. Has integrado las funciones del cortisol (energía, inflamación, presión arterial y adaptación) y su cinética más lenta y duradera.`, feedbackBad: `Algún emparejamiento no coincide. Recuerda: energía = glucosa/reservas; inflamación = regulación inmunitaria; presión arterial = mantenimiento; frente a adrenalina = efectos más lentos y duraderos.` }
         ]
       }
     ];
@@ -1440,34 +1577,36 @@
       openExplanations: {},
       answers: {},
       checked: {},
-      plannerData: {}
+      plannerData: {},
+      lang: `es`,
+      student: { name: ``, startDate: ``, endDate: `` }
     };
+
+    const STORAGE_KEY = `fisiologia_tema7B_session`;
 
     function getAllActivityCount() {
       let total = 0;
-      for (let i = 0; i < SLIDES.length; i++) {
-        total += SLIDES[i].activities.length;
-      }
+      for (let i = 0; i < SLIDES.length; i++) total += SLIDES[i].activities.length;
       return total;
+    }
+
+    function getAllActivitiesOrdered() {
+      const list = [];
+      for (let i = 0; i < SLIDES.length; i++) {
+        for (let j = 0; j < SLIDES[i].activities.length; j++) {
+          list.push({ slide: SLIDES[i], activity: SLIDES[i].activities[j] });
+        }
+      }
+      return list;
     }
 
     function isActivityAnswered(act) {
       const val = appState.answers[act.id];
-      if (act.type === `mcq` || act.type === `tf` || act.type === `hydration`) {
-        return val !== undefined && val !== null;
-      }
-      if (act.type === `multi`) {
-        return Array.isArray(val) && val.length > 0;
-      }
-      if (act.type === `classify`) {
-        return val && Object.keys(val).length === act.items.length;
-      }
-      if (act.type === `match`) {
-        return val && Object.keys(val).length === act.rows.length && act.rows.every(function (r) { return Boolean(val[r.id]); });
-      }
-      if (act.type === `order`) {
-        return val && Object.keys(val).length === act.steps.length && act.steps.every(function (s) { return Boolean(val[s.id]); });
-      }
+      if (act.type === `mcq` || act.type === `tf` || act.type === `hydration`) return val !== undefined && val !== null;
+      if (act.type === `multi`) return Array.isArray(val) && val.length > 0;
+      if (act.type === `classify`) return val && Object.keys(val).length === act.items.length;
+      if (act.type === `match`) return val && Object.keys(val).length === act.rows.length && act.rows.every(function (r) { return Boolean(val[r.id]); });
+      if (act.type === `order`) return val && Object.keys(val).length === act.steps.length && act.steps.every(function (s) { return Boolean(val[s.id]); });
       if (act.type === `planner`) {
         const p = appState.plannerData[act.id];
         return Boolean(p && p.moment && p.pause);
@@ -1477,20 +1616,14 @@
 
     function gradeActivity(act) {
       const val = appState.answers[act.id];
-      if (act.type === `mcq`) {
-        return val === act.answerIndex;
-      }
-      if (act.type === `tf`) {
-        return val === act.answer;
-      }
+      if (act.type === `mcq`) return val === act.answerIndex;
+      if (act.type === `tf`) return val === act.answer;
       if (act.type === `multi`) {
         if (!Array.isArray(val)) return false;
         const sortedA = val.slice().sort(function (a, b) { return a - b; });
         const sortedB = act.correctIndices.slice().sort(function (a, b) { return a - b; });
         if (sortedA.length !== sortedB.length) return false;
-        for (let i = 0; i < sortedA.length; i++) {
-          if (sortedA[i] !== sortedB[i]) return false;
-        }
+        for (let i = 0; i < sortedA.length; i++) if (sortedA[i] !== sortedB[i]) return false;
         return true;
       }
       if (act.type === `classify`) {
@@ -1509,22 +1642,17 @@
         const p = appState.plannerData[act.id];
         return Boolean(p && p.moment && p.pause);
       }
-      if (act.type === `hydration`) {
-        return val === `opt-1`;
-      }
+      if (act.type === `hydration`) return val === `opt-1`;
       return false;
     }
 
     function getSlideStatus(slide) {
-      let checkedCount = 0;
-      let correctCount = 0;
+      let checkedCount = 0, correctCount = 0;
       for (let i = 0; i < slide.activities.length; i++) {
         const act = slide.activities[i];
         if (appState.checked[act.id]) {
           checkedCount++;
-          if (gradeActivity(act)) {
-            correctCount++;
-          }
+          if (gradeActivity(act)) correctCount++;
         }
       }
       if (checkedCount === 0) return `pending`;
@@ -1541,12 +1669,41 @@
             openExplanations: appState.openExplanations,
             answers: appState.answers,
             checked: appState.checked,
-            plannerData: appState.plannerData
+            plannerData: appState.plannerData,
+            lang: appState.lang,
+            student: appState.student
           });
-        } catch (err) {
-          /* Persistencia silenciosa si falla el canal del visor */
-        }
+        } catch (err) {}
       }
+    }
+
+    function showSessionMessage(text, status) {
+      const msg = document.getElementById(`session-message`);
+      if (!msg) return;
+      msg.textContent = text;
+      msg.removeAttribute(`data-status`);
+      if (status) msg.setAttribute(`data-status`, status);
+      if (text) {
+        setTimeout(function () {
+          if (msg.textContent === text) msg.textContent = ``;
+        }, 3500);
+      }
+    }
+
+    /* ============ NUEVA FUNCIÓN: detectar si el modo pantalla completa está activo ============ */
+    function isFullscreenOpen() {
+      const overlay = document.getElementById('fullscreen-overlay');
+      return overlay && !overlay.hasAttribute('hidden');
+    }
+
+    /* ============ NUEVA FUNCIÓN: refresca la vista correcta según el modo ============ */
+    function refreshView() {
+      if (isFullscreenOpen()) {
+        renderFullscreen();
+      } else {
+        renderSlides();
+      }
+      updateStats();
     }
 
     function setFilter(nextFilter) {
@@ -1554,81 +1711,64 @@
       const buttons = document.querySelectorAll(`.filter-btn`);
       for (let i = 0; i < buttons.length; i++) {
         const btn = buttons[i];
-        const isMatch = btn.getAttribute(`data-filter`) === nextFilter;
-        btn.setAttribute(`aria-pressed`, isMatch ? `true` : `false`);
+        btn.setAttribute(`aria-pressed`, btn.getAttribute(`data-filter`) === nextFilter ? `true` : `false`);
       }
-      renderSlides();
+      refreshView();
       persistState();
     }
 
     function toggleExplanation(slideId) {
       appState.openExplanations[slideId] = !appState.openExplanations[slideId];
-      renderSlides();
-      updateStats();
+      refreshView();
       persistState();
     }
 
     function selectMcq(actId, idx) {
       appState.answers[actId] = idx;
       appState.checked[actId] = false;
-      renderSlides();
-      updateStats();
+      refreshView();
       persistState();
     }
 
     function toggleMulti(actId, idx) {
       const current = Array.isArray(appState.answers[actId]) ? appState.answers[actId].slice() : [];
       const pos = current.indexOf(idx);
-      if (pos >= 0) {
-        current.splice(pos, 1);
-      } else {
-        current.push(idx);
-      }
+      if (pos >= 0) current.splice(pos, 1);
+      else current.push(idx);
       appState.answers[actId] = current;
       appState.checked[actId] = false;
-      renderSlides();
-      updateStats();
+      refreshView();
       persistState();
     }
 
     function selectTf(actId, choice) {
       appState.answers[actId] = choice;
       appState.checked[actId] = false;
-      renderSlides();
-      updateStats();
+      refreshView();
       persistState();
     }
 
     function setClassify(actId, itemId, category) {
-      if (!appState.answers[actId] || typeof appState.answers[actId] !== `object`) {
-        appState.answers[actId] = {};
-      }
+      if (!appState.answers[actId] || typeof appState.answers[actId] !== `object`) appState.answers[actId] = {};
       appState.answers[actId][itemId] = category;
       appState.checked[actId] = false;
-      renderSlides();
-      updateStats();
+      refreshView();
       persistState();
     }
 
     function setMatch(actId, rowId, value) {
-      if (!appState.answers[actId] || typeof appState.answers[actId] !== `object`) {
-        appState.answers[actId] = {};
-      }
+      if (!appState.answers[actId] || typeof appState.answers[actId] !== `object`) appState.answers[actId] = {};
       appState.answers[actId][rowId] = value;
       appState.checked[actId] = false;
-      renderSlides();
-      updateStats();
+      refreshView();
       persistState();
     }
 
     function setOrder(actId, stepId, value) {
-      if (!appState.answers[actId] || typeof appState.answers[actId] !== `object`) {
-        appState.answers[actId] = {};
-      }
+      if (!appState.answers[actId] || typeof appState.answers[actId] !== `object`) appState.answers[actId] = {};
       appState.answers[actId][stepId] = value;
       appState.checked[actId] = false;
-      renderSlides();
-      updateStats();
+      refreshView();
       persistState();
     }
 
@@ -1638,50 +1778,44 @@
       }
       appState.plannerData[actId][field] = value;
       appState.checked[actId] = false;
-      updateStats();
+      refreshView();
       persistState();
     }
 
     function selectHydration(actId, optionId) {
       appState.answers[actId] = optionId;
       appState.checked[actId] = true;
-      renderSlides();
-      updateStats();
+      refreshView();
       persistState();
     }
 
     function checkActivity(actId) {
       appState.checked[actId] = true;
-      renderSlides();
-      updateStats();
+      refreshView();
       persistState();
     }
 
     function jumpToSlide(slideId) {
-      if (appState.filter !== `all`) {
-        setFilter(`all`);
-      }
+      if (appState.filter !== `all`) setFilter(`all`);
       const target = document.getElementById(slideId);
-      if (target) {
-        target.scrollIntoView({ behavior: `smooth`, block: `start` });
-      }
+      if (target) target.scrollIntoView({ behavior: `smooth`, block: `start` });
     }
 
     function handleReset(btn) {
       if (!btn) return;
       if (btn.getAttribute(`data-armed`) !== `true`) {
         btn.setAttribute(`data-armed`, `true`);
-        btn.textContent = `Pulsa otra vez para reiniciar`;
+        btn.textContent = t('reset.confirm');
         return;
       }
       btn.setAttribute(`data-armed`, `false`);
-      btn.textContent = `Reiniciar repaso`;
+      btn.textContent = t('reset.btn');
       appState.answers = {};
       appState.checked = {};
       appState.openExplanations = {};
       appState.plannerData = {};
       setFilter(`all`);
-      updateStats();
+      refreshView();
       persistState();
     }
 
@@ -1694,9 +1828,7 @@
     }
 
     function buildHelpIcon(isOpen) {
-      if (isOpen) {
-        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
-      }
+      if (isOpen) return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
       return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>`;
     }
 
@@ -1705,22 +1837,14 @@
       const answered = isActivityAnswered(act);
       const isCorrect = isChecked && gradeActivity(act);
       let boxState = ``;
-      if (isChecked) {
-        boxState = isCorrect ? `correct` : `incorrect`;
-      }
+      if (isChecked) boxState = isCorrect ? `correct` : `incorrect`;
 
-      let statusChip = `<span class="chip" data-status="info">Pendiente</span>`;
-      if (isChecked && isCorrect) {
-        statusChip = `<span class="chip" data-status="ok">Correcto</span>`;
-      } else if (isChecked && !isCorrect) {
-        statusChip = `<span class="chip" data-status="alert">Revisar</span>`;
-      } else if (answered) {
-        statusChip = `<span class="chip" data-status="warn">Listo para comprobar</span>`;
-      }
+      let statusChip = `<span class="chip" data-status="info">${t('chip.pending')}</span>`;
+      if (isChecked && isCorrect) statusChip = `<span class="chip" data-status="ok">${t('chip.correct')}</span>`;
+      else if (isChecked && !isCorrect) statusChip = `<span class="chip" data-status="alert">${t('chip.review')}</span>`;
+      else if (answered) statusChip = `<span class="chip" data-status="warn">${t('chip.ready')}</span>`;
 
-      let bodyHtml = ``;
-      let footerHtml = ``;
-      let feedbackHtml = ``;
+      let bodyHtml = ``, footerHtml = ``, feedbackHtml = ``;
 
       if (act.type === `mcq`) {
         const selected = appState.answers[act.id];
@@ -1733,22 +1857,11 @@
             if (i === act.answerIndex) gradeAttr = `data-grade="correct"`;
             else if (isSel && i !== act.answerIndex) gradeAttr = `data-grade="wrong"`;
           }
-          bodyHtml += `
-            <button type="button" class="option-btn" role="radio" aria-checked="${isSel ? `true` : `false`}" data-selected="${isSel ? `true` : `false`}" ${gradeAttr} onclick="selectMcq('${act.id}', ${i})">
-              <span class="opt-marker">${letters[i]}</span>
-              <span>${escapeHtml(act.options[i])}</span>
-            </button>
-          `;
+          bodyHtml += `<button type="button" class="option-btn" role="radio" aria-checked="${isSel ? `true` : `false`}" data-selected="${isSel ? `true` : `false`}" ${gradeAttr} onclick="selectMcq('${act.id}', ${i})"><span class="opt-marker">${letters[i]}</span><span>${escapeHtml(act.options[i])}</span></button>`;
         }
         bodyHtml += `</div>`;
-        footerHtml = `
-          <div class="activity-footer">
-            <button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">Comprobar respuesta</button>
-          </div>
-        `;
-        if (isChecked) {
-          feedbackHtml = `<div class="feedback-banner" data-status="${isCorrect ? `ok` : `alert`}">${escapeHtml(isCorrect ? act.feedbackOk : act.feedbackBad)}</div>`;
-        }
+        footerHtml = `<div class="activity-footer"><button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">${t('check.answer')}</button></div>`;
+        if (isChecked) feedbackHtml = `<div class="feedback-banner" data-status="${isCorrect ? `ok` : `alert`}">${escapeHtml(isCorrect ? act.feedbackOk : act.feedbackBad)}</div>`;
       } else if (act.type === `multi`) {
         const selectedList = Array.isArray(appState.answers[act.id]) ? appState.answers[act.id] : [];
         bodyHtml = `<div class="options-list" role="group" aria-label="${escapeHtml(act.label)}">`;
@@ -1761,22 +1874,11 @@
             else if (isSel && !isTarget) gradeAttr = `data-grade="wrong"`;
             else if (!isSel && isTarget) gradeAttr = `data-grade="correct"`;
           }
-          bodyHtml += `
-            <button type="button" class="option-btn" role="checkbox" aria-checked="${isSel ? `true` : `false`}" data-selected="${isSel ? `true` : `false`}" ${gradeAttr} onclick="toggleMulti('${act.id}', ${i})">
-              <span class="opt-marker">${isSel ? `✓` : ``}</span>
-              <span>${escapeHtml(act.options[i])}</span>
-            </button>
-          `;
+          bodyHtml += `<button type="button" class="option-btn" role="checkbox" aria-checked="${isSel ? `true` : `false`}" data-selected="${isSel ? `true` : `false`}" ${gradeAttr} onclick="toggleMulti('${act.id}', ${i})"><span class="opt-marker">${isSel ? `✓` : ``}</span><span>${escapeHtml(act.options[i])}</span></button>`;
         }
         bodyHtml += `</div>`;
-        footerHtml = `
-          <div class="activity-footer">
-            <button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">Comprobar selección</button>
-          </div>
-        `;
-        if (isChecked) {
-          feedbackHtml = `<div class="feedback-banner" data-status="${isCorrect ? `ok` : `alert`}">${escapeHtml(isCorrect ? act.feedbackOk : act.feedbackBad)}</div>`;
-        }
+        footerHtml = `<div class="activity-footer"><button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">${t('check.selection')}</button></div>`;
+        if (isChecked) feedbackHtml = `<div class="feedback-banner" data-status="${isCorrect ? `ok` : `alert`}">${escapeHtml(isCorrect ? act.feedbackOk : act.feedbackBad)}</div>`;
       } else if (act.type === `tf`) {
         const selected = appState.answers[act.id];
         const opts = [`Verdadero`, `Falso`];
@@ -1784,19 +1886,11 @@
         for (let i = 0; i < opts.length; i++) {
           const opt = opts[i];
           const isSel = selected === opt;
-          bodyHtml += `
-            <button type="button" class="seg-btn" aria-pressed="${isSel ? `true` : `false`}" onclick="selectTf('${act.id}', '${opt}')">${opt}</button>
-          `;
+          bodyHtml += `<button type="button" class="seg-btn" aria-pressed="${isSel ? `true` : `false`}" onclick="selectTf('${act.id}', '${opt}')">${opt}</button>`;
         }
         bodyHtml += `</div>`;
-        footerHtml = `
-          <div class="activity-footer">
-            <button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">Comprobar</button>
-          </div>
-        `;
-        if (isChecked) {
-          feedbackHtml = `<div class="feedback-banner" data-status="${isCorrect ? `ok` : `alert`}">${escapeHtml(isCorrect ? act.feedbackOk : act.feedbackBad)}</div>`;
-        }
+        footerHtml = `<div class="activity-footer"><button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">${t('check.check')}</button></div>`;
+        if (isChecked) feedbackHtml = `<div class="feedback-banner" data-status="${isCorrect ? `ok` : `alert`}">${escapeHtml(isCorrect ? act.feedbackOk : act.feedbackBad)}</div>`;
       } else if (act.type === `classify`) {
         const map = appState.answers[act.id] || {};
         bodyHtml = `<div class="classify-list">`;
@@ -1804,9 +1898,7 @@
           const item = act.items[i];
           const chosen = map[item.id] || ``;
           let rowGrade = ``;
-          if (isChecked) {
-            rowGrade = chosen === item.answer ? `data-grade="correct"` : `data-grade="wrong"`;
-          }
+          if (isChecked) rowGrade = chosen === item.answer ? `data-grade="correct"` : `data-grade="wrong"`;
           bodyHtml += `<div class="classify-row" ${rowGrade}><span class="classify-text">${escapeHtml(item.text)}</span><div class="seg-row">`;
           for (let c = 0; c < act.categories.length; c++) {
             const cat = act.categories[c];
@@ -1816,14 +1908,8 @@
           bodyHtml += `</div></div>`;
         }
         bodyHtml += `</div>`;
-        footerHtml = `
-          <div class="activity-footer">
-            <button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">Comprobar clasificación</button>
-          </div>
-        `;
-        if (isChecked) {
-          feedbackHtml = `<div class="feedback-banner" data-status="${isCorrect ? `ok` : `alert`}">${escapeHtml(isCorrect ? act.feedbackOk : act.feedbackBad)}</div>`;
-        }
+        footerHtml = `<div class="activity-footer"><button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">${t('check.classify')}</button></div>`;
+        if (isChecked) feedbackHtml = `<div class="feedback-banner" data-status="${isCorrect ? `ok` : `alert`}">${escapeHtml(isCorrect ? act.feedbackOk : act.feedbackBad)}</div>`;
       } else if (act.type === `match`) {
         const map = appState.answers[act.id] || {};
         bodyHtml = `<div class="classify-list">`;
@@ -1832,32 +1918,12 @@
           const chosen = map[row.id] || ``;
           const selectId = `${act.id}-${row.id}`;
           let rowGrade = ``;
-          if (isChecked) {
-            rowGrade = chosen === row.answer ? `data-grade="correct"` : `data-grade="wrong"`;
-          }
-          bodyHtml += `
-            <div class="classify-row" ${rowGrade}>
-              <div class="field-group">
-                <label class="field-label" for="${selectId}">${escapeHtml(row.text)}</label>
-                <select class="field-select" id="${selectId}" onchange="setMatch('${act.id}', '${row.id}', this.value)">
-                  <option value="">Selecciona una correspondencia…</option>
-                  ${row.options.map(function (opt) {
-                    return `<option value="${escapeHtml(opt)}" ${chosen === opt ? `selected` : ``}>${escapeHtml(opt)}</option>`;
-                  }).join(``)}
-                </select>
-              </div>
-            </div>
-          `;
+          if (isChecked) rowGrade = chosen === row.answer ? `data-grade="correct"` : `data-grade="wrong"`;
+          bodyHtml += `<div class="classify-row" ${rowGrade}><div class="field-group"><label class="field-label" for="${selectId}">${escapeHtml(row.text)}</label><select class="field-select" id="${selectId}" onchange="setMatch('${act.id}', '${row.id}', this.value)"><option value="">${t('match.placeholder')}</option>${row.options.map(function (opt) { return `<option value="${escapeHtml(opt)}" ${chosen === opt ? `selected` : ``}>${escapeHtml(opt)}</option>`; }).join(``)}</select></div></div>`;
         }
         bodyHtml += `</div>`;
-        footerHtml = `
-          <div class="activity-footer">
-            <button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">Comprobar parejas</button>
-          </div>
-        `;
-        if (isChecked) {
-          feedbackHtml = `<div class="feedback-banner" data-status="${isCorrect ? `ok` : `alert`}">${escapeHtml(isCorrect ? act.feedbackOk : act.feedbackBad)}</div>`;
-        }
+        footerHtml = `<div class="activity-footer"><button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">${t('check.match')}</button></div>`;
+        if (isChecked) feedbackHtml = `<div class="feedback-banner" data-status="${isCorrect ? `ok` : `alert`}">${escapeHtml(isCorrect ? act.feedbackOk : act.feedbackBad)}</div>`;
       } else if (act.type === `order`) {
         const map = appState.answers[act.id] || {};
         bodyHtml = `<div class="classify-list">`;
@@ -1866,72 +1932,20 @@
           const chosen = map[st.id] || ``;
           const selectId = `${act.id}-${st.id}`;
           let rowGrade = ``;
-          if (isChecked) {
-            rowGrade = chosen === st.answer ? `data-grade="correct"` : `data-grade="wrong"`;
-          }
-          bodyHtml += `
-            <div class="order-row" ${rowGrade}>
-              <span class="classify-text">${escapeHtml(st.text)}</span>
-              <div class="field-group order-select-wrap">
-                <label class="field-label" for="${selectId}">Orden</label>
-                <select class="field-select" id="${selectId}" onchange="setOrder('${act.id}', '${st.id}', this.value)">
-                  <option value="">Paso…</option>
-                  <option value="1" ${chosen === `1` ? `selected` : ``}>1.º paso</option>
-                  <option value="2" ${chosen === `2` ? `selected` : ``}>2.º paso</option>
-                  <option value="3" ${chosen === `3` ? `selected` : ``}>3.º paso</option>
-                </select>
-              </div>
-            </div>
-          `;
+          if (isChecked) rowGrade = chosen === st.answer ? `data-grade="correct"` : `data-grade="wrong"`;
+          bodyHtml += `<div class="order-row" ${rowGrade}><span class="classify-text">${escapeHtml(st.text)}</span><div class="field-group order-select-wrap"><label class="field-label" for="${selectId}">Orden</label><select class="field-select" id="${selectId}" onchange="setOrder('${act.id}', '${st.id}', this.value)"><option value="">${t('order.placeholder')}</option><option value="1" ${chosen === `1` ? `selected` : ``}>1${t('order.step')}</option><option value="2" ${chosen === `2` ? `selected` : ``}>2${t('order.step')}</option><option value="3" ${chosen === `3` ? `selected` : ``}>3${t('order.step')}</option></select></div></div>`;
         }
         bodyHtml += `</div>`;
-        footerHtml = `
-          <div class="activity-footer">
-            <button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">Comprobar orden</button>
-          </div>
-        `;
-        if (isChecked) {
-          feedbackHtml = `<div class="feedback-banner" data-status="${isCorrect ? `ok` : `alert`}">${escapeHtml(isCorrect ? act.feedbackOk : act.feedbackBad)}</div>`;
-        }
+        footerHtml = `<div class="activity-footer"><button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">${t('check.order')}</button></div>`;
+        if (isChecked) feedbackHtml = `<div class="feedback-banner" data-status="${isCorrect ? `ok` : `alert`}">${escapeHtml(isCorrect ? act.feedbackOk : act.feedbackBad)}</div>`;
       } else if (act.type === `planner`) {
         const p = appState.plannerData[act.id] || { moment: ``, pause: ``, note: `` };
         const momentId = `${act.id}-moment`;
         const pauseId = `${act.id}-pause`;
         const noteId = `${act.id}-note`;
-        bodyHtml = `
-          <div class="classify-list">
-            <div class="field-group">
-              <label class="field-label" for="${momentId}">Momento del día para desconectar</label>
-              <select class="field-select" id="${momentId}" onchange="setPlannerField('${act.id}', 'moment', this.value); renderSlides();">
-                <option value="">Elige un momento…</option>
-                ${act.moments.map(function (m) {
-                  return `<option value="${escapeHtml(m)}" ${p.moment === m ? `selected` : ``}>${escapeHtml(m)}</option>`;
-                }).join(``)}
-              </select>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="${pauseId}">Pequeña pausa en tu rutina</label>
-              <select class="field-select" id="${pauseId}" onchange="setPlannerField('${act.id}', 'pause', this.value); renderSlides();">
-                <option value="">Elige una pausa breve…</option>
-                ${act.pauses.map(function (ps) {
-                  return `<option value="${escapeHtml(ps)}" ${p.pause === ps ? `selected` : ``}>${escapeHtml(ps)}</option>`;
-                }).join(``)}
-              </select>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="${noteId}">Nota personal opcional (qué vas a hacer exactamente)</label>
-              <input type="text" class="field-input" id="${noteId}" value="${escapeHtml(p.note || ``)}" oninput="setPlannerField('${act.id}', 'note', this.value)" placeholder="Ejemplo: dejar el móvil en la mochila 10 min">
-            </div>
-          </div>
-        `;
-        footerHtml = `
-          <div class="activity-footer">
-            <button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">Registrar pausa</button>
-          </div>
-        `;
-        if (isChecked) {
-          feedbackHtml = `<div class="feedback-banner" data-status="ok">${escapeHtml(act.feedbackOk)} Plan: ${escapeHtml(p.moment)} — ${escapeHtml(p.pause)}.</div>`;
-        }
+        bodyHtml = `<div class="classify-list"><div class="field-group"><label class="field-label" for="${momentId}">${t('planner.moment')}</label><select class="field-select" id="${momentId}" onchange="setPlannerField('${act.id}', 'moment', this.value);"><option value="">${t('planner.chooseMoment')}</option>${act.moments.map(function (m) { return `<option value="${escapeHtml(m)}" ${p.moment === m ? `selected` : ``}>${escapeHtml(m)}</option>`; }).join(``)}</select></div><div class="field-group"><label class="field-label" for="${pauseId}">${t('planner.pause')}</label><select class="field-select" id="${pauseId}" onchange="setPlannerField('${act.id}', 'pause', this.value);"><option value="">${t('planner.choosePause')}</option>${act.pauses.map(function (ps) { return `<option value="${escapeHtml(ps)}" ${p.pause === ps ? `selected` : ``}>${escapeHtml(ps)}</option>`; }).join(``)}</select></div><div class="field-group"><label class="field-label" for="${noteId}">${t('planner.note')}</label><input type="text" class="field-input" id="${noteId}" value="${escapeHtml(p.note || ``)}" oninput="setPlannerField('${act.id}', 'note', this.value)" placeholder="Ejemplo: dejar el móvil en la mochila 10 min"></div></div>`;
+        footerHtml = `<div class="activity-footer"><button type="button" class="btn-primary" ${answered ? `` : `disabled`} onclick="checkActivity('${act.id}')">${t('check.planner')}</button></div>`;
+        if (isChecked) feedbackHtml = `<div class="feedback-banner" data-status="ok">${escapeHtml(act.feedbackOk)} Plan: ${escapeHtml(p.moment)} — ${escapeHtml(p.pause)}.</div>`;
       } else if (act.type === `hydration`) {
         const chosenId = appState.answers[act.id];
         let selectedInterval = null;
@@ -1941,41 +1955,19 @@
           const isSel = chosenId === item.id;
           if (isSel) selectedInterval = item;
           let gradeAttr = ``;
-          if (isSel) {
-            gradeAttr = item.status === `ok` ? `data-grade="correct"` : `data-grade="wrong"`;
-          }
-          bodyHtml += `
-            <button type="button" class="option-btn" role="radio" aria-checked="${isSel ? `true` : `false`}" data-selected="${isSel ? `true` : `false`}" ${gradeAttr} onclick="selectHydration('${act.id}', '${item.id}')">
-              <span class="opt-marker">${i + 1}</span>
-              <span>${escapeHtml(item.label)}</span>
-            </button>
-          `;
+          if (isSel) gradeAttr = item.status === `ok` ? `data-grade="correct"` : `data-grade="wrong"`;
+          bodyHtml += `<button type="button" class="option-btn" role="radio" aria-checked="${isSel ? `true` : `false`}" data-selected="${isSel ? `true` : `false`}" ${gradeAttr} onclick="selectHydration('${act.id}', '${item.id}')"><span class="opt-marker">${i + 1}</span><span>${escapeHtml(item.label)}</span></button>`;
         }
         bodyHtml += `</div>`;
         if (selectedInterval) {
           const sips = Math.floor(90 / selectedInterval.intervalMin);
-          if (selectedInterval.status === `ok`) {
-            feedbackHtml = `<div class="feedback-banner" data-status="ok">Pauta óptima (~${sips} tomas en 90 min). Beber sorbos junto a la barra cada 15–25 minutos previene la deshidratación leve y evita una fuente extra de estrés hormonal.</div>`;
-          } else if (selectedInterval.status === `warn`) {
-            feedbackHtml = `<div class="feedback-banner" data-status="warn">Intervalo demasiado espaciado (~${sips} toma en 90 min). Puede aparecer deshidratación leve, que actúa como fuente extra de estrés hormonal.</div>`;
-          } else {
-            feedbackHtml = `<div class="feedback-banner" data-status="alert">Riesgo alto de deshidratación leve durante el ensayo: aumentas el estrés hormonal y sobrecargas la respuesta de aldosterona.</div>`;
-          }
+          if (selectedInterval.status === `ok`) feedbackHtml = `<div class="feedback-banner" data-status="ok">Pauta óptima (~${sips} tomas en 90 min).</div>`;
+          else if (selectedInterval.status === `warn`) feedbackHtml = `<div class="feedback-banner" data-status="warn">Intervalo demasiado espaciado (~${sips} toma en 90 min).</div>`;
+          else feedbackHtml = `<div class="feedback-banner" data-status="alert">Riesgo alto de deshidratación leve.</div>`;
         }
       }
 
-      return `
-        <article class="activity-box" data-result="${boxState}">
-          <div class="activity-top">
-            <span class="activity-kicker">${escapeHtml(act.label)}</span>
-            ${statusChip}
-          </div>
-          <p class="activity-prompt">${escapeHtml(act.prompt)}</p>
-          ${bodyHtml}
-          ${footerHtml}
-          ${feedbackHtml}
-        </article>
-      `;
+      return `<article class="activity-box" data-result="${boxState}"><div class="activity-top"><span class="activity-kicker">${escapeHtml(act.label)}</span>${statusChip}</div><p class="activity-prompt">${escapeHtml(act.prompt)}</p>${bodyHtml}${footerHtml}${feedbackHtml}</article>`;
     }
 
     function renderSlideNav() {
@@ -2003,13 +1995,7 @@
       renderSlideNav();
 
       if (visibleSlides.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <h2 class="slide-heading">No quedan diapositivas pendientes</h2>
-            <p class="lede">Has completado correctamente todas las actividades de los bloques visibles.</p>
-            <button type="button" class="btn-primary" onclick="setFilter('all')">Mostrar todas las diapositivas</button>
-          </div>
-        `;
+        container.innerHTML = `<div class="empty-state"><h2 class="slide-heading">${t('empty.title')}</h2><p class="lede">${t('empty.desc')}</p><button type="button" class="btn-primary" onclick="setFilter('all')">${t('empty.showAll')}</button></div>`;
         return;
       }
 
@@ -2021,16 +2007,9 @@
         const expId = `exp-${s.id}`;
         let chipText = `2 actividades`;
         let chipStatus = `info`;
-        if (status === `ok`) {
-          chipText = `Dominada (2/2)`;
-          chipStatus = `ok`;
-        } else if (status === `partial`) {
-          chipText = `En progreso`;
-          chipStatus = `warn`;
-        } else if (status === `alert`) {
-          chipText = `Requiere repaso`;
-          chipStatus = `alert`;
-        }
+        if (status === `ok`) { chipText = t('chip.dominated'); chipStatus = `ok`; }
+        else if (status === `partial`) { chipText = t('chip.inProgress'); chipStatus = `warn`; }
+        else if (status === `alert`) { chipText = t('chip.needsReview'); chipStatus = `alert`; }
 
         html += `
           <section class="slide-card" id="${s.id}" data-status="${status}">
@@ -2045,21 +2024,17 @@
               <div class="slide-actions">
                 <button type="button" class="btn-help" aria-expanded="${isHelpOpen ? `true` : `false`}" aria-controls="${expId}" onclick="toggleExplanation('${s.id}')">
                   ${buildHelpIcon(isHelpOpen)}
-                  <span>${isHelpOpen ? `Ocultar explicación` : `Necesito ayuda · Ver explicación`}</span>
+                  <span>${isHelpOpen ? t('help.hide') : t('help.show')}</span>
                 </button>
               </div>
             </div>
-
             <div class="explanation-drawer" id="${expId}" ${isHelpOpen ? `` : `hidden`}>
               <div class="explanation-header">
-                <h3 class="explanation-title">Explicación del contenido · ${escapeHtml(s.numberLabel)}</h3>
-                <button type="button" class="btn-secondary" onclick="toggleExplanation('${s.id}')">Ocultar explicación</button>
+                <h3 class="explanation-title">${t('help.title')} · ${escapeHtml(s.numberLabel)}</h3>
+                <button type="button" class="btn-secondary" onclick="toggleExplanation('${s.id}')">${t('help.hide')}</button>
               </div>
-              <div class="explanation-body">
-                ${s.explanationHtml}
-              </div>
+              <div class="explanation-body">${s.explanationHtml}</div>
             </div>
-
             <div class="activities-grid">
               ${renderActivityHtml(s.activities[0])}
               ${renderActivityHtml(s.activities[1])}
@@ -2073,8 +2048,7 @@
 
     function updateStats() {
       const total = getAllActivityCount();
-      let completed = 0;
-      let correct = 0;
+      let completed = 0, correct = 0;
 
       for (let i = 0; i < SLIDES.length; i++) {
         const s = SLIDES[i];
@@ -2082,9 +2056,7 @@
           const act = s.activities[j];
           if (appState.checked[act.id]) {
             completed++;
-            if (gradeActivity(act)) {
-              correct++;
-            }
+            if (gradeActivity(act)) correct++;
           }
         }
       }
@@ -2111,47 +2083,202 @@
         progressFill.setAttribute(`data-complete`, completed === total ? `true` : `false`);
       }
 
-      if (cardProgress) {
-        cardProgress.setAttribute(`data-status`, completed === total ? `ok` : `info`);
-      }
+      if (cardProgress) cardProgress.setAttribute(`data-status`, completed === total ? `ok` : `info`);
 
       if (statCorrectCap) {
         if (completed === 0) {
-          statCorrectCap.textContent = `Comprueba cada ejercicio para ver tu resultado`;
+          statCorrectCap.textContent = t('stats.checkHint');
           statCorrectCap.removeAttribute(`data-status`);
         } else {
           const acc = Math.round((correct / completed) * 100);
-          statCorrectCap.textContent = `Precisión actual: ${acc}% sobre lo comprobado`;
+          statCorrectCap.textContent = `${t('accuracy.current')}: ${acc}% ${t('accuracy.overChecked')}`;
           if (acc >= 75) statCorrectCap.setAttribute(`data-status`, `ok`);
           else statCorrectCap.removeAttribute(`data-status`);
         }
       }
     }
 
-    async function initApp() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-        try {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === `object`) {
-            if (typeof saved.filter === `string`) appState.filter = saved.filter;
-            if (saved.openExplanations && typeof saved.openExplanations === `object`) appState.openExplanations = saved.openExplanations;
-            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
-            if (saved.checked && typeof saved.checked === `object`) appState.checked = saved.checked;
-            if (saved.plannerData && typeof saved.plannerData === `object`) appState.plannerData = saved.plannerData;
-          }
-        } catch (err) {
-          /* Inicia con estado vacío si no hay estado previo */
-        }
-      }
+    function collectSessionData() {
+      const nameEl = document.getElementById(`student-name`);
+      const startEl = document.getElementById(`start-date`);
+      const endEl = document.getElementById(`end-date`);
+      return {
+        filter: appState.filter,
+        openExplanations: appState.openExplanations,
+        answers: appState.answers,
+        checked: appState.checked,
+        plannerData: appState.plannerData,
+        lang: appState.lang,
+        student: {
+          name: nameEl ? nameEl.value : ``,
+          startDate: startEl ? startEl.value : ``,
+          endDate: endEl ? endEl.value : ``
+        },
+        savedAt: new Date().toISOString()
+      };
+    }
 
+    function applySessionData(data) {
+      if (!data) return false;
+      if (typeof data.filter === `string`) appState.filter = data.filter;
+      if (data.openExplanations && typeof data.openExplanations === `object`) appState.openExplanations = data.openExplanations;
+      if (data.answers && typeof data.answers === `object`) appState.answers = data.answers;
+      if (data.checked && typeof data.checked === `object`) appState.checked = data.checked;
+      if (data.plannerData && typeof data.plannerData === `object`) appState.plannerData = data.plannerData;
+      if (typeof data.lang === `string`) appState.lang = data.lang;
+      if (data.student && typeof data.student === `object`) {
+        appState.student = data.student;
+        const nameEl = document.getElementById(`student-name`);
+        const startEl = document.getElementById(`start-date`);
+        const endEl = document.getElementById(`end-date`);
+        if (nameEl) nameEl.value = data.student.name || ``;
+        if (startEl) startEl.value = data.student.startDate || ``;
+        if (endEl) endEl.value = data.student.endDate || ``;
+      }
+      setLanguage(appState.lang || `es`);
       const buttons = document.querySelectorAll(`.filter-btn`);
       for (let i = 0; i < buttons.length; i++) {
         const btn = buttons[i];
         btn.setAttribute(`aria-pressed`, btn.getAttribute(`data-filter`) === appState.filter ? `true` : `false`);
       }
+      refreshView();
+      return true;
+    }
 
+    function saveSession() {
+      try {
+        const data = collectSessionData();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        showSessionMessage(t('session.saved'), `ok`);
+      } catch (err) {
+        showSessionMessage(`Error: ` + err.message, `alert`);
+      }
+    }
+
+    function restoreSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          showSessionMessage(t('session.notFound'), `warn`);
+          return;
+        }
+        const data = JSON.parse(raw);
+        applySessionData(data);
+        showSessionMessage(t('session.restored'), `ok`);
+      } catch (err) {
+        showSessionMessage(`Error: ` + err.message, `alert`);
+      }
+    }
+
+    function exportSession() {
+      try {
+        const data = collectSessionData();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: `application/json` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        const name = (data.student.name || `alumne`).replace(/[^a-z0-9]/gi, `_`).toLowerCase();
+        a.href = url;
+        a.download = `repaso_${name}_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        showSessionMessage(`Error: ` + err.message, `alert`);
+      }
+    }
+
+    function importSession(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          applySessionData(data);
+          showSessionMessage(t('session.imported'), `ok`);
+        } catch (err) {
+          showSessionMessage(t('session.importError'), `alert`);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = ``;
+    }
+
+    function printToPDF() {
+      const nameEl = document.getElementById(`student-name`);
+      const startEl = document.getElementById(`start-date`);
+      const endEl = document.getElementById(`end-date`);
+      document.getElementById(`print-student`).textContent = nameEl ? nameEl.value || `—` : `—`;
+      document.getElementById(`print-start`).textContent = startEl ? startEl.value || `—` : `—`;
+      document.getElementById(`print-end`).textContent = endEl ? endEl.value || `—` : `—`;
+      document.getElementById(`print-generated`).textContent = new Date().toLocaleString();
+      window.print();
+    }
+
+    let fsIndex = 0;
+
+    function openFullscreen() {
+      fsIndex = 0;
+      const overlay = document.getElementById(`fullscreen-overlay`);
+      overlay.removeAttribute(`hidden`);
+      document.body.style.overflow = `hidden`;
+      renderFullscreen();
+    }
+
+    function closeFullscreen() {
+      const overlay = document.getElementById(`fullscreen-overlay`);
+      overlay.setAttribute(`hidden`, ``);
+      document.body.style.overflow = ``;
       renderSlides();
       updateStats();
+    }
+
+    function fullscreenNav(delta) {
+      const total = getAllActivityCount();
+      fsIndex = Math.max(0, Math.min(total - 1, fsIndex + delta));
+      renderFullscreen();
+    }
+
+    function renderFullscreen() {
+      const all = getAllActivitiesOrdered();
+      if (fsIndex >= all.length) fsIndex = all.length - 1;
+      if (fsIndex < 0) fsIndex = 0;
+      const current = all[fsIndex];
+
+      document.getElementById(`fs-progress`).textContent = `${fsIndex + 1} / ${all.length}`;
+      document.getElementById(`fs-title`).textContent = `${current.slide.title} · ${current.activity.label}`;
+
+      const content = document.getElementById(`fs-content`);
+      content.innerHTML = renderActivityHtml(current.activity);
+
+      document.getElementById(`fs-prev`).disabled = fsIndex === 0;
+      document.getElementById(`fs-next`).disabled = fsIndex === all.length - 1;
+    }
+
+    document.addEventListener(`keydown`, function (e) {
+      if (!isFullscreenOpen()) return;
+      if (e.key === `Escape`) closeFullscreen();
+      else if (e.key === `ArrowRight` || e.key === `PageDown`) fullscreenNav(1);
+      else if (e.key === `ArrowLeft` || e.key === `PageUp`) fullscreenNav(-1);
+    });
+
+    async function initApp() {
+      const langSel = document.getElementById(`language-selector`);
+      if (langSel) {
+        langSel.addEventListener(`change`, function (e) { setLanguage(e.target.value); });
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            applySessionData(saved);
+          }
+        } catch (err) {}
+      }
+
+      setLanguage(appState.lang || `es`);
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
