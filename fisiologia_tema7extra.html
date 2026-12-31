@@ -441,7 +441,6 @@
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md);
     }
 
-    /* === Selector d'impressió === */
     .print-panel {
       background: var(--background); border: var(--card-border);
       border-left: var(--status-bar-width) solid var(--data-4);
@@ -591,13 +590,12 @@
 
       <main class="cases-stack" id="cases-container" aria-label="Casos prácticos de fisiología aplicada a la danza"></main>
 
-      <!-- === NOVA SECCIÓ: Impressió selectiva === -->
       <section class="print-panel" aria-labelledby="print-heading">
         <div>
-          <p class="kicker">Impressió selectiva</p>
-          <h2 class="section-heading" id="print-heading">Imprimir casos a Word (.doc)</h2>
+          <p class="kicker">Exportar a PDF</p>
+          <h2 class="section-heading" id="print-heading">Imprimir o desar com a PDF</h2>
           <p class="lede">
-            Tria un, dos o tots els casos i genera un document Word amb l'enunciat, el diagrama, les preguntes, les teves respostes i la teva explicació razonada. També pots imprimir només els enunciats (full de treball sense respostes).
+            Tria un, dos o tots els casos i s'obrirà una finestra amb el document net a punt per imprimir. Al diàleg d'impressió, tria <strong>«Desa com a PDF»</strong> com a impressora per obtenir el PDF. Un cop tinguis el PDF, el pots obrir amb Word (Word el converteix a <code>.docx</code> editable) o deixar-lo com a PDF.
           </p>
         </div>
 
@@ -606,7 +604,7 @@
         <div class="print-actions">
           <button type="button" class="btn-print-outline" onclick="selectAllPrintCases(true)">Seleccionar tots</button>
           <button type="button" class="btn-print-outline" onclick="selectAllPrintCases(false)">Netejar selecció</button>
-          <button type="button" class="btn-print" onclick="printSelectedCases(false)">Imprimir seleccionats (Word .doc)</button>
+          <button type="button" class="btn-print" onclick="printSelectedCases(false)">Imprimir seleccionats (amb respostes)</button>
           <button type="button" class="btn-print" onclick="printSelectedCases(true)">Imprimir només enunciats (full de treball)</button>
           <button type="button" class="btn-print-outline" onclick="printAllCases()">Imprimir tots els casos</button>
         </div>
@@ -1558,7 +1556,8 @@
     }
 
     /* ============================================================
-       IMPRESSIÓ SELECTIVA A WORD (.doc) AMB SVG → PNG
+       IMPRESSIÓ / PDF VIA FINESTRA DEL NAVEGADOR
+       Marges de 5 mm per tots quatre costats
        ============================================================ */
 
     function renderPrintCaseSelector() {
@@ -1592,7 +1591,7 @@
       return ids;
     }
 
-    function escapeHtmlForDoc(str) {
+    function escapeHtmlForPrint(str) {
       return String(str)
         .replace(/&/g, `&amp;`)
         .replace(/</g, `&lt;`)
@@ -1600,92 +1599,93 @@
         .replace(/"/g, `&quot;`);
     }
 
-    /* Converteix un string SVG a PNG en base64 via canvas */
-    function svgToPngDataUrl(svgString, width, height) {
-      return new Promise(function (resolve, reject) {
-        const svgBlob = new Blob([svgString], { type: `image/svg+xml;charset=utf-8` });
-        const url = URL.createObjectURL(svgBlob);
-        const img = new Image();
-        img.onload = function () {
-          try {
-            const canvas = document.createElement(`canvas`);
-            const scale = 2;
-            canvas.width = width * scale;
-            canvas.height = height * scale;
-            const ctx = canvas.getContext(`2d`);
-            ctx.fillStyle = `#ffffff`;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            URL.revokeObjectURL(url);
-            resolve(canvas.toDataURL(`image/png`));
-          } catch (err) {
-            URL.revokeObjectURL(url);
-            reject(err);
-          }
-        };
-        img.onerror = function (err) {
-          URL.revokeObjectURL(url);
-          reject(err);
-        };
-        img.src = url;
-      });
-    }
-
-    async function prerenderDiagramsAsPng(selectedIds) {
-      const map = {};
-      const casesToConvert = CASES_DATA.filter(function (c) {
-        return selectedIds.indexOf(c.id) !== -1;
-      });
-      for (const c of casesToConvert) {
-        try {
-          map[c.id] = await svgToPngDataUrl(c.diagramSvg, 840, 380);
-        } catch (err) {
-          console.warn(`No s'ha pogut convertir el diagrama del cas ${c.id}:`, err);
-          map[c.id] = null;
-        }
-      }
-      return map;
-    }
-
-    async function buildWordDocument(selectedIds, onlyPrompts) {
-      const diagramPngMap = await prerenderDiagramsAsPng(selectedIds);
-
+    function buildPrintDocument(selectedIds, onlyPrompts) {
       const styleBlock = `
-        <style>
-          @page { size: A4; margin: 2cm; }
-          body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.45; color: #1b2b33; }
-          h1 { font-size: 20pt; color: #0f7c8a; border-bottom: 2px solid #0f7c8a; padding-bottom: 6px; }
-          h2 { font-size: 15pt; color: #0f7c8a; margin-top: 18pt; }
-          h3 { font-size: 12pt; color: #2e7d4f; margin-top: 12pt; margin-bottom: 4pt; }
-          .meta { color: #46585f; font-size: 10pt; margin-bottom: 10pt; }
+        @page { size: A4; margin: 0; }
+        * { box-sizing: border-box; }
+        html, body {
+          font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+          font-size: 11pt;
+          line-height: 1.45;
+          color: #1b2b33;
+          margin: 0;
+          padding: 0;
+          background: #ffffff;
+        }
+        .print-toolbar {
+          position: sticky; top: 0; z-index: 10;
+          background: #0f7c8a; color: #fff;
+          padding: 10px 16px; display: flex; gap: 12px;
+          align-items: center; flex-wrap: wrap;
+          font-family: Arial, sans-serif; font-size: 13px;
+        }
+        .print-toolbar button {
+          background: #fff; color: #0f7c8a; border: 0;
+          padding: 8px 16px; border-radius: 6px;
+          font-weight: 700; cursor: pointer; font-size: 13px;
+        }
+        .print-toolbar button:hover { background: #e3f1f3; }
+        .print-toolbar .hint { opacity: 0.9; font-size: 12px; }
+        .print-container { padding: 5mm; max-width: 100%; }
+        h1 { font-size: 18pt; color: #0f7c8a; border-bottom: 2px solid #0f7c8a; padding-bottom: 6px; margin: 0 0 10px 0; }
+        h2 { font-size: 14pt; color: #0f7c8a; margin: 18px 0 6px 0; page-break-after: avoid; }
+        h3 { font-size: 12pt; color: #2e7d4f; margin: 14px 0 4px 0; page-break-after: avoid; }
+        h4 { font-size: 11pt; color: #1b2b33; margin: 8px 0 3px 0; page-break-after: avoid; }
+        p { margin: 0 0 6pt 0; }
+        .meta { color: #46585f; font-size: 10pt; margin: 0 0 8px 0; }
+        .case-block { page-break-before: always; }
+        .case-block.first { page-break-before: auto; }
+        ul.obs { margin: 0 0 8px 0; padding-left: 20px; }
+        ul.obs li { margin: 0 0 3px 0; }
+        .callout { background: #e3f1f3; border-left: 4px solid #0f7c8a; padding: 8px 12px; margin: 8px 0; }
+        .diagram { border: 1px solid #d5e3e5; padding: 8px; margin: 8px 0; text-align: center; background: #f8fbfc; page-break-inside: avoid; }
+        .diagram svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .question { margin: 10px 0 0 0; padding: 8px 12px; background: #f1f7f8; border-left: 4px solid #7b9198; page-break-inside: avoid; }
+        .q-prompt { font-weight: 700; margin: 0 0 4px 0; }
+        .options { margin: 0 0 0 16px; padding: 0; }
+        .options div { margin: 0 0 3px 0; }
+        .answer-ok { color: #2e7d4f; font-weight: 700; }
+        .answer-ko { color: #b3261e; font-weight: 700; }
+        .feedback { margin: 4px 0 0 0; font-size: 10pt; color: #46585f; font-style: italic; }
+        .reasoning { margin: 6px 0 0 0; padding: 10px 12px; border: 1px solid #d5e3e5; background: #f8fbfc; min-height: 70px; white-space: pre-wrap; }
+        .reasoning-empty { color: #7b9198; font-style: italic; }
+        .footer { margin: 18px 0 0 0; border-top: 1px solid #d5e3e5; padding-top: 6px; font-size: 9pt; color: #46585f; }
+        .range-band { fill: #2e7d4f; fill-opacity: 0.12; stroke: none; }
+        .svg-gridline { stroke: #d5e3e5; stroke-width: 1; }
+        .svg-axis { stroke: #7b9198; stroke-width: 1.2; }
+        .svg-line-1 { fill: none; stroke: #0f7c8a; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+        .svg-line-2 { fill: none; stroke: #2e7d4f; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+        .svg-line-alert { fill: none; stroke: #b3261e; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 5 4; }
+        .svg-dot-1 { fill: #0f7c8a; }
+        .svg-dot-2 { fill: #2e7d4f; }
+        .svg-dot-3 { fill: #b86e00; }
+        .svg-dot-alert { fill: #b3261e; }
+        .svg-box-node { fill: #f1f7f8; stroke: #0f7c8a; stroke-width: 1.5; }
+        .svg-box-ok { fill: #e8f4ed; stroke: #2e7d4f; stroke-width: 1.5; }
+        .svg-box-warn { fill: #fbf2e0; stroke: #b86e00; stroke-width: 1.5; }
+        .svg-text { font-family: Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #1b2b33; }
+        .svg-text-muted { font-family: Arial, sans-serif; font-size: 10px; font-weight: 500; fill: #46585f; }
+        .svg-text-teal { font-family: Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #0a5560; }
+        .svg-text-green { font-family: Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #1d5e3a; }
+        .svg-text-error { font-family: Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #b3261e; }
+        @media print {
+          .print-toolbar { display: none !important; }
+          .print-container { padding: 5mm; }
           .case-block { page-break-before: always; }
-          .case-block:first-of-type { page-break-before: auto; }
-          .obs { margin-left: 18px; }
-          .callout { background: #e3f1f3; border-left: 4px solid #0f7c8a; padding: 8px 12px; margin: 10px 0; }
-          .diagram { border: 1px solid #d5e3e5; padding: 8px; margin: 10px 0; text-align: center; }
-          .diagram img { max-width: 100%; height: auto; }
-          .question { margin-top: 12pt; padding: 8px 12px; background: #f1f7f8; border-left: 4px solid #7b9198; }
-          .q-prompt { font-weight: bold; margin-bottom: 4px; }
-          .options { margin-left: 16px; }
-          .options div { margin: 2px 0; }
-          .answer-ok { color: #2e7d4f; font-weight: bold; }
-          .answer-ko { color: #b3261e; font-weight: bold; }
-          .answer-none { color: #7b9198; font-style: italic; }
-          .feedback { margin-top: 4px; font-size: 10pt; color: #46585f; font-style: italic; }
-          .reasoning { margin-top: 14pt; padding: 10px 12px; border: 1px solid #d5e3e5; background: #f8fbfc; min-height: 80px; white-space: pre-wrap; }
-          .reasoning-empty { color: #7b9198; font-style: italic; }
-          .footer { margin-top: 20pt; border-top: 1px solid #d5e3e5; padding-top: 6px; font-size: 9pt; color: #46585f; }
-        </style>
+          .case-block.first { page-break-before: auto; }
+          .question { page-break-inside: avoid; }
+          .diagram { page-break-inside: avoid; }
+        }
       `;
 
       const casesToPrint = CASES_DATA.filter(function (c) { return selectedIds.indexOf(c.id) !== -1; });
 
-      const casesHtml = casesToPrint.map(function (c) {
+      const casesHtml = casesToPrint.map(function (c, idx) {
         const paragraphsHtml = c.scenarioParagraphs.map(function (p) {
-          return `<p>${escapeHtmlForDoc(p)}</p>`;
+          return `<p>${escapeHtmlForPrint(p)}</p>`;
         }).join(``);
         const obsHtml = c.observations.map(function (o) {
-          return `<li>${escapeHtmlForDoc(o)}</li>`;
+          return `<li>${escapeHtmlForPrint(o)}</li>`;
         }).join(``);
 
         let questionsHtml = ``;
@@ -1697,135 +1697,122 @@
               let cls = ``;
               if (typeof sel === `number` && sel === optIdx) {
                 cls = (optIdx === q.correctIndex) ? `answer-ok` : `answer-ko`;
-                mark = (optIdx === q.correctIndex) ? ` ✔ (correcta)` : ` ✘ (revisar)`;
+                mark = (optIdx === q.correctIndex) ? ` &#10004; (correcta)` : ` &#10008; (revisar)`;
               }
               const isCorrectHidden = (optIdx === q.correctIndex && typeof sel !== `number`) ? ` (correcta)` : ``;
-              return `<div class="${cls}">${LETTERS[optIdx]}. ${escapeHtmlForDoc(opt)}${mark}${isCorrectHidden}</div>`;
+              return `<div class="${cls}">${LETTERS[optIdx]}. ${escapeHtmlForPrint(opt)}${mark}${isCorrectHidden}</div>`;
             }).join(``);
             const feedback = typeof sel === `number`
-              ? `<div class="feedback">${escapeHtmlForDoc(sel === q.correctIndex ? q.feedbackOk : q.feedbackWrong)}</div>`
+              ? `<div class="feedback">${escapeHtmlForPrint(sel === q.correctIndex ? q.feedbackOk : q.feedbackWrong)}</div>`
               : ``;
-            return `
-              <div class="question">
-                <div class="q-prompt">P${qIdx + 1}. ${escapeHtmlForDoc(q.prompt)}</div>
-                <div class="options">${optionsHtml}</div>
-                ${feedback}
-              </div>
-            `;
+            return `<div class="question">` +
+                   `<div class="q-prompt">P${qIdx + 1}. ${escapeHtmlForPrint(q.prompt)}</div>` +
+                   `<div class="options">${optionsHtml}</div>` +
+                   `${feedback}` +
+                   `</div>`;
           }).join(``);
         } else {
           questionsHtml = c.questions.map(function (q, qIdx) {
             const optionsHtml = q.options.map(function (opt, optIdx) {
-              return `<div>☐ ${LETTERS[optIdx]}. ${escapeHtmlForDoc(opt)}</div>`;
+              return `<div>&#9744; ${LETTERS[optIdx]}. ${escapeHtmlForPrint(opt)}</div>`;
             }).join(``);
-            return `
-              <div class="question">
-                <div class="q-prompt">P${qIdx + 1}. ${escapeHtmlForDoc(q.prompt)}</div>
-                <div class="options">${optionsHtml}</div>
-              </div>
-            `;
+            return `<div class="question">` +
+                   `<div class="q-prompt">P${qIdx + 1}. ${escapeHtmlForPrint(q.prompt)}</div>` +
+                   `<div class="options">${optionsHtml}</div>` +
+                   `</div>`;
           }).join(``);
         }
 
         let reasoningHtml = ``;
         if (!onlyPrompts) {
-          const text = (appState.reasoned[`c${c.id}`] || ``).trim();
-          reasoningHtml = `
-            <h3>3. Explicació razonada de l'alumne</h3>
-            <div class="meta"><strong>Pregunta:</strong> ${escapeHtmlForDoc(c.reasoningPrompt)}</div>
-            <div class="reasoning ${text.length === 0 ? `reasoning-empty` : ``}">${text.length > 0 ? escapeHtmlForDoc(text) : `(Sense redactar)`}</div>
-          `;
+          const rawText = (appState.reasoned[`c${c.id}`] || ``).trim();
+          reasoningHtml =
+            `<h3>3. Explicació razonada de l'alumne</h3>` +
+            `<div class="meta"><strong>Pregunta:</strong> ${escapeHtmlForPrint(c.reasoningPrompt)}</div>` +
+            `<div class="reasoning ${rawText.length === 0 ? `reasoning-empty` : ``}">${rawText.length > 0 ? escapeHtmlForPrint(rawText) : `(Sense redactar)`}</div>`;
         } else {
-          reasoningHtml = `
-            <h3>3. Explicació razonada (a completar per l'alumne)</h3>
-            <div class="meta"><strong>Pregunta:</strong> ${escapeHtmlForDoc(c.reasoningPrompt)}</div>
-            <div class="reasoning reasoning-empty">(Espai per escriure a mà o en Word)</div>
-          `;
+          reasoningHtml =
+            `<h3>3. Explicació razonada (a completar per l'alumne)</h3>` +
+            `<div class="meta"><strong>Pregunta:</strong> ${escapeHtmlForPrint(c.reasoningPrompt)}</div>` +
+            `<div class="reasoning reasoning-empty">(Espai per escriure a mà)</div>`;
         }
 
-        const pngDataUrl = diagramPngMap[c.id];
-        const diagramHtml = pngDataUrl
-          ? `<div class="diagram"><img src="${pngDataUrl}" alt="Diagrama fisiològic del cas ${c.id}"><div class="meta">${escapeHtmlForDoc(c.diagramCaption)}</div></div>`
-          : `<div class="diagram"><div class="meta"><em>(No s'ha pogut incrustar el diagrama; consulta'l al quadern interactiu.)</em></div><div class="meta">${escapeHtmlForDoc(c.diagramCaption)}</div></div>`;
+        const diagramHtml =
+          `<div class="diagram">${c.diagramSvg}<div class="meta">${escapeHtmlForPrint(c.diagramCaption)}</div></div>`;
 
-        return `
-          <div class="case-block">
-            <h2>Caso ${c.id} · ${escapeHtmlForDoc(c.hormoneTag)}</h2>
-            <div class="meta">${escapeHtmlForDoc(c.title)}</div>
+        const firstClass = idx === 0 ? `case-block first` : `case-block`;
 
-            <h3>1. Explicació del cas en l'assaig</h3>
-            ${paragraphsHtml}
-            <h4>Observacions a l'estudi</h4>
-            <ul class="obs">${obsHtml}</ul>
-            <div class="callout">${escapeHtmlForDoc(c.callout)}</div>
-
-            <h3>Diagrama fisiològic</h3>
-            ${diagramHtml}
-
-            ${onlyPrompts ? `<h3>2. Preguntes orientadores (full de treball)</h3>` : `<h3>2. Anàlisi guiat (5 preguntes tipus test)</h3>`}
-            ${questionsHtml}
-
-            ${reasoningHtml}
-          </div>
-        `;
+        return `<div class="${firstClass}">` +
+                 `<h2>Caso ${c.id} &middot; ${escapeHtmlForPrint(c.hormoneTag)}</h2>` +
+                 `<div class="meta">${escapeHtmlForPrint(c.title)}</div>` +
+                 `<h3>1. Explicació del cas en l'assaig</h3>` +
+                 `${paragraphsHtml}` +
+                 `<h4>Observacions a l'estudi</h4>` +
+                 `<ul class="obs">${obsHtml}</ul>` +
+                 `<div class="callout">${escapeHtmlForPrint(c.callout)}</div>` +
+                 `<h3>Diagrama fisiològic</h3>` +
+                 `${diagramHtml}` +
+                 `${onlyPrompts ? `<h3>2. Preguntes orientadores (full de treball)</h3>` : `<h3>2. Anàlisi guiat (5 preguntes tipus test)</h3>`}` +
+                 `${questionsHtml}` +
+                 `${reasoningHtml}` +
+               `</div>`;
       }).join(``);
 
       const title = onlyPrompts
-        ? `Full de treball · Tiroides i glàndules suprarenals a l'assaig de dansa`
-        : `Quadern de fisiologia aplicada a la dansa · Tiroides i glàndules suprarenals`;
+        ? `Full de treball - Tiroides i glàndules suprarenals`
+        : `Quadern de fisiologia aplicada a la dansa - Tiroides i glàndules suprarenals`;
 
-      const subtitle = onlyPrompts
-        ? `Casos seleccionats: ${selectedIds.join(`, `)} · Mode: només enunciats`
-        : `Casos seleccionats: ${selectedIds.join(`, `)} · Mode: amb respostes de l'alumne`;
+      const toolbar =
+        `<div class="print-toolbar">` +
+          `<button onclick="window.print()">&#9113; Imprimir / Desa com a PDF</button>` +
+          `<button onclick="window.close()">Tancar</button>` +
+          `<span class="hint">Tria «Desa com a PDF» com a impressora per obtenir el document.</span>` +
+        `</div>`;
 
       return `<!DOCTYPE html>
-<html xmlns:o="urn:schemas-microsoft-com:office:office"
-      xmlns:w="urn:schemas-microsoft-com:office:word"
-      xmlns="http://www.w3.org/TR/REC-html40">
+<html lang="ca">
 <head>
-  <meta charset="utf-8">
-  <title>${escapeHtmlForDoc(title)}</title>
-  ${styleBlock}
+<meta charset="utf-8">
+<title>${escapeHtmlForPrint(title)}</title>
+<style>${styleBlock}</style>
 </head>
 <body>
-  <h1>${escapeHtmlForDoc(title)}</h1>
-  <div class="meta">${escapeHtmlForDoc(subtitle)}</div>
-  ${casesHtml}
-  <div class="footer">Generat des del quadern interactiu de fisiologia aplicada a la dansa · ${new Date().toLocaleString(`ca-ES`)}</div>
+${toolbar}
+<div class="print-container">
+<h1>${escapeHtmlForPrint(title)}</h1>
+<div class="meta">Casos: ${selectedIds.join(`, `)} &middot; ${onlyPrompts ? `Només enunciats` : `Amb respostes`} &middot; ${new Date().toLocaleString(`ca-ES`)}</div>
+${casesHtml}
+<div class="footer">Generat des del quadern interactiu de fisiologia aplicada a la dansa.</div>
+</div>
 </body>
 </html>`;
     }
 
-    function downloadWordDoc(htmlContent, filename) {
-      const blob = new Blob([`\ufeff`, htmlContent], { type: `application/msword;charset=utf-8` });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement(`a`);
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    }
-
-    async function printSelectedCases(onlyPrompts) {
+    function printSelectedCases(onlyPrompts) {
       const ids = getSelectedCaseIds();
       const fb = document.getElementById(`print-feedback`);
       if (ids.length === 0) {
         if (fb) fb.textContent = `Selecciona almenys un cas abans d'imprimir.`;
         return;
       }
-      if (fb) fb.textContent = `Generant document Word amb els diagrames incrustats…`;
-      try {
-        const html = await buildWordDocument(ids, onlyPrompts);
-        const suffix = onlyPrompts ? `full_treball` : `amb_respostes`;
-        const filename = `casos_dansa_${suffix}_${ids.join(`-`)}.doc`;
-        downloadWordDoc(html, filename);
-        if (fb) fb.textContent = `Document Word generat: ${filename} (${ids.length} cas${ids.length > 1 ? `os` : ``}).`;
-      } catch (err) {
-        console.error(err);
-        if (fb) fb.textContent = `No s'ha pogut generar el document. Torna-ho a provar.`;
+      const html = buildPrintDocument(ids, onlyPrompts);
+
+      const win = window.open(``, `_blank`);
+      if (!win) {
+        if (fb) fb.textContent = `El navegador ha bloquejat la finestra emergent. Permet les finestres emergents i torna-ho a provar.`;
+        return;
       }
+      win.document.open();
+      win.document.write(html);
+      win.document.close();
+
+      win.addEventListener(`load`, function () {
+        setTimeout(function () {
+          try { win.focus(); win.print(); } catch (e) {}
+        }, 300);
+      });
+
+      if (fb) fb.textContent = `S'ha obert una finestra amb els casos seleccionats. Al diàleg d'impressió, tria «Desa com a PDF».`;
     }
 
     function printAllCases() {
