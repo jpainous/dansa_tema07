@@ -93,6 +93,106 @@
     .page-grid * { min-width: 0; }
     :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
+    /* ============ PANEL DE SESIÓN DEL ALUMNO ============ */
+    .session-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .session-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .session-field label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .session-field input,
+    .session-field select {
+      min-height: 40px;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-body);
+    }
+
+    .session-field input:focus,
+    .session-field select:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+
+    .session-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      grid-column: 1 / -1;
+      align-items: center;
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+
+    .session-message {
+      font-size: 0.85rem;
+      color: var(--tertiary);
+      margin-left: auto;
+      font-family: var(--font-label);
+      font-weight: 600;
+    }
+
+    .session-message[data-status="alert"] { color: var(--error); }
+    .session-message[data-status="warn"] { color: var(--data-3); }
+
+    .btn-mini {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--background);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-mini:hover { background: var(--primary-container); }
+    .btn-mini[data-variant="solid"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-mini[data-variant="solid"]:hover { background: var(--primary-hover); }
+    .btn-mini[data-variant="print"] {
+      border-color: var(--data-4);
+      color: var(--data-4);
+    }
+    .btn-mini[data-variant="print"]:hover {
+      background: color-mix(in srgb, var(--data-4) 10%, var(--background));
+    }
+    .btn-mini svg { width: 14px; height: 14px; }
+
     .kicker {
       font-family: var(--font-label); font-weight: 600; font-size: var(--label-size);
       text-transform: uppercase; letter-spacing: 0.07em; color: var(--primary);
@@ -484,6 +584,95 @@
     }
     .btn-print-outline:hover { background: color-mix(in srgb, var(--data-4) 10%, var(--background)); }
 
+    /* ============ FULLSCREEN OVERLAY ============ */
+    .fullscreen-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--background);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      animation: fadeUp var(--dur-short) var(--ease-out);
+    }
+    .fullscreen-overlay[hidden] { display: none !important; }
+
+    .fs-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+
+    .fs-progress {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.05em;
+    }
+
+    .fs-title {
+      flex: 1;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .fs-content {
+      flex: 1;
+      overflow: auto;
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      justify-content: center;
+    }
+
+    .fs-content > .question-card {
+      max-width: 900px;
+      width: 100%;
+      background: var(--background);
+      border-left: var(--status-bar-width) solid var(--primary);
+      box-shadow: var(--card-lift);
+    }
+
+    .fs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* ============ PRINT STYLES ============ */
+    .print-header {
+      display: none;
+      border-bottom: 3px solid var(--primary);
+      padding: var(--space-md) 0;
+      margin-bottom: var(--space-lg);
+    }
+
+    .print-header h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.5rem;
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .print-header .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-xs) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+    }
+
+    .print-header .meta-grid strong {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -496,14 +685,22 @@
       .question-card { padding: var(--space-md); }
       .option-btn { grid-template-columns: auto minmax(0, 1fr); }
       .option-tag { grid-column: 2; }
+      .session-panel { grid-template-columns: 1fr; }
+      .fs-toolbar { padding: var(--space-sm); }
+      .fs-content { padding: var(--space-md); }
     }
 
     @media print {
       .hero-band, .primer-section, .export-panel, .print-panel,
-      .case-nav-grid, .quiz-block, .reasoning-footer, .guide-box,
-      .source-footer, .status-card, .case-header-status { display: none !important; }
+      .case-nav-grid, .quiz-block .quiz-header button, .reasoning-footer button, .guide-box,
+      .source-footer, .status-card, .case-header-status, .session-panel,
+      .reasoning-footer .save-status { display: none !important; }
       .case-article { break-inside: avoid; box-shadow: none; border: 1px solid #999; }
       body { background: #fff; }
+      .print-header { display: block !important; }
+      .page-grid { padding: 0; max-width: none; }
+      .page { border-top: none; }
+      @page { margin: 1.5cm; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -517,12 +714,74 @@
 </head>
 <body>
   <div class="page">
+    <div class="page-grid">
+
+      <!-- ============ PANEL DE SESIÓN DEL ALUMNO ============ -->
+      <section class="session-panel no-print" aria-label="Sesión del alumno">
+        <div class="session-field">
+          <label for="student-name" data-i18n="session.name">Nombre del alumno/a</label>
+          <input type="text" id="student-name" placeholder="Ej: María García" autocomplete="name">
+        </div>
+        <div class="session-field">
+          <label for="start-date" data-i18n="session.startDate">Fecha de inicio</label>
+          <input type="date" id="start-date">
+        </div>
+        <div class="session-field">
+          <label for="end-date" data-i18n="session.endDate">Fecha final</label>
+          <input type="date" id="end-date">
+        </div>
+        <div class="session-field">
+          <label for="language-selector" data-i18n="session.language">Idioma</label>
+          <select id="language-selector">
+            <option value="ca">Català</option>
+            <option value="es" selected>Castellano</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <div class="session-actions">
+          <button type="button" class="btn-mini" data-variant="solid" id="btn-save" onclick="saveSession()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span data-i18n="session.save">Guardar sesión</span>
+          </button>
+          <button type="button" class="btn-mini" id="btn-restore" onclick="restoreSession()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span data-i18n="session.restore">Recuperar sesión</span>
+          </button>
+          <button type="button" class="btn-mini" id="btn-export" onclick="exportSession()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="session.export">Exportar (.json)</span>
+          </button>
+          <button type="button" class="btn-mini" id="btn-import" onclick="document.getElementById('file-import').click()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span data-i18n="session.import">Importar</span>
+          </button>
+          <input type="file" id="file-import" accept=".json" style="display:none" onchange="importSession(event)">
+          <button type="button" class="btn-mini" data-variant="print" id="btn-print" onclick="printToPDF()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span data-i18n="session.print">Imprimir / PDF</span>
+          </button>
+          <span class="session-message" id="session-message" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <!-- ============ CABECERA PARA IMPRESIÓN ============ -->
+      <section class="print-header" id="print-header">
+        <h1 data-i18n="print.title">Fisiología aplicada a la danza: casos prácticos</h1>
+        <div class="meta-grid">
+          <div><strong data-i18n="print.student">Alumno/a:</strong> <span id="print-student"></span></div>
+          <div><strong data-i18n="print.start">Inicio:</strong> <span id="print-start"></span></div>
+          <div><strong data-i18n="print.end">Final:</strong> <span id="print-end"></span></div>
+          <div><strong data-i18n="print.generated">Generado:</strong> <span id="print-generated"></span></div>
+        </div>
+      </section>
+    </div>
+
     <header class="hero-band">
       <div class="page-grid hero-inner">
         <div>
-          <p class="kicker">Fisiología aplicada a la danza · Estudio de casos endocrinos</p>
-          <h1 class="title">Tiroides y glándulas suprarrenales en el ensayo de danza</h1>
-          <p class="lede">
+          <p class="kicker" data-i18n="hero.kicker">Fisiología aplicada a la danza · Estudio de casos endocrinos</p>
+          <h1 class="title" data-i18n="hero.title">Tiroides y glándulas suprarrenales en el ensayo de danza</h1>
+          <p class="lede" data-i18n="hero.lede">
             Analiza cinco situaciones reales de barra, audición, ensayo intenso y preestreno. En cada caso encontrarás el contexto fisiológico del ensayo, cinco preguntas tipo test para orientar tu razonamiento y un espacio para redactar tu explicación argumentada.
           </p>
         </div>
@@ -530,19 +789,19 @@
         <section class="status-card" aria-label="Resumen de progreso del cuaderno">
           <div class="progress-summary">
             <div>
-              <p class="metric-label">Progreso global del cuaderno</p>
+              <p class="metric-label" data-i18n="progress.global">Progreso global del cuaderno</p>
               <div class="progress-metrics">
                 <div class="metric-block">
                   <span class="metric-value tabular" id="total-mcq-score">0 / 25</span>
-                  <span class="metric-label">Preguntas acertadas</span>
+                  <span class="metric-label" data-i18n="progress.correct">Preguntas acertadas</span>
                 </div>
                 <div class="metric-block">
                   <span class="metric-value tabular" id="total-mcq-answered">0 / 25</span>
-                  <span class="metric-label">Test respondidos</span>
+                  <span class="metric-label" data-i18n="progress.answered">Test respondidos</span>
                 </div>
                 <div class="metric-block">
                   <span class="metric-value tabular" id="total-reasoned-count">0 / 5</span>
-                  <span class="metric-label">Respuestas razonadas</span>
+                  <span class="metric-label" data-i18n="progress.reasoned">Respuestas razonadas</span>
                 </div>
               </div>
               <div class="progress-track" aria-hidden="true">
@@ -550,7 +809,7 @@
               </div>
             </div>
             <div>
-              <p class="field-hint">
+              <p class="field-hint" data-i18n="progress.hint">
                 Tus selecciones y textos se guardan automáticamente en este cuaderno. Puedes trabajar en orden del Caso 1 al Caso 5 o saltar directamente al caso que necesites repasar.
               </p>
             </div>
@@ -560,6 +819,13 @@
         <nav aria-label="Índice de los 5 casos prácticos">
           <div class="case-nav-grid" id="case-nav-grid"></div>
         </nav>
+
+        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn-primary" id="btn-fullscreen" onclick="openFullscreen()" data-i18n="fs.launch">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            Modo pantalla completa
+          </button>
+        </div>
       </div>
     </header>
 
@@ -567,23 +833,23 @@
       <section class="primer-section" aria-labelledby="primer-title">
         <div class="primer-header">
           <div>
-            <p class="kicker">Mapa fisiológico previo</p>
-            <h2 class="section-heading" id="primer-title">Tres ejes hormonales clave antes de analizar los casos</h2>
+            <p class="kicker" data-i18n="primer.kicker">Mapa fisiológico previo</p>
+            <h2 class="section-heading" id="primer-title" data-i18n="primer.title">Tres ejes hormonales clave antes de analizar los casos</h2>
           </div>
-          <span class="chip" data-status="info">Referencia de estudio</span>
+          <span class="chip" data-status="info" data-i18n="primer.chip">Referencia de estudio</span>
         </div>
         <div class="primer-grid">
           <article class="primer-card">
-            <h3>1. Tiroides (T3 y T4)</h3>
-            <p>Regula el ritmo metabólico basal, la energía disponible y la tolerancia térmica. Un déficit se asocia a intolerancia al frío, cansancio y sensación de lentitud durante el ensayo.</p>
+            <h3 data-i18n="primer.card1.title">1. Tiroides (T3 y T4)</h3>
+            <p data-i18n="primer.card1.text">Regula el ritmo metabólico basal, la energía disponible y la tolerancia térmica. Un déficit se asocia a intolerancia al frío, cansancio y sensación de lentitud durante el ensayo.</p>
           </article>
           <article class="primer-card">
-            <h3>2. Médula suprarrenal (adrenalina y noradrenalina)</h3>
-            <p>Activada por el sistema nervioso simpático en ejercicio, peligro, estrés o excitación. Respuesta rápida y transitoria (minutos): aumenta frecuencia cardíaca, presión arterial, dilatación bronquial y glucosa/ácidos grasos.</p>
+            <h3 data-i18n="primer.card2.title">2. Médula suprarrenal (adrenalina y noradrenalina)</h3>
+            <p data-i18n="primer.card2.text">Activada por el sistema nervioso simpático en ejercicio, peligro, estrés o excitación. Respuesta rápida y transitoria (minutos): aumenta frecuencia cardíaca, presión arterial, dilatación bronquial y glucosa/ácidos grasos.</p>
           </article>
           <article class="primer-card">
-            <h3>3. Corteza suprarrenal (cortisol y aldosterona)</h3>
-            <p><strong>Cortisol</strong> (eje HHA): ritmo circadiano alto al despertar; efectos más lentos y duraderos en glucosa, inflamación y estrés. <strong>Aldosterona</strong>: aumenta la reabsorción renal de sodio para sostener el volumen sanguíneo ante la sudoración.</p>
+            <h3 data-i18n="primer.card3.title">3. Corteza suprarrenal (cortisol y aldosterona)</h3>
+            <p data-i18n="primer.card3.text">Cortisol (eje HHA): ritmo circadiano alto al despertar; efectos más lentos y duraderos en glucosa, inflamación y estrés. Aldosterona: aumenta la reabsorción renal de sodio para sostener el volumen sanguíneo ante la sudoración.</p>
           </article>
         </div>
       </section>
@@ -592,54 +858,367 @@
 
       <section class="print-panel" aria-labelledby="print-heading">
         <div>
-          <p class="kicker">Exportar a PDF</p>
-          <h2 class="section-heading" id="print-heading">Imprimir o desar com a PDF</h2>
-          <p class="lede">
-            Tria un, dos o tots els casos i s'obrirà una finestra amb el document net a punt per imprimir. Al diàleg d'impressió, tria <strong>«Desa com a PDF»</strong> com a impressora per obtenir el PDF. Un cop tinguis el PDF, el pots obrir amb Word (Word el converteix a <code>.docx</code> editable) o deixar-lo com a PDF.
+          <p class="kicker" data-i18n="printPanel.kicker">Exportar a PDF</p>
+          <h2 class="section-heading" id="print-heading" data-i18n="printPanel.title">Imprimir o desar com a PDF</h2>
+          <p class="lede" data-i18n="printPanel.lede">
+            Tria un, dos o tots els casos i s'obrirà una finestra amb el document net a punt per imprimir. Al diàleg d'impressió, tria «Desa com a PDF» com a impressora per obtenir el PDF. Un cop tinguis el PDF, el pots obrir amb Word (Word el converteix a .docx editable) o deixar-lo com a PDF.
           </p>
         </div>
 
         <div class="print-case-grid" id="print-case-grid" role="group" aria-label="Selecció de casos per imprimir"></div>
 
         <div class="print-actions">
-          <button type="button" class="btn-print-outline" onclick="selectAllPrintCases(true)">Seleccionar tots</button>
-          <button type="button" class="btn-print-outline" onclick="selectAllPrintCases(false)">Netejar selecció</button>
-          <button type="button" class="btn-print" onclick="printSelectedCases(false)">Imprimir seleccionats (amb respostes)</button>
-          <button type="button" class="btn-print" onclick="printSelectedCases(true)">Imprimir només enunciats (full de treball)</button>
-          <button type="button" class="btn-print-outline" onclick="printAllCases()">Imprimir tots els casos</button>
+          <button type="button" class="btn-print-outline" onclick="selectAllPrintCases(true)" data-i18n="print.selectAll">Seleccionar tots</button>
+          <button type="button" class="btn-print-outline" onclick="selectAllPrintCases(false)" data-i18n="print.clearSelection">Netejar selecció</button>
+          <button type="button" class="btn-print" onclick="printSelectedCases(false)" data-i18n="print.withAnswers">Imprimir seleccionats (amb respostes)</button>
+          <button type="button" class="btn-print" onclick="printSelectedCases(true)" data-i18n="print.onlyPrompts">Imprimir només enunciats (full de treball)</button>
+          <button type="button" class="btn-print-outline" onclick="printAllCases()" data-i18n="print.all">Imprimir tots els casos</button>
         </div>
         <p class="inline-message" id="print-feedback" role="status" aria-live="polite"></p>
       </section>
 
       <section class="export-panel" aria-labelledby="export-heading">
         <div>
-          <p class="kicker">Entrega y repaso</p>
-          <h2 class="section-heading" id="export-heading">Descarga o reinicia tu cuaderno de casos</h2>
-          <p class="lede">
+          <p class="kicker" data-i18n="export.kicker">Entrega y repaso</p>
+          <h2 class="section-heading" id="export-heading" data-i18n="export.title">Descarga o reinicia tu cuaderno de casos</h2>
+          <p class="lede" data-i18n="export.lede">
             Cuando completes las preguntas orientadoras y tus cinco explicaciones razonadas, puedes descargar un archivo de texto con todas tus respuestas o copiar el resumen para entregarlo o repasar antes de clase.
           </p>
         </div>
         <div class="export-actions">
-          <button type="button" class="btn-primary" onclick="exportWorkbook()">Descargar cuaderno (.txt)</button>
-          <button type="button" class="btn-secondary" onclick="copyWorkbookSummary()">Copiar resumen al portapapeles</button>
-          <button type="button" class="btn-danger-outline" id="reset-workbook-btn" data-armed="false" onclick="handleResetClick(this)">Reiniciar todas las respuestas</button>
+          <button type="button" class="btn-primary" onclick="exportWorkbook()" data-i18n="export.download">Descargar cuaderno (.txt)</button>
+          <button type="button" class="btn-secondary" onclick="copyWorkbookSummary()" data-i18n="export.copy">Copiar resumen al portapapeles</button>
+          <button type="button" class="btn-danger-outline" id="reset-workbook-btn" data-armed="false" onclick="handleResetClick(this)" data-i18n="export.reset">Reiniciar todas las respuestas</button>
         </div>
         <p class="inline-message" id="export-feedback" role="status" aria-live="polite"></p>
       </section>
 
       <footer class="source-footer">
-        <span>Material educativo elaborado a partir de la presentación «Tiroides y glándulas suprarrenales» (Fisiología aplicada a la danza).</span>
-        <span>5 casos prácticos · 25 preguntas orientadoras · 5 respuestas razonadas</span>
+        <span data-i18n="footer.source">Material educativo elaborado a partir de la presentación «Tiroides y glándulas suprarrenales» (Fisiología aplicada a la danza).</span>
+        <span data-i18n="footer.count">5 casos prácticos · 25 preguntas orientadoras · 5 respuestas razonadas</span>
       </footer>
     </div>
   </div>
 
+  <!-- ============ OVERLAY PANTALLA COMPLETA ============ -->
+  <div class="fullscreen-overlay" id="fullscreen-overlay" hidden>
+    <div class="fs-toolbar no-print">
+      <span class="fs-progress" id="fs-progress">1 / 25</span>
+      <h2 class="fs-title" id="fs-title">Pregunta 1</h2>
+      <div class="fs-nav">
+        <button type="button" class="btn-secondary" id="fs-prev" onclick="fullscreenNav(-1)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          <span data-i18n="fs.prev">Anterior</span>
+        </button>
+        <button type="button" class="btn-primary" id="fs-next" onclick="fullscreenNav(1)">
+          <span data-i18n="fs.next">Siguiente</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button type="button" class="btn-secondary" id="fs-exit" onclick="closeFullscreen()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          <span data-i18n="fs.exit">Salir (Esc)</span>
+        </button>
+      </div>
+    </div>
+    <div class="fs-content" id="fs-content"></div>
+  </div>
+
   <api-shim></api-shim>
   <script>
+    /* =========================================================
+       I18N — Diccionario de traducciones (CA / ES / EN)
+       ========================================================= */
+    const I18N = {
+      ca: {
+        'session.name': 'Nom de l\'alumne/a',
+        'session.startDate': 'Data d\'inici',
+        'session.endDate': 'Data final',
+        'session.language': 'Idioma',
+        'session.save': 'Desa la sessió',
+        'session.restore': 'Recupera la sessió',
+        'session.export': 'Exporta (.json)',
+        'session.import': 'Importa',
+        'session.print': 'Imprimeix / PDF',
+        'session.saved': 'Sessió desada correctament',
+        'session.restored': 'Sessió recuperada',
+        'session.notFound': 'No s\'ha trobat cap sessió guardada',
+        'session.imported': 'Sessió importada correctament',
+        'session.importError': 'Error en importar la sessió',
+        'print.title': 'Fisiologia aplicada a la dansa: casos pràctics',
+        'print.student': 'Alumne/a:',
+        'print.start': 'Inici:',
+        'print.end': 'Final:',
+        'print.generated': 'Generat:',
+        'hero.kicker': 'Fisiologia aplicada a la dansa · Estudi de casos endocrins',
+        'hero.title': 'Tiroides i glàndules suprarenals a l\'assaig de dansa',
+        'hero.lede': 'Analitza cinc situacions reals de barra, audició, assaig intens i preestrena. A cada cas trobaràs el context fisiològic de l\'assaig, cinc preguntes tipus test per orientar el teu raonament i un espai per redactar la teva explicació argumentada.',
+        'progress.global': 'Progrés global del quadern',
+        'progress.correct': 'Preguntes encertades',
+        'progress.answered': 'Test respon',
+        'progress.reasoned': 'Respostes raonades',
+        'progress.hint': 'Les teves seleccions i textos es desen automàticament en aquest quadern. Pots treballar en ordre del Cas 1 al Cas 5 o saltar directament al cas que necessitis repassar.',
+        'primer.kicker': 'Mapa fisiològic previ',
+        'primer.title': 'Tres eixos hormonals clau abans d\'analitzar els casos',
+        'primer.chip': 'Referència d\'estudi',
+        'primer.card1.title': '1. Tiroides (T3 i T4)',
+        'primer.card1.text': 'Regula el ritme metabòlic basal, l\'energia disponible i la tolerància tèrmica. Un dèficit s\'associa a intolerància al fred, cansament i sensació de lentitud durant l\'assaig.',
+        'primer.card2.title': '2. Mèdul·la suprarenal (adrenalina i noradrenalina)',
+        'primer.card2.text': 'Activada pel sistema nerviós simpàtic en exercici, perill, estrès o excitació. Resposta ràpida i transitòria (minuts): augmenta freqüència cardíaca, pressió arterial, dilatació bronquial i glucosa/àcids grassos.',
+        'primer.card3.title': '3. Escorça suprarenal (cortisol i aldosterona)',
+        'primer.card3.text': 'Cortisol (eix HHA): ritme circadià alt al despertar; efectes més lents i duraders en glucosa, inflamació i estrès. Aldosterona: augmenta la reabsorció renal de sodi per sostenir el volum sanguini davant la suor.',
+        'fs.launch': 'Mode pantalla completa',
+        'fs.prev': 'Anterior',
+        'fs.next': 'Següent',
+        'fs.exit': 'Surt (Esc)',
+        'fs.question': 'Pregunta',
+        'printPanel.kicker': 'Exporta a PDF',
+        'printPanel.title': 'Imprimir o desar com a PDF',
+        'printPanel.lede': 'Tria un, dos o tots els casos i s\'obrirà una finestra amb el document net a punt per imprimir. Al diàleg d\'impressió, tria «Desa com a PDF» com a impressora per obtenir el PDF.',
+        'print.selectAll': 'Seleccionar tots',
+        'print.clearSelection': 'Netejar selecció',
+        'print.withAnswers': 'Imprimir seleccionats (amb respostes)',
+        'print.onlyPrompts': 'Imprimir només enunciats (full de treball)',
+        'print.all': 'Imprimir tots els casos',
+        'export.kicker': 'Entrega i repàs',
+        'export.title': 'Descarrega o reinicia el teu quadern de casos',
+        'export.lede': 'Quan completis les preguntes orientadores i les teves cinc explicacions raonades, pots descarregar un arxiu de text amb totes les teves respostes o copiar el resum per entregar-lo o repassar abans de classe.',
+        'export.download': 'Descarrega quadern (.txt)',
+        'export.copy': 'Copia resum al porta-retalls',
+        'export.reset': 'Reinicia totes les respostes',
+        'export.resetConfirm': 'Prem de nou per confirmar el reinici',
+        'export.resetWarning': 'Atenció: aquesta acció esborrarà les teves seleccions i textos escrits.',
+        'export.resetDone': 'Quadern reiniciat. Totes les preguntes i camps de text estan en blanc.',
+        'footer.source': 'Material educatiu elaborat a partir de la presentació «Tiroides i glàndules suprarenals» (Fisiologia aplicada a la dansa).',
+        'footer.count': '5 casos pràctics · 25 preguntes orientadores · 5 respostes raonades',
+        'nav.complete': 'Completat',
+        'nav.inProgress': 'En curs',
+        'nav.pending': 'Pendent',
+        'nav.test': 'Test',
+        'nav.reasoned': 'Raonada',
+        'nav.pendingLabel': 'Pendent',
+        'case.complete': 'Cas completat',
+        'case.test': 'Test',
+        'case.aciertos': 'Encerts',
+        'part1.label': '1. Explicació del cas a l\'assaig',
+        'part1.obsTitle': 'Observacions a l\'estudi',
+        'part2.label': '2. Anàlisi guiat (5 preguntes tipus test)',
+        'part2.subtitle': 'Comprova la teva lectura fisiològica pas a pas',
+        'part3.label': '3. Resposta raonada de l\'alumne',
+        'part3.subtitle': 'Síntesi argumentada del cas',
+        'correct': 'Correcta',
+        'review': 'Revisar',
+        'guide.show': 'Veure criteris de correcció',
+        'guide.hide': 'Amaga guia de correcció',
+        'guide.title': 'Punts clau que hauria de recollir la teva explicació',
+        'save.none': 'Sense redactar encara',
+        'save.chars': 'caràcters (escriu una explicació una mica més completa)',
+        'save.saved': 'caràcters · Desat automàticament',
+        'empty.reasoning': '(Sense redactar)'
+      },
+      es: {
+        'session.name': 'Nombre del alumno/a',
+        'session.startDate': 'Fecha de inicio',
+        'session.endDate': 'Fecha final',
+        'session.language': 'Idioma',
+        'session.save': 'Guardar sesión',
+        'session.restore': 'Recuperar sesión',
+        'session.export': 'Exportar (.json)',
+        'session.import': 'Importar',
+        'session.print': 'Imprimir / PDF',
+        'session.saved': 'Sesión guardada correctamente',
+        'session.restored': 'Sesión recuperada',
+        'session.notFound': 'No se encontró ninguna sesión guardada',
+        'session.imported': 'Sesión importada correctamente',
+        'session.importError': 'Error al importar la sesión',
+        'print.title': 'Fisiología aplicada a la danza: casos prácticos',
+        'print.student': 'Alumno/a:',
+        'print.start': 'Inicio:',
+        'print.end': 'Final:',
+        'print.generated': 'Generado:',
+        'hero.kicker': 'Fisiología aplicada a la danza · Estudio de casos endocrinos',
+        'hero.title': 'Tiroides y glándulas suprarrenales en el ensayo de danza',
+        'hero.lede': 'Analiza cinco situaciones reales de barra, audición, ensayo intenso y preestreno. En cada caso encontrarás el contexto fisiológico del ensayo, cinco preguntas tipo test para orientar tu razonamiento y un espacio para redactar tu explicación argumentada.',
+        'progress.global': 'Progreso global del cuaderno',
+        'progress.correct': 'Preguntas acertadas',
+        'progress.answered': 'Test respondidos',
+        'progress.reasoned': 'Respuestas razonadas',
+        'progress.hint': 'Tus selecciones y textos se guardan automáticamente en este cuaderno. Puedes trabajar en orden del Caso 1 al Caso 5 o saltar directamente al caso que necesites repasar.',
+        'primer.kicker': 'Mapa fisiológico previo',
+        'primer.title': 'Tres ejes hormonales clave antes de analizar los casos',
+        'primer.chip': 'Referencia de estudio',
+        'primer.card1.title': '1. Tiroides (T3 y T4)',
+        'primer.card1.text': 'Regula el ritmo metabólico basal, la energía disponible y la tolerancia térmica. Un déficit se asocia a intolerancia al frío, cansancio y sensación de lentitud durante el ensayo.',
+        'primer.card2.title': '2. Médula suprarrenal (adrenalina y noradrenalina)',
+        'primer.card2.text': 'Activada por el sistema nervioso simpático en ejercicio, peligro, estrés o excitación. Respuesta rápida y transitoria (minutos): aumenta frecuencia cardíaca, presión arterial, dilatación bronquial y glucosa/ácidos grasos.',
+        'primer.card3.title': '3. Corteza suprarrenal (cortisol y aldosterona)',
+        'primer.card3.text': 'Cortisol (eje HHA): ritmo circadiano alto al despertar; efectos más lentos y duraderos en glucosa, inflamación y estrés. Aldosterona: aumenta la reabsorción renal de sodio para sostener el volumen sanguíneo ante la sudoración.',
+        'fs.launch': 'Modo pantalla completa',
+        'fs.prev': 'Anterior',
+        'fs.next': 'Siguiente',
+        'fs.exit': 'Salir (Esc)',
+        'fs.question': 'Pregunta',
+        'printPanel.kicker': 'Exportar a PDF',
+        'printPanel.title': 'Imprimir o desar com a PDF',
+        'printPanel.lede': 'Tria un, dos o tots els casos i s\'obrirà una finestra amb el document net a punt per imprimir. Al diàleg d\'impressió, tria «Desa com a PDF» com a impressora per obtenir el PDF.',
+        'print.selectAll': 'Seleccionar tots',
+        'print.clearSelection': 'Netejar selecció',
+        'print.withAnswers': 'Imprimir seleccionats (amb respostes)',
+        'print.onlyPrompts': 'Imprimir només enunciats (full de treball)',
+        'print.all': 'Imprimir tots els casos',
+        'export.kicker': 'Entrega y repaso',
+        'export.title': 'Descarga o reinicia tu cuaderno de casos',
+        'export.lede': 'Cuando completes las preguntas orientadoras y tus cinco explicaciones razonadas, puedes descargar un archivo de texto con todas tus respuestas o copiar el resumen para entregarlo o repasar antes de clase.',
+        'export.download': 'Descargar cuaderno (.txt)',
+        'export.copy': 'Copiar resumen al portapapeles',
+        'export.reset': 'Reiniciar todas las respuestas',
+        'export.resetConfirm': 'Pulsa de nuevo para confirmar el reinicio',
+        'export.resetWarning': 'Atención: esta acción borrará tus selecciones y textos escritos.',
+        'export.resetDone': 'Cuaderno reiniciado. Todas las preguntas y campos de texto están en blanco.',
+        'footer.source': 'Material educativo elaborado a partir de la presentación «Tiroides y glándulas suprarrenales» (Fisiología aplicada a la danza).',
+        'footer.count': '5 casos prácticos · 25 preguntas orientadoras · 5 respuestas razonadas',
+        'nav.complete': 'Completado',
+        'nav.inProgress': 'En curso',
+        'nav.pending': 'Pendiente',
+        'nav.test': 'Test',
+        'nav.reasoned': 'Razonada',
+        'nav.pendingLabel': 'Pendiente',
+        'case.complete': 'Caso completado',
+        'case.test': 'Test',
+        'case.aciertos': 'Aciertos',
+        'part1.label': '1. Explicación del caso en el ensayo',
+        'part1.obsTitle': 'Observaciones en el estudio',
+        'part2.label': '2. Análisis guiado (5 preguntas tipo test)',
+        'part2.subtitle': 'Comprueba tu lectura fisiológica paso a paso',
+        'part3.label': '3. Respuesta razonada del alumno',
+        'part3.subtitle': 'Síntesis argumentada del caso',
+        'correct': 'Correcta',
+        'review': 'Revisar',
+        'guide.show': 'Ver criterios de corrección',
+        'guide.hide': 'Ocultar guía de corrección',
+        'guide.title': 'Puntos clave que debería recoger tu explicación',
+        'save.none': 'Sin redactar todavía',
+        'save.chars': 'caracteres (escribe una explicación algo más completa)',
+        'save.saved': 'caracteres · Guardado automáticamente',
+        'empty.reasoning': '(Sin redactar)'
+      },
+      en: {
+        'session.name': 'Student name',
+        'session.startDate': 'Start date',
+        'session.endDate': 'End date',
+        'session.language': 'Language',
+        'session.save': 'Save session',
+        'session.restore': 'Restore session',
+        'session.export': 'Export (.json)',
+        'session.import': 'Import',
+        'session.print': 'Print / PDF',
+        'session.saved': 'Session saved successfully',
+        'session.restored': 'Session restored',
+        'session.notFound': 'No saved session found',
+        'session.imported': 'Session imported successfully',
+        'session.importError': 'Error importing session',
+        'print.title': 'Physiology applied to dance: practical cases',
+        'print.student': 'Student:',
+        'print.start': 'Start:',
+        'print.end': 'End:',
+        'print.generated': 'Generated:',
+        'hero.kicker': 'Physiology applied to dance · Endocrine case study',
+        'hero.title': 'Thyroid and adrenal glands in dance rehearsal',
+        'hero.lede': 'Analyze five real situations of barre work, audition, intense rehearsal and pre-premiere. In each case you\'ll find the physiological context of the rehearsal, five multiple-choice questions to guide your reasoning and a space to write your argued explanation.',
+        'progress.global': 'Overall workbook progress',
+        'progress.correct': 'Correct answers',
+        'progress.answered': 'Tests answered',
+        'progress.reasoned': 'Reasoned answers',
+        'progress.hint': 'Your selections and texts are automatically saved in this workbook. You can work in order from Case 1 to Case 5 or jump directly to the case you need to review.',
+        'primer.kicker': 'Prior physiological map',
+        'primer.title': 'Three key hormonal axes before analyzing the cases',
+        'primer.chip': 'Study reference',
+        'primer.card1.title': '1. Thyroid (T3 and T4)',
+        'primer.card1.text': 'Regulates basal metabolic rate, available energy and thermal tolerance. A deficit is associated with cold intolerance, fatigue and a sense of slowness during rehearsal.',
+        'primer.card2.title': '2. Adrenal medulla (adrenaline and noradrenaline)',
+        'primer.card2.text': 'Activated by the sympathetic nervous system during exercise, danger, stress or excitement. Rapid and transient response (minutes): increases heart rate, blood pressure, bronchial dilation and glucose/fatty acids.',
+        'primer.card3.title': '3. Adrenal cortex (cortisol and aldosterone)',
+        'primer.card3.text': 'Cortisol (HHA axis): high circadian rhythm at waking; slower and longer-lasting effects on glucose, inflammation and stress. Aldosterone: increases renal sodium reabsorption to sustain blood volume during sweating.',
+        'fs.launch': 'Fullscreen mode',
+        'fs.prev': 'Previous',
+        'fs.next': 'Next',
+        'fs.exit': 'Exit (Esc)',
+        'fs.question': 'Question',
+        'printPanel.kicker': 'Export to PDF',
+        'printPanel.title': 'Print or save as PDF',
+        'printPanel.lede': 'Choose one, two or all cases and a window will open with the clean document ready to print. In the print dialog, choose "Save as PDF" as the printer.',
+        'print.selectAll': 'Select all',
+        'print.clearSelection': 'Clear selection',
+        'print.withAnswers': 'Print selected (with answers)',
+        'print.onlyPrompts': 'Print prompts only (worksheet)',
+        'print.all': 'Print all cases',
+        'export.kicker': 'Delivery and review',
+        'export.title': 'Download or reset your case workbook',
+        'export.lede': 'When you complete the guiding questions and your five reasoned explanations, you can download a text file with all your answers or copy the summary to submit or review before class.',
+        'export.download': 'Download workbook (.txt)',
+        'export.copy': 'Copy summary to clipboard',
+        'export.reset': 'Reset all answers',
+        'export.resetConfirm': 'Press again to confirm reset',
+        'export.resetWarning': 'Warning: this action will erase your selections and written texts.',
+        'export.resetDone': 'Workbook reset. All questions and text fields are blank.',
+        'footer.source': 'Educational material prepared from the presentation "Thyroid and adrenal glands" (Physiology applied to dance).',
+        'footer.count': '5 practical cases · 25 guiding questions · 5 reasoned answers',
+        'nav.complete': 'Completed',
+        'nav.inProgress': 'In progress',
+        'nav.pending': 'Pending',
+        'nav.test': 'Test',
+        'nav.reasoned': 'Reasoned',
+        'nav.pendingLabel': 'Pending',
+        'case.complete': 'Case completed',
+        'case.test': 'Test',
+        'case.aciertos': 'Correct',
+        'part1.label': '1. Case explanation in the rehearsal',
+        'part1.obsTitle': 'Observations in the study',
+        'part2.label': '2. Guided analysis (5 multiple-choice questions)',
+        'part2.subtitle': 'Check your physiological reading step by step',
+        'part3.label': '3. Student reasoned response',
+        'part3.subtitle': 'Argued synthesis of the case',
+        'correct': 'Correct',
+        'review': 'Review',
+        'guide.show': 'Show correction criteria',
+        'guide.hide': 'Hide correction guide',
+        'guide.title': 'Key points your explanation should include',
+        'save.none': 'Not written yet',
+        'save.chars': 'characters (write a slightly more complete explanation)',
+        'save.saved': 'characters · Auto-saved',
+        'empty.reasoning': '(Not written)'
+      }
+    };
+
+    let appLang = 'es';
+    function t(key) {
+      return (I18N[appLang] && I18N[appLang][key]) || (I18N.es[key]) || key;
+    }
+
+    function applyI18N() {
+      const elements = document.querySelectorAll('[data-i18n]');
+      for (let i = 0; i < elements.length; i++) {
+        const el = elements[i];
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      }
+      document.documentElement.lang = appLang;
+    }
+
+    function setLanguage(lang) {
+      appLang = lang;
+      const selector = document.getElementById('language-selector');
+      if (selector) selector.value = lang;
+      applyI18N();
+      refreshView();
+      persistStateNow();
+    }
+
+    /* =========================================================
+       DATOS DE LOS CASOS (contenido educativo en español)
+       ========================================================= */
     const CASES_DATA = [
       {
-        id: 1,
-        slug: `caso-1`,
+        id: 1, slug: `caso-1`,
         kicker: `Caso 1 · Glándula tiroides`,
         title: `Lentitud, cansancio e intolerancia al frío en la barra matutina`,
         hormoneTag: `Tiroides · T3 y T4`,
@@ -655,76 +1234,13 @@
         callout: `Pista de análisis: distingue entre hormonas que regulan el ritmo metabólico basal (tiroides) y hormonas vinculadas a la alerta simpática inmediata (médula suprarrenal) o al equilibrio de sodio y agua (aldosterona).`,
         diagramTitle: `Perfil metabólico tiroideo frente a rango fisiológico de referencia`,
         diagramCaption: `El déficit de hormonas tiroideas (T3 y T4) desacelera el metabolismo y la producción de calor; el rango fisiológico sostiene la energía y la termorregulación en el ensayo.`,
-        diagramSvg: `
-          <svg viewBox="0 0 420 190" role="img" aria-label="Comparación entre déficit tiroideo, rango fisiológico y exceso tiroideo" xmlns="http://www.w3.org/2000/svg">
-            <rect x="145" y="24" width="130" height="128" class="range-band" rx="4"></rect>
-            <line x1="25" y1="152" x2="395" y2="152" class="svg-axis"></line>
-            <line x1="25" y1="60" x2="395" y2="60" class="svg-gridline"></line>
-            <line x1="25" y1="106" x2="395" y2="106" class="svg-gridline"></line>
-            <text x="210" y="18" text-anchor="middle" class="svg-text-green">Rango fisiológico de referencia</text>
-            <text x="80" y="38" text-anchor="middle" class="svg-text-error">Déficit (T3 / T4 bajas)</text>
-            <text x="340" y="38" text-anchor="middle" class="svg-text-muted">Exceso (T3 / T4 altas)</text>
-            <path d="M 50 132 Q 130 120 210 88 T 370 48" class="svg-line-1"></path>
-            <circle cx="80" cy="126" r="5" class="svg-dot-alert"></circle>
-            <circle cx="210" cy="88" r="5" class="svg-dot-2"></circle>
-            <circle cx="340" cy="54" r="5" class="svg-dot-1"></circle>
-            <text x="80" y="145" text-anchor="middle" class="svg-text-error">Frío · cansancio · lentitud</text>
-            <text x="210" y="106" text-anchor="middle" class="svg-text-green">Metabolismo equilibrado</text>
-            <text x="340" y="72" text-anchor="middle" class="svg-text-muted">Aceleración metabólica</text>
-            <text x="210" y="175" text-anchor="middle" class="svg-text-muted">Nivel de hormonas tiroideas y ritmo metabólico</text>
-          </svg>
-        `,
+        diagramSvg: `<svg viewBox="0 0 420 190" role="img" aria-label="Comparación entre déficit tiroideo, rango fisiológico y exceso tiroideo" xmlns="http://www.w3.org/2000/svg"><rect x="145" y="24" width="130" height="128" class="range-band" rx="4"></rect><line x1="25" y1="152" x2="395" y2="152" class="svg-axis"></line><line x1="25" y1="60" x2="395" y2="60" class="svg-gridline"></line><line x1="25" y1="106" x2="395" y2="106" class="svg-gridline"></line><text x="210" y="18" text-anchor="middle" class="svg-text-green">Rango fisiológico de referencia</text><text x="80" y="38" text-anchor="middle" class="svg-text-error">Déficit (T3 / T4 bajas)</text><text x="340" y="38" text-anchor="middle" class="svg-text-muted">Exceso (T3 / T4 altas)</text><path d="M 50 132 Q 130 120 210 88 T 370 48" class="svg-line-1"></path><circle cx="80" cy="126" r="5" class="svg-dot-alert"></circle><circle cx="210" cy="88" r="5" class="svg-dot-2"></circle><circle cx="340" cy="54" r="5" class="svg-dot-1"></circle><text x="80" y="145" text-anchor="middle" class="svg-text-error">Frío · cansancio · lentitud</text><text x="210" y="106" text-anchor="middle" class="svg-text-green">Metabolismo equilibrado</text><text x="340" y="72" text-anchor="middle" class="svg-text-muted">Aceleración metabólica</text><text x="210" y="175" text-anchor="middle" class="svg-text-muted">Nivel de hormonas tiroideas y ritmo metabólico</text></svg>`,
         questions: [
-          {
-            prompt: `Durante el ensayo, la bailarina presenta intolerancia al frío, cansancio y sensación de lentitud. ¿Con qué alteración hormonal podrían relacionarse estos síntomas?`,
-            options: [`Exceso de hormonas tiroideas.`, `Déficit de hormonas tiroideas.`, `Exceso de adrenalina.`, `Exceso de aldosterona.`],
-            correctIndex: 1,
-            feedbackOk: `Correcto. La tríada de intolerancia al frío, cansancio y sensación de lentitud se relaciona con un déficit de hormonas tiroideas.`,
-            feedbackWrong: `Revisa qué ocurre cuando cae el ritmo metabólico: un déficit de hormonas tiroideas reduce la producción de energía y calor, generando frío, cansancio y lentitud.`
-          },
-          {
-            prompt: `¿Qué hormonas secreta directamente la glándula tiroides para mantener la actividad metabólica del organismo?`,
-            options: [`Cortisol y aldosterona.`, `Adrenalina y noradrenalina.`, `T3 y T4.`, `TSH y ACTH.`],
-            correctIndex: 2,
-            feedbackOk: `Exacto. La glándula tiroides produce T3 y T4; la TSH y la ACTH son hormonas hipofisarias, mientras que cortisol, aldosterona, adrenalina y noradrenalina proceden de las suprarrenales.`,
-            feedbackWrong: `Recuerda la diferencia entre glándulas: T3 y T4 son las hormonas tiroideas, mientras que TSH y ACTH regulan ejes desde la hipófisis.`
-          },
-          {
-            prompt: `¿Por qué el cuadro clínico del ensayo permite descartar un exceso de adrenalina como explicación principal?`,
-            options: [
-              `Porque la adrenalina aumenta la activación simpática, la frecuencia cardíaca y la disponibilidad energética, en lugar de producir lentitud.`,
-              `Porque la adrenalina solo actúa sobre los túbulos renales durante el sueño.`,
-              `Porque la adrenalina reduce la presión arterial y bloquea los bronquios.`,
-              `Porque la adrenalina se libera únicamente tras una lesión crónica de varias semanas.`
-            ],
-            correctIndex: 0,
-            feedbackOk: `Bien analizado. La adrenalina genera una respuesta rápida simpática de alerta, aumento cardíaco y movilización de glucosa y ácidos grasos, incompatible con la lentitud descrita.`,
-            feedbackWrong: `Piensa en los efectos de la adrenalina: es la hormona de respuesta inmediata de lucha o huida, eleva la activación y la frecuencia cardíaca, no provoca sensación de lentitud.`
-          },
-          {
-            prompt: `¿Por qué tampoco explicaría este cuadro un exceso de aldosterona?`,
-            options: [
-              `Porque la aldosterona regula la reabsorción renal de sodio y el volumen sanguíneo, no la tolerancia térmica ni la velocidad metabólica general.`,
-              `Porque la aldosterona inhibe de inmediato la dilatación de los bronquios.`,
-              `Porque la aldosterona únicamente se produce durante los saltos explosivos.`,
-              `Porque la aldosterona reduce la glucosa en sangre de forma crónica.`
-            ],
-            correctIndex: 0,
-            feedbackOk: `Correcto. La función principal de la aldosterona es mantener el volumen sanguíneo mediante la reabsorción renal de sodio tras pérdidas por sudor, no regular la termogénesis.`,
-            feedbackWrong: `Ubica la función de la aldosterona: pertenece a la corteza suprarrenal y actúa en el riñón reabsorbiendo sodio para sostener el volumen sanguíneo.`
-          },
-          {
-            prompt: `Al observar estos síntomas en clase de danza, ¿qué conclusión práctica ayuda a interpretar correctamente el rendimiento de la bailarina?`,
-            options: [
-              `Que toda fatiga en la barra se corrige únicamente aumentando la hidratación cada 15 minutos.`,
-              `Que el cansancio, el frío y la lentitud pueden reflejar una alteración endocrina tiroidea y no solo falta de actitud o de entrenamiento.`,
-              `Que un exceso tiroideo produce exactamente la misma lentitud y tolerancia al frío.`,
-              `Que el ritmo circadiano de la aldosterona alcanza su mínimo al mediodía.`
-            ],
-            correctIndex: 1,
-            feedbackOk: `Muy bien. Comprender la fisiología endocrina permite distinguir entre fatiga muscular ordinaria y signos compatibles con un déficit tiroideo.`,
-            feedbackWrong: `Ten en cuenta el enfoque aplicado a la danza: identificar signos metabólicos como frío, cansancio y lentitud evita confundir un posible déficit tiroideo con simple falta de esfuerzo.`
-          }
+          { prompt: `Durante el ensayo, la bailarina presenta intolerancia al frío, cansancio y sensación de lentitud. ¿Con qué alteración hormonal podrían relacionarse estos síntomas?`, options: [`Exceso de hormonas tiroideas.`, `Déficit de hormonas tiroideas.`, `Exceso de adrenalina.`, `Exceso de aldosterona.`], correctIndex: 1, feedbackOk: `Correcto. La tríada de intolerancia al frío, cansancio y sensación de lentitud se relaciona con un déficit de hormonas tiroideas.`, feedbackWrong: `Revisa qué ocurre cuando cae el ritmo metabólico: un déficit de hormonas tiroideas reduce la producción de energía y calor, generando frío, cansancio y lentitud.` },
+          { prompt: `¿Qué hormonas secreta directamente la glándula tiroides para mantener la actividad metabólica del organismo?`, options: [`Cortisol y aldosterona.`, `Adrenalina y noradrenalina.`, `T3 y T4.`, `TSH y ACTH.`], correctIndex: 2, feedbackOk: `Exacto. La glándula tiroides produce T3 y T4; la TSH y la ACTH son hormonas hipofisarias, mientras que cortisol, aldosterona, adrenalina y noradrenalina proceden de las suprarrenales.`, feedbackWrong: `Recuerda la diferencia entre glándulas: T3 y T4 son las hormonas tiroideas, mientras que TSH y ACTH regulan ejes desde la hipófisis.` },
+          { prompt: `¿Por qué el cuadro clínico del ensayo permite descartar un exceso de adrenalina como explicación principal?`, options: [`Porque la adrenalina aumenta la activación simpática, la frecuencia cardíaca y la disponibilidad energética, en lugar de producir lentitud.`, `Porque la adrenalina solo actúa sobre los túbulos renales durante el sueño.`, `Porque la adrenalina reduce la presión arterial y bloquea los bronquios.`, `Porque la adrenalina se libera únicamente tras una lesión crónica de varias semanas.`], correctIndex: 0, feedbackOk: `Bien analizado. La adrenalina genera una respuesta rápida simpática de alerta, aumento cardíaco y movilización de glucosa y ácidos grasos, incompatible con la lentitud descrita.`, feedbackWrong: `Piensa en los efectos de la adrenalina: es la hormona de respuesta inmediata de lucha o huida, eleva la activación y la frecuencia cardíaca, no provoca sensación de lentitud.` },
+          { prompt: `¿Por qué tampoco explicaría este cuadro un exceso de aldosterona?`, options: [`Porque la aldosterona regula la reabsorción renal de sodio y el volumen sanguíneo, no la tolerancia térmica ni la velocidad metabólica general.`, `Porque la aldosterona inhibe de inmediato la dilatación de los bronquios.`, `Porque la aldosterona únicamente se produce durante los saltos explosivos.`, `Porque la aldosterona reduce la glucosa en sangre de forma crónica.`], correctIndex: 0, feedbackOk: `Correcto. La función principal de la aldosterona es mantener el volumen sanguíneo mediante la reabsorción renal de sodio tras pérdidas por sudor, no regular la termogénesis.`, feedbackWrong: `Ubica la función de la aldosterona: pertenece a la corteza suprarrenal y actúa en el riñón reabsorbiendo sodio para sostener el volumen sanguíneo.` },
+          { prompt: `Al observar estos síntomas en clase de danza, ¿qué conclusión práctica ayuda a interpretar correctamente el rendimiento de la bailarina?`, options: [`Que toda fatiga en la barra se corrige únicamente aumentando la hidratación cada 15 minutos.`, `Que el cansancio, el frío y la lentitud pueden reflejar una alteración endocrina tiroidea y no solo falta de actitud o de entrenamiento.`, `Que un exceso tiroideo produce exactamente la misma lentitud y tolerancia al frío.`, `Que el ritmo circadiano de la aldosterona alcanza su mínimo al mediodía.`], correctIndex: 1, feedbackOk: `Muy bien. Comprender la fisiología endocrina permite distinguir entre fatiga muscular ordinaria y signos compatibles con un déficit tiroideo.`, feedbackWrong: `Ten en cuenta el enfoque aplicado a la danza: identificar signos metabólicos como frío, cansancio y lentitud evita confundir un posible déficit tiroideo con simple falta de esfuerzo.` }
         ],
         reasoningPrompt: `Explica con tus palabras qué alteración hormonal sospechas en esta bailarina, qué hormonas están implicadas y por qué descartas el exceso de adrenalina o de aldosterona.`,
         reasoningHint: `Incluye: 1) alteración identificada, 2) relación entre hormonas T3/T4 y síntomas de frío, cansancio y lentitud, y 3) descarte razonado de las otras hormonas.`,
@@ -736,8 +1252,7 @@
         ]
       },
       {
-        id: 2,
-        slug: `caso-2`,
+        id: 2, slug: `caso-2`,
         kicker: `Caso 2 · Médula suprarrenal`,
         title: `Audición del solo: de la alerta óptima al temblor en el control fino`,
         hormoneTag: `Adrenalina y noradrenalina`,
@@ -753,78 +1268,13 @@
         callout: `Matiz clave de la presentación: estos efectos sobre la ejecución no dependen exclusivamente de las catecolaminas, sino del conjunto de respuestas fisiológicas y psicológicas del organismo ante la activación.`,
         diagramTitle: `Nivel de activación y rendimiento técnico en el ensayo`,
         diagramCaption: `Una activación simpática moderada favorece la preparación y la reacción; cuando se vuelve excesiva, compromete el control motor fino y la precisión.`,
-        diagramSvg: `
-          <svg viewBox="0 0 420 190" role="img" aria-label="Curva entre nivel de activación simpática y control motor en danza" xmlns="http://www.w3.org/2000/svg">
-            <rect x="135" y="24" width="145" height="128" class="range-band" rx="4"></rect>
-            <line x1="25" y1="152" x2="395" y2="152" class="svg-axis"></line>
-            <line x1="25" y1="58" x2="395" y2="58" class="svg-gridline"></line>
-            <line x1="25" y1="104" x2="395" y2="104" class="svg-gridline"></line>
-            <text x="208" y="18" text-anchor="middle" class="svg-text-green">Activación moderada favorable</text>
-            <path d="M 45 138 Q 205 18 375 132" class="svg-line-1"></path>
-            <circle cx="208" cy="60" r="5" class="svg-dot-2"></circle>
-            <circle cx="348" cy="118" r="5" class="svg-dot-alert"></circle>
-            <text x="208" y="45" text-anchor="middle" class="svg-text-green">Atención · reacción · preparación</text>
-            <text x="336" y="102" text-anchor="middle" class="svg-text-error">Activación excesiva</text>
-            <text x="336" y="142" text-anchor="middle" class="svg-text-error">Temblor y menor precisión</text>
-            <text x="210" y="175" text-anchor="middle" class="svg-text-muted">Intensidad de activación simpática (respuesta rápida en minutos)</text>
-          </svg>
-        `,
+        diagramSvg: `<svg viewBox="0 0 420 190" role="img" aria-label="Curva entre nivel de activación simpática y control motor en danza" xmlns="http://www.w3.org/2000/svg"><rect x="135" y="24" width="145" height="128" class="range-band" rx="4"></rect><line x1="25" y1="152" x2="395" y2="152" class="svg-axis"></line><line x1="25" y1="58" x2="395" y2="58" class="svg-gridline"></line><line x1="25" y1="104" x2="395" y2="104" class="svg-gridline"></line><text x="208" y="18" text-anchor="middle" class="svg-text-green">Activación moderada favorable</text><path d="M 45 138 Q 205 18 375 132" class="svg-line-1"></path><circle cx="208" cy="60" r="5" class="svg-dot-2"></circle><circle cx="348" cy="118" r="5" class="svg-dot-alert"></circle><text x="208" y="45" text-anchor="middle" class="svg-text-green">Atención · reacción · preparación</text><text x="336" y="102" text-anchor="middle" class="svg-text-error">Activación excesiva</text><text x="336" y="142" text-anchor="middle" class="svg-text-error">Temblor y menor precisión</text><text x="210" y="175" text-anchor="middle" class="svg-text-muted">Intensidad de activación simpática (respuesta rápida en minutos)</text></svg>`,
         questions: [
-          {
-            prompt: `¿Qué hormonas libera la médula suprarrenal cuando se activa el sistema nervioso simpático ante el estrés y la excitación emocional de la audición?`,
-            options: [`Cortisol y aldosterona.`, `T3 y T4.`, `Adrenalina y noradrenalina.`, `TSH y ACTH.`],
-            correctIndex: 2,
-            feedbackOk: `Correcto. La médula suprarrenal interna libera catecolaminas (adrenalina y noradrenalina) en respuesta directa al sistema nervioso simpático.`,
-            feedbackWrong: `Recuerda la organización de la glándula suprarrenal: la médula interna secreta catecolaminas (adrenalina y noradrenalina), mientras que la corteza produce cortisol y aldosterona.`
-          },
-          {
-            prompt: `¿Cuál de los siguientes conjuntos describe con exactitud los efectos fisiológicos inmediatos de la adrenalina y la noradrenalina en el bailarín?`,
-            options: [
-              `Aumentan la frecuencia y fuerza cardíaca, elevan la presión arterial, dilatan los bronquios (sobre todo la adrenalina) y aumentan glucosa y ácidos grasos disponibles.`,
-              `Disminuyen la frecuencia cardíaca, contraen los bronquios y reducen la glucosa en sangre.`,
-              `Aumentan únicamente la reabsorción renal de sodio sin efecto cardiovascular.`,
-              `Bloquean la respuesta de lucha o huida durante varias semanas.`
-            ],
-            correctIndex: 0,
-            feedbackOk: `Exacto. Todas esas respuestas preparan al organismo para la acción inmediata durante el ejercicio, el miedo o la excitación emocional.`,
-            feedbackWrong: `Repasa los cuatro efectos principales de las catecolaminas: corazón (frecuencia y fuerza), presión arterial, dilatación bronquial (principalmente adrenalina) y sustratos energéticos (glucosa y ácidos grasos).`
-          },
-          {
-            prompt: `¿Qué duración temporal caracteriza a esta respuesta de la médula suprarrenal?`,
-            options: [
-              `Lenta y sostenida a lo largo de días.`,
-              `Rápida y transitoria, en cuestión de minutos.`,
-              `Exclusiva de las primeras horas del sueño nocturno.`,
-              `Dependiente de la retroalimentación negativa sobre la TSH.`
-            ],
-            correctIndex: 1,
-            feedbackOk: `Bien. A diferencia del cortisol, la descarga de catecolaminas desde la médula suprarrenal es una respuesta rápida y transitoria que opera en minutos.`,
-            feedbackWrong: `Piensa en la respuesta de «lucha o huida»: necesita ser inmediata y transitoria (minutos), a diferencia de los efectos más lentos y duraderos del cortisol.`
-          },
-          {
-            prompt: `¿Cómo explica la fisiología del ensayo que el bailarín se sintiera ágil al principio y torpe en el control fino al subir la presión?`,
-            options: [
-              `Un nivel moderado de activación favorece la atención, la velocidad de reacción y la preparación física, pero una activación excesiva dificulta la precisión, el control motor fino (temblor), la concentración y las secuencias complejas.`,
-              `Las catecolaminas siempre empeoran la velocidad de reacción, incluso en dosis bajas.`,
-              `El control motor fino mejora indefinidamente cuanto mayor es la descarga de adrenalina.`,
-              `La activación moderada provoca temblor y la excesiva lo corrige.`
-            ],
-            correctIndex: 0,
-            feedbackOk: `Correcto. La relación entre activación y técnica distingue claramente los beneficios de una activación moderada frente a los obstáculos de una activación excesiva.`,
-            feedbackWrong: `Compara ambos extremos vistos en la presentación: nivel moderado (alerta, reacción, preparación) frente a activación excesiva (temblor, pérdida de precisión, concentración y secuencias complejas).`
-          },
-          {
-            prompt: `¿Es correcto afirmar que el temblor y la pérdida de concentración del bailarín se deben únicamente a la concentración sanguínea de catecolaminas?`,
-            options: [
-              `Sí, ninguna otra respuesta corporal o psicológica interviene.`,
-              `No; estos efectos dependen del conjunto de respuestas fisiológicas y psicológicas del organismo ante una situación de activación.`,
-              `Sí, porque la corteza cerebral no participa durante una audición.`,
-              `No, porque el temblor fino se debe exclusivamente a la aldosterona.`
-            ],
-            correctIndex: 1,
-            feedbackOk: `Muy bien. Es importante recordar que la ejecución en escena refleja la integración de respuestas fisiológicas y psicológicas, no solo una hormona aislada.`,
-            feedbackWrong: `Revisa la nota metodológica del tema: los efectos sobre la precisión y la concentración no dependen exclusivamente de las catecolaminas, sino del conjunto de respuestas fisiológicas y psicológicas.`
-          }
+          { prompt: `¿Qué hormonas libera la médula suprarrenal cuando se activa el sistema nervioso simpático ante el estrés y la excitación emocional de la audición?`, options: [`Cortisol y aldosterona.`, `T3 y T4.`, `Adrenalina y noradrenalina.`, `TSH y ACTH.`], correctIndex: 2, feedbackOk: `Correcto. La médula suprarrenal interna libera catecolaminas (adrenalina y noradrenalina) en respuesta directa al sistema nervioso simpático.`, feedbackWrong: `Recuerda la organización de la glándula suprarrenal: la médula interna secreta catecolaminas (adrenalina y noradrenalina), mientras que la corteza produce cortisol y aldosterona.` },
+          { prompt: `¿Cuál de los siguientes conjuntos describe con exactitud los efectos fisiológicos inmediatos de la adrenalina y la noradrenalina en el bailarín?`, options: [`Aumentan la frecuencia y fuerza cardíaca, elevan la presión arterial, dilatan los bronquios (sobre todo la adrenalina) y aumentan glucosa y ácidos grasos disponibles.`, `Disminuyen la frecuencia cardíaca, contraen los bronquios y reducen la glucosa en sangre.`, `Aumentan únicamente la reabsorción renal de sodio sin efecto cardiovascular.`, `Bloquean la respuesta de lucha o huida durante varias semanas.`], correctIndex: 0, feedbackOk: `Exacto. Todas esas respuestas preparan al organismo para la acción inmediata durante el ejercicio, el miedo o la excitación emocional.`, feedbackWrong: `Repasa los cuatro efectos principales de las catecolaminas: corazón (frecuencia y fuerza), presión arterial, dilatación bronquial (principalmente adrenalina) y sustratos energéticos (glucosa y ácidos grasos).` },
+          { prompt: `¿Qué duración temporal caracteriza a esta respuesta de la médula suprarrenal?`, options: [`Lenta y sostenida a lo largo de días.`, `Rápida y transitoria, en cuestión de minutos.`, `Exclusiva de las primeras horas del sueño nocturno.`, `Dependiente de la retroalimentación negativa sobre la TSH.`], correctIndex: 1, feedbackOk: `Bien. A diferencia del cortisol, la descarga de catecolaminas desde la médula suprarrenal es una respuesta rápida y transitoria que opera en minutos.`, feedbackWrong: `Piensa en la respuesta de «lucha o huida»: necesita ser inmediata y transitoria (minutos), a diferencia de los efectos más lentos y duraderos del cortisol.` },
+          { prompt: `¿Cómo explica la fisiología del ensayo que el bailarín se sintiera ágil al principio y torpe en el control fino al subir la presión?`, options: [`Un nivel moderado de activación favorece la atención, la velocidad de reacción y la preparación física, pero una activación excesiva dificulta la precisión, el control motor fino (temblor), la concentración y las secuencias complejas.`, `Las catecolaminas siempre empeoran la velocidad de reacción, incluso en dosis bajas.`, `El control motor fino mejora indefinidamente cuanto mayor es la descarga de adrenalina.`, `La activación moderada provoca temblor y la excesiva lo corrige.`], correctIndex: 0, feedbackOk: `Correcto. La relación entre activación y técnica distingue claramente los beneficios de una activación moderada frente a los obstáculos de una activación excesiva.`, feedbackWrong: `Compara ambos extremos vistos en la presentación: nivel moderado (alerta, reacción, preparación) frente a activación excesiva (temblor, pérdida de precisión, concentración y secuencias complejas).` },
+          { prompt: `¿Es correcto afirmar que el temblor y la pérdida de concentración del bailarín se deben únicamente a la concentración sanguínea de catecolaminas?`, options: [`Sí, ninguna otra respuesta corporal o psicológica interviene.`, `No; estos efectos dependen del conjunto de respuestas fisiológicas y psicológicas del organismo ante una situación de activación.`, `Sí, porque la corteza cerebral no participa durante una audición.`, `No, porque el temblor fino se debe exclusivamente a la aldosterona.`], correctIndex: 1, feedbackOk: `Muy bien. Es importante recordar que la ejecución en escena refleja la integración de respuestas fisiológicas y psicológicas, no solo una hormona aislada.`, feedbackWrong: `Revisa la nota metodológica del tema: los efectos sobre la precisión y la concentración no dependen exclusivamente de las catecolaminas, sino del conjunto de respuestas fisiológicas y psicológicas.` }
         ],
         reasoningPrompt: `Redacta una explicación razonada sobre la activación del bailarín en la audición: qué glándula y hormonas intervienen, por qué cambian su pulso y respiración, y por qué pasa de sentirse preparado a perder control motor fino.`,
         reasoningHint: `Incluye: médula suprarrenal (adrenalina y noradrenalina), respuesta rápida en minutos, efectos fisiológicos, contraste entre activación moderada y excesiva, y el papel conjunto fisiológico-psicológico.`,
@@ -836,8 +1286,7 @@
         ]
       },
       {
-        id: 3,
-        slug: `caso-3`,
+        id: 3, slug: `caso-3`,
         kicker: `Caso 3 · Corteza suprarrenal: cortisol y eje HHA`,
         title: `Ensayo intenso matutino con baja ingesta frente a ensayo nocturno`,
         hormoneTag: `Cortisol · Ritmo circadiano y eje HHA`,
@@ -853,88 +1302,13 @@
         callout: `Diferencia clave: la secreción de cortisol está regulada por el eje hipotálamo-hipófisis-suprarrenal (CRH → ACTH → cortisol), no por descarga directa simpática inmediata como la médula suprarrenal.`,
         diagramTitle: `Ritmo circadiano del cortisol y retroalimentación negativa del eje HHA`,
         diagramCaption: `En personas con sueño nocturno habitual, el cortisol alcanza su máximo alrededor del despertar y desciende hacia la noche. El propio cortisol frena la liberación de CRH y ACTH.`,
-        diagramSvg: `
-          <svg viewBox="0 0 420 195" role="img" aria-label="Curva circadiana del cortisol y esquema de retroalimentación negativa" xmlns="http://www.w3.org/2000/svg">
-            <rect x="25" y="24" width="110" height="122" class="range-band" rx="4"></rect>
-            <line x1="25" y1="146" x2="255" y2="146" class="svg-axis"></line>
-            <line x1="25" y1="62" x2="255" y2="62" class="svg-gridline"></line>
-            <line x1="25" y1="104" x2="255" y2="104" class="svg-gridline"></line>
-            <text x="80" y="17" text-anchor="middle" class="svg-text-green">Pico al despertar</text>
-            <path d="M 30 124 C 50 40, 78 36, 102 52 C 138 78, 175 112, 245 130" class="svg-line-1"></path>
-            <circle cx="75" cy="43" r="4.5" class="svg-dot-2"></circle>
-            <circle cx="220" cy="124" r="4.5" class="svg-dot-1"></circle>
-            <text x="48" y="162" text-anchor="middle" class="svg-text-muted">Mañana</text>
-            <text x="140" y="162" text-anchor="middle" class="svg-text-muted">Tarde</text>
-            <text x="225" y="162" text-anchor="middle" class="svg-text-muted">Noche</text>
-            <rect x="278" y="22" width="124" height="30" rx="6" class="svg-box-node"></rect>
-            <text x="340" y="41" text-anchor="middle" class="svg-text-teal">Hipotálamo (CRH)</text>
-            <rect x="278" y="72" width="124" height="30" rx="6" class="svg-box-node"></rect>
-            <text x="340" y="91" text-anchor="middle" class="svg-text-teal">Hipófisis (ACTH)</text>
-            <rect x="278" y="122" width="124" height="30" rx="6" class="svg-box-ok"></rect>
-            <text x="340" y="141" text-anchor="middle" class="svg-text-green">Corteza (Cortisol)</text>
-            <line x1="340" y1="52" x2="340" y2="72" class="svg-axis"></line>
-            <line x1="340" y1="102" x2="340" y2="122" class="svg-axis"></line>
-            <path d="M 278 137 L 262 137 L 262 37 L 278 37" class="svg-line-alert"></path>
-            <line x1="262" y1="87" x2="278" y2="87" class="svg-line-alert"></line>
-            <text x="340" y="175" text-anchor="middle" class="svg-text-error">(-) Retroalimentación negativa</text>
-          </svg>
-        `,
+        diagramSvg: `<svg viewBox="0 0 420 195" role="img" aria-label="Curva circadiana del cortisol y esquema de retroalimentación negativa" xmlns="http://www.w3.org/2000/svg"><rect x="25" y="24" width="110" height="122" class="range-band" rx="4"></rect><line x1="25" y1="146" x2="255" y2="146" class="svg-axis"></line><line x1="25" y1="62" x2="255" y2="62" class="svg-gridline"></line><line x1="25" y1="104" x2="255" y2="104" class="svg-gridline"></line><text x="80" y="17" text-anchor="middle" class="svg-text-green">Pico al despertar</text><path d="M 30 124 C 50 40, 78 36, 102 52 C 138 78, 175 112, 245 130" class="svg-line-1"></path><circle cx="75" cy="43" r="4.5" class="svg-dot-2"></circle><circle cx="220" cy="124" r="4.5" class="svg-dot-1"></circle><text x="48" y="162" text-anchor="middle" class="svg-text-muted">Mañana</text><text x="140" y="162" text-anchor="middle" class="svg-text-muted">Tarde</text><text x="225" y="162" text-anchor="middle" class="svg-text-muted">Noche</text><rect x="278" y="22" width="124" height="30" rx="6" class="svg-box-node"></rect><text x="340" y="41" text-anchor="middle" class="svg-text-teal">Hipotálamo (CRH)</text><rect x="278" y="72" width="124" height="30" rx="6" class="svg-box-node"></rect><text x="340" y="91" text-anchor="middle" class="svg-text-teal">Hipófisis (ACTH)</text><rect x="278" y="122" width="124" height="30" rx="6" class="svg-box-ok"></rect><text x="340" y="141" text-anchor="middle" class="svg-text-green">Corteza (Cortisol)</text><line x1="340" y1="52" x2="340" y2="72" class="svg-axis"></line><line x1="340" y1="102" x2="340" y2="122" class="svg-axis"></line><path d="M 278 137 L 262 137 L 262 37 L 278 37" class="svg-line-alert"></path><line x1="262" y1="87" x2="278" y2="87" class="svg-line-alert"></line><text x="340" y="175" text-anchor="middle" class="svg-text-error">(-) Retroalimentación negativa</text></svg>`,
         questions: [
-          {
-            prompt: `En una persona con un ritmo habitual de sueño nocturno, ¿cuándo suelen ser más elevados los niveles de cortisol?`,
-            options: [`Alrededor de la medianoche.`, `A última hora de la tarde.`, `Durante las primeras horas de sueño.`, `Por la mañana, alrededor del despertar.`],
-            correctIndex: 3,
-            feedbackOk: `Correcto. El ritmo circadiano fisiológico sitúa los valores más elevados de cortisol por la mañana, alrededor del despertar.`,
-            feedbackWrong: `Revisa el ritmo circadiano del cortisol: en personas con sueño nocturno habitual, el pico ocurre por la mañana, alrededor del despertar, y desciende hacia la tarde y las primeras horas de sueño.`
-          },
-          {
-            prompt: `Además del momento del día, ¿qué factores del ensayo del martes aumentan la liberación de cortisol por la corteza suprarrenal?`,
-            options: [
-              `El ejercicio físico intenso o prolongado y la situación de hipoglucemia.`,
-              `Únicamente beber agua a sorbos cada 20 minutos.`,
-              `La respiración tranquila en reposo absoluto.`,
-              `La ausencia total de estrés físico y metabólico.`
-            ],
-            correctIndex: 0,
-            feedbackOk: `Exacto. El cortisol aumenta durante el ejercicio intenso o prolongado, el estrés físico o psicológico, la hipoglucemia y las enfermedades o lesiones.`,
-            feedbackWrong: `Identifica los estímulos del caso: desayunar poco favoreció la hipoglucemia, que junto al ejercicio físico intenso o prolongado estimula la secreción de cortisol.`
-          },
-          {
-            prompt: `¿Qué eje regula principalmente la secreción de cortisol?`,
-            options: [
-              `El eje hipotálamo-hipófisis-suprarrenal.`,
-              `El eje tiroides-médula espinal.`,
-              `La acción directa de la aldosterona sobre el corazón.`,
-              `El reflejo de sudoración palmar.`
-            ],
-            correctIndex: 0,
-            feedbackOk: `Correcto. El hipotálamo libera CRH, la hipófisis libera ACTH y esta estimula la corteza suprarrenal para secretar cortisol.`,
-            feedbackWrong: `Recuerda las siglas clave: la secreción de cortisol está regulada por el eje hipotálamo-hipófisis-suprarrenal.`
-          },
-          {
-            prompt: `¿Qué función del cortisol resulta decisiva para sostener a la bailarina durante el bloque de saltos tras haber ingerido poca energía?`,
-            options: [
-              `Mantiene la disponibilidad de glucosa y moviliza las reservas energéticas.`,
-              `Reduce la glucosa circulante para ahorrar energía muscular.`,
-              `Disminuye la presión arterial durante el salto.`,
-              `Aumenta la eliminación de sodio por la orina.`
-            ],
-            correctIndex: 0,
-            feedbackOk: `Muy bien. Entre las funciones metabólicas del cortisol destaca mantener la disponibilidad de glucosa y movilizar reservas energéticas.`,
-            feedbackWrong: `Piensa en la respuesta ante la hipoglucemia y el esfuerzo intenso: el cortisol ayuda a sostener la glucemia manteniendo disponible la glucosa y movilizando reservas.`
-          },
-          {
-            prompt: `¿Qué ocurre mediante la retroalimentación negativa del cortisol cuando sus niveles en sangre aumentan?`,
-            options: [
-              `Se reduce la liberación de CRH y ACTH.`,
-              `Se estimula la producción de hormonas tiroideas.`,
-              `Aumenta la liberación de ACTH.`,
-              `Se estimula la secreción de adrenalina.`
-            ],
-            correctIndex: 0,
-            feedbackOk: `Correcto. Cuando el cortisol alcanza niveles suficientes, ejerce retroalimentación negativa sobre el hipotálamo y la hipófisis, reduciendo CRH y ACTH.`,
-            feedbackWrong: `Recuerda cómo funciona la retroalimentación negativa: el producto final (cortisol) frena a los escalones previos del eje, reduciendo CRH y ACTH.`
-          }
+          { prompt: `En una persona con un ritmo habitual de sueño nocturno, ¿cuándo suelen ser más elevados los niveles de cortisol?`, options: [`Alrededor de la medianoche.`, `A última hora de la tarde.`, `Durante las primeras horas de sueño.`, `Por la mañana, alrededor del despertar.`], correctIndex: 3, feedbackOk: `Correcto. El ritmo circadiano fisiológico sitúa los valores más elevados de cortisol por la mañana, alrededor del despertar.`, feedbackWrong: `Revisa el ritmo circadiano del cortisol: en personas con sueño nocturno habitual, el pico ocurre por la mañana, alrededor del despertar, y desciende hacia la tarde y las primeras horas de sueño.` },
+          { prompt: `Además del momento del día, ¿qué factores del ensayo del martes aumentan la liberación de cortisol por la corteza suprarrenal?`, options: [`El ejercicio físico intenso o prolongado y la situación de hipoglucemia.`, `Únicamente beber agua a sorbos cada 20 minutos.`, `La respiración tranquila en reposo absoluto.`, `La ausencia total de estrés físico y metabólico.`], correctIndex: 0, feedbackOk: `Exacto. El cortisol aumenta durante el ejercicio intenso o prolongado, el estrés físico o psicológico, la hipoglucemia y las enfermedades o lesiones.`, feedbackWrong: `Identifica los estímulos del caso: desayunar poco favoreció la hipoglucemia, que junto al ejercicio físico intenso o prolongado estimula la secreción de cortisol.` },
+          { prompt: `¿Qué eje regula principalmente la secreción de cortisol?`, options: [`El eje hipotálamo-hipófisis-suprarrenal.`, `El eje tiroides-médula espinal.`, `La acción directa de la aldosterona sobre el corazón.`, `El reflejo de sudoración palmar.`], correctIndex: 0, feedbackOk: `Correcto. El hipotálamo libera CRH, la hipófisis libera ACTH y esta estimula la corteza suprarrenal para secretar cortisol.`, feedbackWrong: `Recuerda las siglas clave: la secreción de cortisol está regulada por el eje hipotálamo-hipófisis-suprarrenal.` },
+          { prompt: `¿Qué función del cortisol resulta decisiva para sostener a la bailarina durante el bloque de saltos tras haber ingerido poca energía?`, options: [`Mantiene la disponibilidad de glucosa y moviliza las reservas energéticas.`, `Reduce la glucosa circulante para ahorrar energía muscular.`, `Disminuye la presión arterial durante el salto.`, `Aumenta la eliminación de sodio por la orina.`], correctIndex: 0, feedbackOk: `Muy bien. Entre las funciones metabólicas del cortisol destaca mantener la disponibilidad de glucosa y movilizar reservas energéticas.`, feedbackWrong: `Piensa en la respuesta ante la hipoglucemia y el esfuerzo intenso: el cortisol ayuda a sostener la glucemia manteniendo disponible la glucosa y movilizando reservas.` },
+          { prompt: `¿Qué ocurre mediante la retroalimentación negativa del cortisol cuando sus niveles en sangre aumentan?`, options: [`Se reduce la liberación de CRH y ACTH.`, `Se estimula la producción de hormonas tiroideas.`, `Aumenta la liberación de ACTH.`, `Se estimula la secreción de adrenalina.`], correctIndex: 0, feedbackOk: `Correcto. Cuando el cortisol alcanza niveles suficientes, ejerce retroalimentación negativa sobre el hipotálamo y la hipófisis, reduciendo CRH y ACTH.`, feedbackWrong: `Recuerda cómo funciona la retroalimentación negativa: el producto final (cortisol) frena a los escalones previos del eje, reduciendo CRH y ACTH.` }
         ],
         reasoningPrompt: `Explica de forma razonada por qué la respuesta basal de cortisol es distinta entre el ensayo de las 08:30 y el de las 22:00, qué papel cumple el cortisol ante la hipoglucemia del martes y cómo se autorregula el eje.`,
         reasoningHint: `Asegúrate de citar: ritmo circadiano (pico matutino al despertar), estímulos del ensayo (ejercicio intenso + hipoglucemia), función energética (glucosa y reservas) y retroalimentación negativa sobre CRH y ACTH.`,
@@ -945,8 +1319,7 @@
         ]
       },
       {
-        id: 4,
-        slug: `caso-4`,
+        id: 4, slug: `caso-4`,
         kicker: `Caso 4 · Cortisol agudo frente a crónico`,
         title: `Tres semanas de preestreno sin pausas de desconexión`,
         hormoneTag: `Cortisol agudo = energía · crónico = desgaste`,
@@ -962,84 +1335,13 @@
         callout: `Idea central para recordar: «Cortisol agudo = energía. Cortisol crónico = desgaste.» Incorporar pequeñas pausas reales de desconexión protege la adaptación hormonal.`,
         diagramTitle: `Trayectoria del cortisol agudo frente al cortisol crónico en preestreno`,
         diagramCaption: `A diferencia de la adrenalina, los efectos del cortisol son más lentos y duraderos. En fase aguda aporta energía y adaptación; mantenido de forma crónica sin pausas conduce al desgaste.`,
-        diagramSvg: `
-          <svg viewBox="0 0 420 190" role="img" aria-label="Comparación temporal entre cortisol agudo con pausas y cortisol crónico sin descanso" xmlns="http://www.w3.org/2000/svg">
-            <rect x="30" y="26" width="165" height="122" class="range-band" rx="4"></rect>
-            <line x1="25" y1="148" x2="395" y2="148" class="svg-axis"></line>
-            <line x1="25" y1="62" x2="395" y2="62" class="svg-gridline"></line>
-            <line x1="25" y1="105" x2="395" y2="105" class="svg-gridline"></line>
-            <text x="112" y="19" text-anchor="middle" class="svg-text-green">Cortisol agudo = energía</text>
-            <text x="300" y="19" text-anchor="middle" class="svg-text-error">Cortisol crónico = desgaste</text>
-            <path d="M 35 120 Q 95 48 165 112 Q 200 124 235 115" class="svg-line-2"></path>
-            <path d="M 165 72 C 225 60, 295 58, 380 54" class="svg-line-alert"></path>
-            <circle cx="95" cy="70" r="4.5" class="svg-dot-2"></circle>
-            <circle cx="340" cy="56" r="4.5" class="svg-dot-alert"></circle>
-            <text x="108" y="138" text-anchor="middle" class="svg-text-green">Recuperación con pausas</text>
-            <text x="305" y="78" text-anchor="middle" class="svg-text-error">Activación sostenida sin desconexión</text>
-            <text x="210" y="174" text-anchor="middle" class="svg-text-muted">Semanas de ensayo y carga física/psicológica</text>
-          </svg>
-        `,
+        diagramSvg: `<svg viewBox="0 0 420 190" role="img" aria-label="Comparación temporal entre cortisol agudo con pausas y cortisol crónico sin descanso" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="26" width="165" height="122" class="range-band" rx="4"></rect><line x1="25" y1="148" x2="395" y2="148" class="svg-axis"></line><line x1="25" y1="62" x2="395" y2="62" class="svg-gridline"></line><line x1="25" y1="105" x2="395" y2="105" class="svg-gridline"></line><text x="112" y="19" text-anchor="middle" class="svg-text-green">Cortisol agudo = energía</text><text x="300" y="19" text-anchor="middle" class="svg-text-error">Cortisol crónico = desgaste</text><path d="M 35 120 Q 95 48 165 112 Q 200 124 235 115" class="svg-line-2"></path><path d="M 165 72 C 225 60, 295 58, 380 54" class="svg-line-alert"></path><circle cx="95" cy="70" r="4.5" class="svg-dot-2"></circle><circle cx="340" cy="56" r="4.5" class="svg-dot-alert"></circle><text x="108" y="138" text-anchor="middle" class="svg-text-green">Recuperación con pausas</text><text x="305" y="78" text-anchor="middle" class="svg-text-error">Activación sostenida sin desconexión</text><text x="210" y="174" text-anchor="middle" class="svg-text-muted">Semanas de ensayo y carga física/psicológica</text></svg>`,
         questions: [
-          {
-            prompt: `¿En qué se diferencian principalmente los efectos del cortisol frente a los de la adrenalina en el organismo del bailarín?`,
-            options: [
-              `Los efectos del cortisol son generalmente más lentos y duraderos que los de la adrenalina.`,
-              `El cortisol solo actúa durante unos segundos y la adrenalina durante meses.`,
-              `El cortisol no participa nunca en la adaptación al estrés físico.`,
-              `Ambos se secretan en la médula suprarrenal con la misma velocidad.`
-            ],
-            correctIndex: 0,
-            feedbackOk: `Correcto. Mientras la adrenalina media una respuesta rápida y transitoria en minutos, el cortisol produce efectos más lentos y duraderos.`,
-            feedbackWrong: `Compara las dos zonas suprarrenales: la adrenalina (médula) actúa en minutos; el cortisol (corteza) tiene efectos generalmente más lentos y duraderos.`
-          },
-          {
-            prompt: `Durante los primeros días de ensayo intenso, ¿qué papel cumple el cortisol sobre el sistema inmunitario y las molestias articulares?`,
-            options: [
-              `Regula el sistema inmunitario y limita la inflamación excesiva.`,
-              `Provoca de forma inmediata una inflamación incontrolada en cada tendón.`,
-              `Sustituye a las hormonas tiroideas en el control del frío.`,
-              `Impide mantener la presión arterial durante el ejercicio.`
-            ],
-            correctIndex: 0,
-            feedbackOk: `Exacto. Junto al aporte de energía, el mantenimiento de la presión arterial y la adaptación al estrés, el cortisol regula el sistema inmunitario y limita la inflamación excesiva.`,
-            feedbackWrong: `Repasa las cuatro funciones del cortisol: energía (glucosa/reservas), inflamación (regula inmunidad y limita inflamación excesiva), presión arterial y adaptación al estrés.`
-          },
-          {
-            prompt: `¿Qué afirmación sintetiza mejor el paso de la primera semana de preestreno a la tercera semana sin descanso?`,
-            options: [
-              `Cortisol agudo = desgaste; cortisol crónico = energía.`,
-              `Cortisol agudo = energía; cortisol crónico = desgaste.`,
-              `A mayor estrés sostenido sin pausas, menor necesidad de recuperación.`,
-              `La fatiga crónica se debe siempre a un exceso agudo de aldosterona.`
-            ],
-            correctIndex: 1,
-            feedbackOk: `Muy bien. «Cortisol agudo = energía. Cortisol crónico = desgaste» resume por qué la respuesta útil a corto plazo se vuelve perjudicial cuando se cronifica.`,
-            feedbackWrong: `Recuerda la regla clave de la presentación: el cortisol agudo aporta energía y adaptación, pero el cortisol crónico genera desgaste.`
-          },
-          {
-            prompt: `En un periodo de preestreno, ¿qué situaciones pueden mantener elevada la liberación de cortisol además del ejercicio prolongado?`,
-            options: [
-              `El estrés psicológico, las lesiones o las enfermedades.`,
-              `Únicamente hidratarse cada 15–25 minutos junto a la barra.`,
-              `Dormir de noche siguiendo un horario regular.`,
-              `Realizar una pausa breve de desconexión mental.`
-            ],
-            correctIndex: 0,
-            feedbackOk: `Correcto. Tanto el estrés físico/psicológico como las lesiones, las enfermedades o la hipoglucemia incrementan la liberación de cortisol.`,
-            feedbackWrong: `Ten presente que el cortisol no responde solo al esfuerzo muscular: también aumenta ante estrés psicológico, enfermedades o lesiones.`
-          },
-          {
-            prompt: `Para prevenir el desgaste crónico en la rutina diaria de un estudiante o bailarín, ¿qué hábito propone trabajar la presentación?`,
-            options: [
-              `Identificar en qué momento del día se desconecta realmente de las obligaciones e incorporar pequeñas pausas en la rutina diaria.`,
-              `Suprimir cualquier descanso entre ensayos dobles hasta después del estreno.`,
-              `Aumentar el estrés emocional antes de acostarse para elevar el cortisol nocturno.`,
-              `Evitar beber agua durante las clases técnicas.`
-            ],
-            correctIndex: 0,
-            feedbackOk: `Excelente. Cuidar la recuperación incluye momentos reales de desconexión y pequeñas pausas cotidianas que eviten perpetuar el eje del estrés.`,
-            feedbackWrong: `Revisa las preguntas de reflexión final sobre el cortisol: desconectar realmente de las obligaciones e incorporar pequeñas pausas diarias ayuda a frenar la sobrecarga.`
-          }
+          { prompt: `¿En qué se diferencian principalmente los efectos del cortisol frente a los de la adrenalina en el organismo del bailarín?`, options: [`Los efectos del cortisol son generalmente más lentos y duraderos que los de la adrenalina.`, `El cortisol solo actúa durante unos segundos y la adrenalina durante meses.`, `El cortisol no participa nunca en la adaptación al estrés físico.`, `Ambos se secretan en la médula suprarrenal con la misma velocidad.`], correctIndex: 0, feedbackOk: `Correcto. Mientras la adrenalina media una respuesta rápida y transitoria en minutos, el cortisol produce efectos más lentos y duraderos.`, feedbackWrong: `Compara las dos zonas suprarrenales: la adrenalina (médula) actúa en minutos; el cortisol (corteza) tiene efectos generalmente más lentos y duraderos.` },
+          { prompt: `Durante los primeros días de ensayo intenso, ¿qué papel cumple el cortisol sobre el sistema inmunitario y las molestias articulares?`, options: [`Regula el sistema inmunitario y limita la inflamación excesiva.`, `Provoca de forma inmediata una inflamación incontrolada en cada tendón.`, `Sustituye a las hormonas tiroideas en el control del frío.`, `Impide mantener la presión arterial durante el ejercicio.`], correctIndex: 0, feedbackOk: `Exacto. Junto al aporte de energía, el mantenimiento de la presión arterial y la adaptación al estrés, el cortisol regula el sistema inmunitario y limita la inflamación excesiva.`, feedbackWrong: `Repasa las cuatro funciones del cortisol: energía (glucosa/reservas), inflamación (regula inmunidad y limita inflamación excesiva), presión arterial y adaptación al estrés.` },
+          { prompt: `¿Qué afirmación sintetiza mejor el paso de la primera semana de preestreno a la tercera semana sin descanso?`, options: [`Cortisol agudo = desgaste; cortisol crónico = energía.`, `Cortisol agudo = energía; cortisol crónico = desgaste.`, `A mayor estrés sostenido sin pausas, menor necesidad de recuperación.`, `La fatiga crónica se debe siempre a un exceso agudo de aldosterona.`], correctIndex: 1, feedbackOk: `Muy bien. «Cortisol agudo = energía. Cortisol crónico = desgaste» resume por qué la respuesta útil a corto plazo se vuelve perjudicial cuando se cronifica.`, feedbackWrong: `Recuerda la regla clave de la presentación: el cortisol agudo aporta energía y adaptación, pero el cortisol crónico genera desgaste.` },
+          { prompt: `En un periodo de preestreno, ¿qué situaciones pueden mantener elevada la liberación de cortisol además del ejercicio prolongado?`, options: [`El estrés psicológico, las lesiones o las enfermedades.`, `Únicamente hidratarse cada 15–25 minutos junto a la barra.`, `Dormir de noche siguiendo un horario regular.`, `Realizar una pausa breve de desconexión mental.`], correctIndex: 0, feedbackOk: `Correcto. Tanto el estrés físico/psicológico como las lesiones, las enfermedades o la hipoglucemia incrementan la liberación de cortisol.`, feedbackWrong: `Ten presente que el cortisol no responde solo al esfuerzo muscular: también aumenta ante estrés psicológico, enfermedades o lesiones.` },
+          { prompt: `Para prevenir el desgaste crónico en la rutina diaria de un estudiante o bailarín, ¿qué hábito propone trabajar la presentación?`, options: [`Identificar en qué momento del día se desconecta realmente de las obligaciones e incorporar pequeñas pausas en la rutina diaria.`, `Suprimir cualquier descanso entre ensayos dobles hasta después del estreno.`, `Aumentar el estrés emocional antes de acostarse para elevar el cortisol nocturno.`, `Evitar beber agua durante las clases técnicas.`], correctIndex: 0, feedbackOk: `Excelente. Cuidar la recuperación incluye momentos reales de desconexión y pequeñas pausas cotidianas que eviten perpetuar el eje del estrés.`, feedbackWrong: `Revisa las preguntas de reflexión final sobre el cortisol: desconectar realmente de las obligaciones e incorporar pequeñas pausas diarias ayuda a frenar la sobrecarga.` }
         ],
         reasoningPrompt: `Explica por qué el mismo eje hormonal del cortisol ayuda a rendir en los primeros días de preestreno y acaba provocando desgaste en la tercera semana, y propón qué pequeña pausa realista incorporarías en la rutina diaria de ensayo.`,
         reasoningHint: `Conecta: velocidad/duración del cortisol frente a adrenalina, funciones (energía, inflamación, presión arterial, adaptación al estrés), regla agudo vs. crónico y estrategia práctica de desconexión.`,
@@ -1051,8 +1353,7 @@
         ]
       },
       {
-        id: 5,
-        slug: `caso-5`,
+        id: 5, slug: `caso-5`,
         kicker: `Caso 5 · Corteza suprarrenal: aldosterona e hidratación`,
         title: `Ensayo coreográfico prolongado en estudio cálido y pérdida por sudor`,
         hormoneTag: `Aldosterona · Sodio e hidratación`,
@@ -1068,70 +1369,13 @@
         callout: `Regla práctica del estudio: «Ten tu botella junto a la barra y bebe sorbos cada 15–25 minutos.» Recuerda que una deshidratación leve supone una fuente extra de estrés hormonal.`,
         diagramTitle: `Respuesta de la aldosterona ante la sudoración y pauta preventiva en barra`,
         diagramCaption: `Ante la pérdida de agua y sales por el sudor, la aldosterona aumenta la reabsorción renal de sodio para sostener el volumen sanguíneo. Beber sorbos cada 15–25 minutos evita añadir estrés hormonal extra.`,
-        diagramSvg: `
-          <svg viewBox="0 0 420 190" role="img" aria-label="Mecanismo de la aldosterona en ensayo prolongado y pauta de hidratación" xmlns="http://www.w3.org/2000/svg">
-            <rect x="20" y="24" width="115" height="54" rx="6" class="svg-box-warn"></rect>
-            <text x="77" y="47" text-anchor="middle" class="svg-text">Ensayo prolongado</text>
-            <text x="77" y="64" text-anchor="middle" class="svg-text-muted">Pérdida de agua y sales</text>
-            <rect x="155" y="24" width="115" height="54" rx="6" class="svg-box-node"></rect>
-            <text x="212" y="47" text-anchor="middle" class="svg-text-teal">Aldosterona</text>
-            <text x="212" y="64" text-anchor="middle" class="svg-text-muted">Corteza suprarrenal</text>
-            <rect x="290" y="24" width="112" height="54" rx="6" class="svg-box-ok"></rect>
-            <text x="346" y="47" text-anchor="middle" class="svg-text-green">Riñón: ↑ sodio</text>
-            <text x="346" y="64" text-anchor="middle" class="svg-text-green">Sostiene volumen</text>
-            <line x1="135" y1="51" x2="155" y2="51" class="svg-axis"></line>
-            <line x1="270" y1="51" x2="290" y2="51" class="svg-axis"></line>
-            <rect x="20" y="106" width="382" height="54" rx="6" class="svg-box-ok"></rect>
-            <text x="211" y="128" text-anchor="middle" class="svg-text-green">Prevención en el ensayo: botella junto a la barra y sorbos cada 15–25 min</text>
-            <text x="211" y="147" text-anchor="middle" class="svg-text-muted">Evita la deshidratación leve (= fuente extra de estrés hormonal)</text>
-          </svg>
-        `,
+        diagramSvg: `<svg viewBox="0 0 420 190" role="img" aria-label="Mecanismo de la aldosterona en ensayo prolongado y pauta de hidratación" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="24" width="115" height="54" rx="6" class="svg-box-warn"></rect><text x="77" y="47" text-anchor="middle" class="svg-text">Ensayo prolongado</text><text x="77" y="64" text-anchor="middle" class="svg-text-muted">Pérdida de agua y sales</text><rect x="155" y="24" width="115" height="54" rx="6" class="svg-box-node"></rect><text x="212" y="47" text-anchor="middle" class="svg-text-teal">Aldosterona</text><text x="212" y="64" text-anchor="middle" class="svg-text-muted">Corteza suprarrenal</text><rect x="290" y="24" width="112" height="54" rx="6" class="svg-box-ok"></rect><text x="346" y="47" text-anchor="middle" class="svg-text-green">Riñón: ↑ sodio</text><text x="346" y="64" text-anchor="middle" class="svg-text-green">Sostiene volumen</text><line x1="135" y1="51" x2="155" y2="51" class="svg-axis"></line><line x1="270" y1="51" x2="290" y2="51" class="svg-axis"></line><rect x="20" y="106" width="382" height="54" rx="6" class="svg-box-ok"></rect><text x="211" y="128" text-anchor="middle" class="svg-text-green">Prevención en el ensayo: botella junto a la barra y sorbos cada 15–25 min</text><text x="211" y="147" text-anchor="middle" class="svg-text-muted">Evita la deshidratación leve (= fuente extra de estrés hormonal)</text></svg>`,
         questions: [
-          {
-            prompt: `¿Qué pierde principalmente el organismo del bailarín a través del sudor durante un ensayo prolongado en estudio cálido?`,
-            options: [`Agua y sales.`, `Únicamente glucógeno muscular intacto.`, `Hormonas tiroideas T3 y T4 por los poros.`, `Exclusivamente proteínas contráctiles.`],
-            correctIndex: 0,
-            feedbackOk: `Correcto. Durante un ensayo prolongado se pierde agua y sales a través del sudor, lo que compromete el equilibrio hídrico si no se repone.`,
-            feedbackWrong: `Recuerda el punto de partida fisiológico de la sudoración en ensayos largos: a través del sudor se pierde agua y sales.`
-          },
-          {
-            prompt: `Durante este ensayo prolongado en el que se pierde agua y sales por el sudor, ¿qué efecto de la aldosterona ayuda a mantener el volumen sanguíneo?`,
-            options: [`Aumenta la eliminación de sodio por la orina.`, `Disminuye la reabsorción renal de sodio.`, `Aumenta la reabsorción renal de sodio.`, `Aumenta la sudoración.`],
-            correctIndex: 2,
-            feedbackOk: `Exacto. La aldosterona aumenta la reabsorción renal de sodio, ayudando así a retener líquido y sostener el volumen sanguíneo.`,
-            feedbackWrong: `Piensa en el mecanismo compensador: si eliminaras más sodio por la orina o sudaras más, perderías aún más volumen; la aldosterona aumenta la reabsorción renal de sodio.`
-          },
-          {
-            prompt: `¿Qué consecuencia hormonal tiene descuidar la hidratación hasta llegar a una deshidratación leve durante el ensayo?`,
-            options: [`Supone una fuente extra de estrés hormonal para el organismo.`, `Anula por completo la secreción de cortisol y adrenalina.`, `Mejora la precisión del control motor fino.`, `Estimula de inmediato un déficit de hormonas tiroideas.`],
-            correctIndex: 0,
-            feedbackOk: `Correcto. Como subraya la presentación: «Deshidratación leve = fuente extra de estrés hormonal».`,
-            feedbackWrong: `Ten en cuenta la relación entre estado hídrico y sistema endocrino: incluso una deshidratación leve actúa como fuente extra de estrés hormonal.`
-          },
-          {
-            prompt: `¿Cuál es la pauta práctica recomendada para prevenir este estrés añadido durante la clase o ensayo?`,
-            options: [
-              `Esperar a terminar las dos horas de ensayo para beber todo de una vez.`,
-              `Tener la botella junto a la barra y beber sorbos cada 15–25 minutos.`,
-              `Beber únicamente cuando aparezca sensación intensa de mareo.`,
-              `Dejar la botella en el vestuario para no interrumpir la concentración.`
-            ],
-            correctIndex: 1,
-            feedbackOk: `Muy bien. Mantener la botella accesible junto a la barra y beber sorbos cada 15–25 minutos es la medida preventiva directa.`,
-            feedbackWrong: `Revisa la recomendación práctica de la clase: tener la botella junto a la barra y beber sorbos cada 15–25 minutos.`
-          },
-          {
-            prompt: `Integrando toda la glándula suprarrenal en este ensayo exigente, ¿qué relación entre zona anatómica y hormona es correcta?`,
-            options: [
-              `Médula: adrenalina y noradrenalina; Corteza: cortisol y aldosterona.`,
-              `Médula: cortisol y aldosterona; Corteza: adrenalina y T4.`,
-              `Tiroides: aldosterona; Médula suprarrenal: T3 y T4.`,
-              `Corteza suprarrenal: TSH y ACTH; Médula: insulina.`
-            ],
-            correctIndex: 0,
-            feedbackOk: `Perfecto. Has integrado la anatomía funcional suprarrenal: médula (catecolaminas de respuesta rápida) y corteza (cortisol metabólico/estrés y aldosterona en el balance de sodio y agua).`,
-            feedbackWrong: `Repasa la división suprarrenal: la médula interna libera adrenalina y noradrenalina, mientras que la corteza suprarrenal produce cortisol y aldosterona.`
-          }
+          { prompt: `¿Qué pierde principalmente el organismo del bailarín a través del sudor durante un ensayo prolongado en estudio cálido?`, options: [`Agua y sales.`, `Únicamente glucógeno muscular intacto.`, `Hormonas tiroideas T3 y T4 por los poros.`, `Exclusivamente proteínas contráctiles.`], correctIndex: 0, feedbackOk: `Correcto. Durante un ensayo prolongado se pierde agua y sales a través del sudor, lo que compromete el equilibrio hídrico si no se repone.`, feedbackWrong: `Recuerda el punto de partida fisiológico de la sudoración en ensayos largos: a través del sudor se pierde agua y sales.` },
+          { prompt: `Durante este ensayo prolongado en el que se pierde agua y sales por el sudor, ¿qué efecto de la aldosterona ayuda a mantener el volumen sanguíneo?`, options: [`Aumenta la eliminación de sodio por la orina.`, `Disminuye la reabsorción renal de sodio.`, `Aumenta la reabsorción renal de sodio.`, `Aumenta la sudoración.`], correctIndex: 2, feedbackOk: `Exacto. La aldosterona aumenta la reabsorción renal de sodio, ayudando así a retener líquido y sostener el volumen sanguíneo.`, feedbackWrong: `Piensa en el mecanismo compensador: si eliminaras más sodio por la orina o sudaras más, perderías aún más volumen; la aldosterona aumenta la reabsorción renal de sodio.` },
+          { prompt: `¿Qué consecuencia hormonal tiene descuidar la hidratación hasta llegar a una deshidratación leve durante el ensayo?`, options: [`Supone una fuente extra de estrés hormonal para el organismo.`, `Anula por completo la secreción de cortisol y adrenalina.`, `Mejora la precisión del control motor fino.`, `Estimula de inmediato un déficit de hormonas tiroideas.`], correctIndex: 0, feedbackOk: `Correcto. Como subraya la presentación: «Deshidratación leve = fuente extra de estrés hormonal».`, feedbackWrong: `Ten en cuenta la relación entre estado hídrico y sistema endocrino: incluso una deshidratación leve actúa como fuente extra de estrés hormonal.` },
+          { prompt: `¿Cuál es la pauta práctica recomendada para prevenir este estrés añadido durante la clase o ensayo?`, options: [`Esperar a terminar las dos horas de ensayo para beber todo de una vez.`, `Tener la botella junto a la barra y beber sorbos cada 15–25 minutos.`, `Beber únicamente cuando aparezca sensación intensa de mareo.`, `Dejar la botella en el vestuario para no interrumpir la concentración.`], correctIndex: 1, feedbackOk: `Muy bien. Mantener la botella accesible junto a la barra y beber sorbos cada 15–25 minutos es la medida preventiva directa.`, feedbackWrong: `Revisa la recomendación práctica de la clase: tener la botella junto a la barra y beber sorbos cada 15–25 minutos.` },
+          { prompt: `Integrando toda la glándula suprarrenal en este ensayo exigente, ¿qué relación entre zona anatómica y hormona es correcta?`, options: [`Médula: adrenalina y noradrenalina; Corteza: cortisol y aldosterona.`, `Médula: cortisol y aldosterona; Corteza: adrenalina y T4.`, `Tiroides: aldosterona; Médula suprarrenal: T3 y T4.`, `Corteza suprarrenal: TSH y ACTH; Médula: insulina.`], correctIndex: 0, feedbackOk: `Perfecto. Has integrado la anatomía funcional suprarrenal: médula (catecolaminas de respuesta rápida) y corteza (cortisol metabólico/estrés y aldosterona en el balance de sodio y agua).`, feedbackWrong: `Repasa la división suprarrenal: la médula interna libera adrenalina y noradrenalina, mientras que la corteza suprarrenal produce cortisol y aldosterona.` }
         ],
         reasoningPrompt: `Explica de forma razonada qué ocurre en el organismo de quienes no beben durante el ensayo de dos horas, cómo actúa la aldosterona para compensar la pérdida por sudor y qué pauta recomendarías al grupo para evitar estrés hormonal extra.`,
         reasoningHint: `Incluye: pérdida de agua y sales por sudor, papel de la corteza suprarrenal (aldosterona: ↑ reabsorción renal de sodio para mantener el volumen sanguíneo), impacto de la deshidratación leve y pauta de sorbos cada 15–25 min.`,
@@ -1146,7 +1390,15 @@
 
     const LETTERS = [`A`, `B`, `C`, `D`];
 
-    let appState = { answers: {}, reasoned: {}, revealedGuides: {} };
+    let appState = {
+      answers: {},
+      reasoned: {},
+      revealedGuides: {},
+      lang: 'es',
+      student: { name: '', startDate: '', endDate: '' }
+    };
+
+    const STORAGE_KEY = `fisiologia_casos_session`;
 
     function getEmptyState() {
       return { answers: {}, reasoned: {}, revealedGuides: {} };
@@ -1164,6 +1416,12 @@
     let saveTimer = null;
 
     async function persistStateNow() {
+      // Guardado en localStorage (persistente entre sesiones)
+      try {
+        const data = collectSessionData();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (err) { console.error(`Error al guardar:`, err); }
+
       if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
       try { await window.notebookAppApi.setAppState(appState); }
       catch (err) { console.error(`Error al guardar el estado:`, err); }
@@ -1177,8 +1435,7 @@
     function getAnswerKey(caseId, qIdx) { return `c${caseId}_q${qIdx}`; }
 
     function getCaseStats(caseItem) {
-      let answered = 0;
-      let correct = 0;
+      let answered = 0, correct = 0;
       caseItem.questions.forEach(function (q, qIdx) {
         const key = getAnswerKey(caseItem.id, qIdx);
         const sel = appState.answers[key];
@@ -1198,7 +1455,7 @@
       if (!navGrid) return;
       navGrid.innerHTML = CASES_DATA.map(function (c) {
         const stats = getCaseStats(c);
-        const badgeText = stats.isComplete ? `Completado` : (stats.answered > 0 || stats.textLength > 0 ? `En curso` : `Pendiente`);
+        const badgeText = stats.isComplete ? t('nav.complete') : (stats.answered > 0 || stats.textLength > 0 ? t('nav.inProgress') : t('nav.pending'));
         const badgeStatus = stats.isComplete ? `` : (stats.answered > 0 || stats.textLength > 0 ? `info` : `neutral`);
         return `
           <button type="button" class="case-nav-card" data-complete="${stats.isComplete}" onclick="scrollToCase('${c.slug}')">
@@ -1207,7 +1464,7 @@
               <span class="chip" data-status="${badgeStatus}">${badgeText}</span>
             </div>
             <div class="case-nav-title">${c.hormoneTag}</div>
-            <div class="case-nav-meta">Test: ${stats.correct}/5 · Razonada: ${stats.hasReasoning ? `Sí` : `Pendiente`}</div>
+            <div class="case-nav-meta">${t('nav.test')}: ${stats.correct}/5 · ${t('nav.reasoned')}: ${stats.hasReasoning ? `✓` : t('nav.pendingLabel')}</div>
           </button>
         `;
       }).join(``);
@@ -1252,11 +1509,10 @@
 
           const optionsHtml = q.options.map(function (optText, optIdx) {
             const isThisSelected = selected === optIdx;
-            let stateAttr = ``;
-            let tagText = ``;
+            let stateAttr = ``, tagText = ``;
             if (isThisSelected) {
-              if (optIdx === q.correctIndex) { stateAttr = `correct`; tagText = `Correcta`; }
-              else { stateAttr = `incorrect`; tagText = `Revisar`; }
+              if (optIdx === q.correctIndex) { stateAttr = `correct`; tagText = t('correct'); }
+              else { stateAttr = `incorrect`; tagText = t('review'); }
             }
             return `
               <button type="button" class="option-btn" id="opt-${c.id}-${qIdx}-${optIdx}"
@@ -1288,7 +1544,7 @@
         const guideVisible = Boolean(appState.revealedGuides[`c${c.id}`]);
         const guideListHtml = c.reasoningGuide.map(function (item) { return `<li>${item}</li>`; }).join(``);
 
-        const statusChipText = stats.isComplete ? `Caso completado` : `Test ${stats.correct}/5`;
+        const statusChipText = stats.isComplete ? t('case.complete') : `${t('case.test')} ${stats.correct}/5`;
         const statusChipAttr = stats.isComplete ? `` : `info`;
 
         return `
@@ -1307,10 +1563,10 @@
             <div class="case-body">
               <section class="scenario-grid" aria-label="Explicación del caso en el ensayo de danza">
                 <div class="scenario-narrative">
-                  <p class="part-label">1. Explicación del caso en el ensayo</p>
+                  <p class="part-label" data-i18n="part1.label">${t('part1.label')}</p>
                   ${paragraphsHtml}
                   <div>
-                    <h3 class="subhead">Observaciones en el estudio</h3>
+                    <h3 class="subhead" data-i18n="part1.obsTitle">${t('part1.obsTitle')}</h3>
                     <ul class="observations-list">${obsHtml}</ul>
                   </div>
                   <div class="callout-note">${c.callout}</div>
@@ -1326,18 +1582,18 @@
               <section class="quiz-block" aria-label="Preguntas tipo test orientadoras">
                 <div class="quiz-header">
                   <div>
-                    <p class="part-label">2. Análisis guiado (5 preguntas tipo test)</p>
-                    <h3 class="subhead">Comprueba tu lectura fisiológica paso a paso</h3>
+                    <p class="part-label" data-i18n="part2.label">${t('part2.label')}</p>
+                    <h3 class="subhead" data-i18n="part2.subtitle">${t('part2.subtitle')}</h3>
                   </div>
-                  <span class="chip tabular" id="case-score-chip-${c.id}" data-status="${stats.correct === 5 ? `` : `neutral`}">Aciertos: ${stats.correct} / 5</span>
+                  <span class="chip tabular" id="case-score-chip-${c.id}" data-status="${stats.correct === 5 ? `` : `neutral`}">${t('case.aciertos')}: ${stats.correct} / 5</span>
                 </div>
                 <div class="questions-list">${questionsHtml}</div>
               </section>
 
               <section class="reasoning-block" aria-label="Explicación razonada del estudiante">
                 <div>
-                  <p class="part-label">3. Respuesta razonada del alumno</p>
-                  <h3 class="subhead">Síntesis argumentada del caso</h3>
+                  <p class="part-label" data-i18n="part3.label">${t('part3.label')}</p>
+                  <h3 class="subhead" data-i18n="part3.subtitle">${t('part3.subtitle')}</h3>
                 </div>
                 <div class="field-group">
                   <label class="field-label" for="reasoning-${c.id}">${c.reasoningPrompt}</label>
@@ -1350,11 +1606,11 @@
                   </span>
                   <button type="button" class="btn-secondary" id="guide-btn-${c.id}"
                     aria-expanded="${guideVisible ? `true` : `false`}" onclick="toggleGuide(${c.id})">
-                    ${guideVisible ? `Ocultar guía de corrección` : `Ver criterios de corrección`}
+                    ${guideVisible ? t('guide.hide') : t('guide.show')}
                   </button>
                 </div>
                 <div class="guide-box ${guideVisible ? `is-visible` : ``}" id="guide-box-${c.id}">
-                  <h4 class="subhead">Puntos clave que debería recoger tu explicación</h4>
+                  <h4 class="subhead" data-i18n="guide.title">${t('guide.title')}</h4>
                   <ul>${guideListHtml}</ul>
                 </div>
               </section>
@@ -1365,19 +1621,15 @@
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, `&amp;`)
-        .replace(/</g, `&lt;`)
-        .replace(/>/g, `&gt;`)
-        .replace(/"/g, `&quot;`);
+      return String(str).replace(/&/g, `&amp;`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`).replace(/"/g, `&quot;`);
     }
 
     function formatReasoningStatus(text) {
       const trimmed = (text || ``).trim();
       const chars = trimmed.length;
-      if (chars === 0) return `Sin redactar todavía`;
-      if (chars < 15) return `${chars} caracteres (escribe una explicación algo más completa)`;
-      return `${chars} caracteres · Guardado automáticamente`;
+      if (chars === 0) return t('save.none');
+      if (chars < 15) return `${chars} ${t('save.chars')}`;
+      return `${chars} ${t('save.saved')}`;
     }
 
     function scrollToCase(slug) {
@@ -1401,7 +1653,7 @@
           const isOk = i === question.correctIndex;
           btn.setAttribute(`aria-pressed`, `true`);
           btn.setAttribute(`data-state`, isOk ? `correct` : `incorrect`);
-          if (tag) tag.textContent = isOk ? `Correcta` : `Revisar`;
+          if (tag) tag.textContent = isOk ? t('correct') : t('review');
         } else {
           btn.setAttribute(`aria-pressed`, `false`);
           btn.setAttribute(`data-state`, ``);
@@ -1419,6 +1671,7 @@
 
       refreshCaseHeaderStatus(caseItem);
       updateGlobalMetrics();
+      refreshFullscreenIfOpen();
       persistStateNow();
     }
 
@@ -1442,11 +1695,11 @@
       const scoreChip = document.getElementById(`case-score-chip-${caseItem.id}`);
       if (article) article.setAttribute(`data-complete`, stats.isComplete ? `true` : `false`);
       if (chip) {
-        chip.textContent = stats.isComplete ? `Caso completado` : `Test ${stats.correct}/5`;
+        chip.textContent = stats.isComplete ? t('case.complete') : `${t('case.test')} ${stats.correct}/5`;
         chip.setAttribute(`data-status`, stats.isComplete ? `` : `info`);
       }
       if (scoreChip) {
-        scoreChip.textContent = `Aciertos: ${stats.correct} / 5`;
+        scoreChip.textContent = `${t('case.aciertos')}: ${stats.correct} / 5`;
         scoreChip.setAttribute(`data-status`, stats.correct === 5 ? `` : `neutral`);
       }
     }
@@ -1462,16 +1715,33 @@
       }
       if (btn) {
         btn.setAttribute(`aria-expanded`, nextState ? `true` : `false`);
-        btn.textContent = nextState ? `Ocultar guía de corrección` : `Ver criterios de corrección`;
+        btn.textContent = nextState ? t('guide.hide') : t('guide.show');
       }
       persistStateNow();
+    }
+
+    function refreshView() {
+      if (isFullscreenOpen()) {
+        renderFullscreen();
+      } else {
+        renderCases();
+        updateGlobalMetrics();
+      }
+    }
+
+    function refreshFullscreenIfOpen() {
+      if (isFullscreenOpen()) renderFullscreen();
+    }
+
+    function isFullscreenOpen() {
+      const overlay = document.getElementById('fullscreen-overlay');
+      return overlay && !overlay.hasAttribute('hidden');
     }
 
     function buildWorkbookText() {
       const lines = [
         `CUADERNO DE FISIOLOGÍA APLICADA A LA DANZA: TIROIDES Y GLÁNDULAS SUPRARRENALES`,
-        `============================================================================`,
-        ``
+        `============================================================================`, ``
       ];
       let totalCorrect = 0;
       CASES_DATA.forEach(function (c) {
@@ -1489,12 +1759,7 @@
           lines.push(`Respuesta elegida: ${selLabel}`);
         });
         const text = (appState.reasoned[`c${c.id}`] || ``).trim();
-        lines.push(``);
-        lines.push(`Explicación razonada del estudiante:`);
-        lines.push(text.length > 0 ? text : `(Sin redactar)`);
-        lines.push(``);
-        lines.push(`============================================================================`);
-        lines.push(``);
+        lines.push(``, `Explicación razonada del estudiante:`, text.length > 0 ? text : `(Sin redactar)`, ``, `============================================================================`, ``);
       });
       lines.unshift(`Puntuación global en preguntas test: ${totalCorrect} / 25`);
       return lines.join(`\n`);
@@ -1505,15 +1770,27 @@
       const feedback = document.getElementById(`export-feedback`);
       if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
         window.notebookAppApi.triggerFileDownload({
-          content: content,
-          contentType: `text/plain`,
-          encoding: `UTF-8`,
+          content: content, contentType: `text/plain`, encoding: `UTF-8`,
           filename: `cuaderno_tiroides_suprarrenal_danza.txt`
         });
         if (feedback) feedback.textContent = `Cuaderno descargado como cuaderno_tiroides_suprarrenal_danza.txt.`;
         return;
       }
-      if (feedback) feedback.textContent = `La descarga directa no está disponible en este visor; usa «Copiar resumen al portapapeles».`;
+      // Fallback: descarga directa
+      try {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `cuaderno_tiroides_suprarrenal_danza.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (feedback) feedback.textContent = `Cuaderno descargado.`;
+      } catch (err) {
+        if (feedback) feedback.textContent = `La descarga directa no está disponible; usa «Copiar resumen al portapapeles».`;
+      }
     }
 
     async function copyWorkbookSummary() {
@@ -1524,10 +1801,10 @@
           await navigator.clipboard.writeText(content);
           if (feedback) feedback.textContent = `Resumen completo copiado al portapapeles.`;
         } else {
-          if (feedback) feedback.textContent = `Utiliza el botón «Descargar cuaderno (.txt)» para guardar tus respuestas.`;
+          if (feedback) feedback.textContent = `Utiliza el botón «Descargar cuaderno (.txt)».`;
         }
       } catch (err) {
-        if (feedback) feedback.textContent = `No se pudo copiar automáticamente; usa «Descargar cuaderno (.txt)».`;
+        if (feedback) feedback.textContent = `No se pudo copiar automáticamente.`;
       }
     }
 
@@ -1536,30 +1813,149 @@
       const feedback = document.getElementById(`export-feedback`);
       if (btn.dataset.armed !== `true`) {
         btn.dataset.armed = `true`;
-        btn.textContent = `Pulsa de nuevo para confirmar el reinicio`;
-        if (feedback) feedback.textContent = `Atención: esta acción borrará tus selecciones y textos escritos.`;
+        btn.textContent = t('export.resetConfirm');
+        if (feedback) feedback.textContent = t('export.resetWarning');
         setTimeout(function () {
           if (btn.dataset.armed === `true`) {
             btn.dataset.armed = `false`;
-            btn.textContent = `Reiniciar todas las respuestas`;
+            btn.textContent = t('export.reset');
           }
         }, 5000);
         return;
       }
       btn.dataset.armed = `false`;
-      btn.textContent = `Reiniciar todas las respuestas`;
-      appState = getEmptyState();
-      renderCases();
-      updateGlobalMetrics();
+      btn.textContent = t('export.reset');
+      appState.answers = {};
+      appState.reasoned = {};
+      appState.revealedGuides = {};
+      refreshView();
       persistStateNow();
-      if (feedback) feedback.textContent = `Cuaderno reiniciado. Todas las preguntas y campos de texto están en blanco.`;
+      if (feedback) feedback.textContent = t('export.resetDone');
+    }
+
+    /* ============================================================
+       SESIÓN DEL ALUMNO: guardar/recuperar/exportar/importar
+       ============================================================ */
+    function collectSessionData() {
+      const nameEl = document.getElementById(`student-name`);
+      const startEl = document.getElementById(`start-date`);
+      const endEl = document.getElementById(`end-date`);
+      return {
+        answers: appState.answers,
+        reasoned: appState.reasoned,
+        revealedGuides: appState.revealedGuides,
+        lang: appState.lang,
+        student: {
+          name: nameEl ? nameEl.value : ``,
+          startDate: startEl ? startEl.value : ``,
+          endDate: endEl ? endEl.value : ``
+        },
+        savedAt: new Date().toISOString()
+      };
+    }
+
+    function applySessionData(data) {
+      if (!data) return false;
+      if (data.answers && typeof data.answers === `object`) appState.answers = data.answers;
+      if (data.reasoned && typeof data.reasoned === `object`) appState.reasoned = data.reasoned;
+      if (data.revealedGuides && typeof data.revealedGuides === `object`) appState.revealedGuides = data.revealedGuides;
+      if (typeof data.lang === `string`) appState.lang = data.lang;
+      if (data.student && typeof data.student === `object`) {
+        appState.student = data.student;
+        const nameEl = document.getElementById(`student-name`);
+        const startEl = document.getElementById(`start-date`);
+        const endEl = document.getElementById(`end-date`);
+        if (nameEl) nameEl.value = data.student.name || ``;
+        if (startEl) startEl.value = data.student.startDate || ``;
+        if (endEl) endEl.value = data.student.endDate || ``;
+      }
+      setLanguage(appState.lang || `es`);
+      refreshView();
+      return true;
+    }
+
+    function showSessionMessage(text, status) {
+      const msg = document.getElementById(`session-message`);
+      if (!msg) return;
+      msg.textContent = text;
+      msg.removeAttribute(`data-status`);
+      if (status) msg.setAttribute(`data-status`, status);
+      if (text) {
+        setTimeout(function () { if (msg.textContent === text) msg.textContent = ``; }, 3500);
+      }
+    }
+
+    function saveSession() {
+      try {
+        const data = collectSessionData();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        showSessionMessage(t('session.saved'), `ok`);
+      } catch (err) {
+        showSessionMessage(`Error: ` + err.message, `alert`);
+      }
+    }
+
+    function restoreSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) { showSessionMessage(t('session.notFound'), `warn`); return; }
+        const data = JSON.parse(raw);
+        applySessionData(data);
+        showSessionMessage(t('session.restored'), `ok`);
+      } catch (err) {
+        showSessionMessage(`Error: ` + err.message, `alert`);
+      }
+    }
+
+    function exportSession() {
+      try {
+        const data = collectSessionData();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: `application/json` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        const name = (data.student.name || `alumne`).replace(/[^a-z0-9]/gi, `_`).toLowerCase();
+        a.href = url;
+        a.download = `casos_fisiologia_${name}_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        showSessionMessage(`Error: ` + err.message, `alert`);
+      }
+    }
+
+    function importSession(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          applySessionData(data);
+          showSessionMessage(t('session.imported'), `ok`);
+        } catch (err) {
+          showSessionMessage(t('session.importError'), `alert`);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = ``;
+    }
+
+    function printToPDF() {
+      const nameEl = document.getElementById(`student-name`);
+      const startEl = document.getElementById(`start-date`);
+      const endEl = document.getElementById(`end-date`);
+      document.getElementById(`print-student`).textContent = nameEl ? nameEl.value || `—` : `—`;
+      document.getElementById(`print-start`).textContent = startEl ? startEl.value || `—` : `—`;
+      document.getElementById(`print-end`).textContent = endEl ? endEl.value || `—` : `—`;
+      document.getElementById(`print-generated`).textContent = new Date().toLocaleString();
+      window.print();
     }
 
     /* ============================================================
        IMPRESSIÓ / PDF VIA FINESTRA DEL NAVEGADOR
-       Marges de 5 mm per tots quatre costats
        ============================================================ */
-
     function renderPrintCaseSelector() {
       const grid = document.getElementById(`print-case-grid`);
       if (!grid) return;
@@ -1579,7 +1975,7 @@
         if (chk) chk.checked = state;
       });
       const fb = document.getElementById(`print-feedback`);
-      if (fb) fb.textContent = state ? `Tots els casos seleccionats.` : `Selecció netejada.`;
+      if (fb) fb.textContent = state ? t('print.selectAll') + ` ✓` : t('print.clearSelection') + ` ✓`;
     }
 
     function getSelectedCaseIds() {
@@ -1592,11 +1988,7 @@
     }
 
     function escapeHtmlForPrint(str) {
-      return String(str)
-        .replace(/&/g, `&amp;`)
-        .replace(/</g, `&lt;`)
-        .replace(/>/g, `&gt;`)
-        .replace(/"/g, `&quot;`);
+      return String(str).replace(/&/g, `&amp;`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`).replace(/"/g, `&quot;`);
     }
 
     function buildPrintDocument(selectedIds, onlyPrompts) {
@@ -1605,12 +1997,8 @@
         * { box-sizing: border-box; }
         html, body {
           font-family: 'Segoe UI', Calibri, Arial, sans-serif;
-          font-size: 11pt;
-          line-height: 1.45;
-          color: #1b2b33;
-          margin: 0;
-          padding: 0;
-          background: #ffffff;
+          font-size: 11pt; line-height: 1.45; color: #1b2b33;
+          margin: 0; padding: 0; background: #ffffff;
         }
         .print-toolbar {
           position: sticky; top: 0; z-index: 10;
@@ -1633,6 +2021,7 @@
         h4 { font-size: 11pt; color: #1b2b33; margin: 8px 0 3px 0; page-break-after: avoid; }
         p { margin: 0 0 6pt 0; }
         .meta { color: #46585f; font-size: 10pt; margin: 0 0 8px 0; }
+        .student-info { background: #f1f7f8; padding: 8px 12px; border-left: 4px solid #0f7c8a; margin: 0 0 16px 0; }
         .case-block { page-break-before: always; }
         .case-block.first { page-break-before: auto; }
         ul.obs { margin: 0 0 8px 0; padding-left: 20px; }
@@ -1680,6 +2069,13 @@
 
       const casesToPrint = CASES_DATA.filter(function (c) { return selectedIds.indexOf(c.id) !== -1; });
 
+      const nameEl = document.getElementById(`student-name`);
+      const startEl = document.getElementById(`start-date`);
+      const endEl = document.getElementById(`end-date`);
+      const studentName = nameEl ? nameEl.value : '';
+      const startDate = startEl ? startEl.value : '';
+      const endDate = endEl ? endEl.value : '';
+
       const casesHtml = casesToPrint.map(function (c, idx) {
         const paragraphsHtml = c.scenarioParagraphs.map(function (p) {
           return `<p>${escapeHtmlForPrint(p)}</p>`;
@@ -1693,33 +2089,24 @@
           questionsHtml = c.questions.map(function (q, qIdx) {
             const sel = appState.answers[getAnswerKey(c.id, qIdx)];
             const optionsHtml = q.options.map(function (opt, optIdx) {
-              let mark = ``;
-              let cls = ``;
+              let mark = ``, cls = ``;
               if (typeof sel === `number` && sel === optIdx) {
                 cls = (optIdx === q.correctIndex) ? `answer-ok` : `answer-ko`;
-                mark = (optIdx === q.correctIndex) ? ` &#10004; (correcta)` : ` &#10008; (revisar)`;
+                mark = (optIdx === q.correctIndex) ? ` ✓ (correcta)` : ` ✗ (revisar)`;
               }
-              const isCorrectHidden = (optIdx === q.correctIndex && typeof sel !== `number`) ? ` (correcta)` : ``;
-              return `<div class="${cls}">${LETTERS[optIdx]}. ${escapeHtmlForPrint(opt)}${mark}${isCorrectHidden}</div>`;
+              return `<div class="${cls}">${LETTERS[optIdx]}. ${escapeHtmlForPrint(opt)}${mark}</div>`;
             }).join(``);
             const feedback = typeof sel === `number`
               ? `<div class="feedback">${escapeHtmlForPrint(sel === q.correctIndex ? q.feedbackOk : q.feedbackWrong)}</div>`
               : ``;
-            return `<div class="question">` +
-                   `<div class="q-prompt">P${qIdx + 1}. ${escapeHtmlForPrint(q.prompt)}</div>` +
-                   `<div class="options">${optionsHtml}</div>` +
-                   `${feedback}` +
-                   `</div>`;
+            return `<div class="question"><div class="q-prompt">P${qIdx + 1}. ${escapeHtmlForPrint(q.prompt)}</div><div class="options">${optionsHtml}</div>${feedback}</div>`;
           }).join(``);
         } else {
           questionsHtml = c.questions.map(function (q, qIdx) {
             const optionsHtml = q.options.map(function (opt, optIdx) {
-              return `<div>&#9744; ${LETTERS[optIdx]}. ${escapeHtmlForPrint(opt)}</div>`;
+              return `<div>☐ ${LETTERS[optIdx]}. ${escapeHtmlForPrint(opt)}</div>`;
             }).join(``);
-            return `<div class="question">` +
-                   `<div class="q-prompt">P${qIdx + 1}. ${escapeHtmlForPrint(q.prompt)}</div>` +
-                   `<div class="options">${optionsHtml}</div>` +
-                   `</div>`;
+            return `<div class="question"><div class="q-prompt">P${qIdx + 1}. ${escapeHtmlForPrint(q.prompt)}</div><div class="options">${optionsHtml}</div></div>`;
           }).join(``);
         }
 
@@ -1727,14 +2114,14 @@
         if (!onlyPrompts) {
           const rawText = (appState.reasoned[`c${c.id}`] || ``).trim();
           reasoningHtml =
-            `<h3>3. Explicació razonada de l'alumne</h3>` +
+            `<h3>3. Explicación razonada del alumno</h3>` +
             `<div class="meta"><strong>Pregunta:</strong> ${escapeHtmlForPrint(c.reasoningPrompt)}</div>` +
-            `<div class="reasoning ${rawText.length === 0 ? `reasoning-empty` : ``}">${rawText.length > 0 ? escapeHtmlForPrint(rawText) : `(Sense redactar)`}</div>`;
+            `<div class="reasoning ${rawText.length === 0 ? `reasoning-empty` : ``}">${rawText.length > 0 ? escapeHtmlForPrint(rawText) : `(Sin redactar)`}</div>`;
         } else {
           reasoningHtml =
-            `<h3>3. Explicació razonada (a completar per l'alumne)</h3>` +
+            `<h3>3. Explicación razonada (a completar por el alumno)</h3>` +
             `<div class="meta"><strong>Pregunta:</strong> ${escapeHtmlForPrint(c.reasoningPrompt)}</div>` +
-            `<div class="reasoning reasoning-empty">(Espai per escriure a mà)</div>`;
+            `<div class="reasoning reasoning-empty">(Espacio para escribir a mano)</div>`;
         }
 
         const diagramHtml =
@@ -1743,34 +2130,42 @@
         const firstClass = idx === 0 ? `case-block first` : `case-block`;
 
         return `<div class="${firstClass}">` +
-                 `<h2>Caso ${c.id} &middot; ${escapeHtmlForPrint(c.hormoneTag)}</h2>` +
+                 `<h2>Caso ${c.id} · ${escapeHtmlForPrint(c.hormoneTag)}</h2>` +
                  `<div class="meta">${escapeHtmlForPrint(c.title)}</div>` +
-                 `<h3>1. Explicació del cas en l'assaig</h3>` +
+                 `<h3>1. Explicación del caso en el ensayo</h3>` +
                  `${paragraphsHtml}` +
-                 `<h4>Observacions a l'estudi</h4>` +
+                 `<h4>Observaciones en el estudio</h4>` +
                  `<ul class="obs">${obsHtml}</ul>` +
                  `<div class="callout">${escapeHtmlForPrint(c.callout)}</div>` +
-                 `<h3>Diagrama fisiològic</h3>` +
+                 `<h3>Diagrama fisiológico</h3>` +
                  `${diagramHtml}` +
-                 `${onlyPrompts ? `<h3>2. Preguntes orientadores (full de treball)</h3>` : `<h3>2. Anàlisi guiat (5 preguntes tipus test)</h3>`}` +
+                 `${onlyPrompts ? `<h3>2. Preguntas orientadoras (hoja de trabajo)</h3>` : `<h3>2. Análisis guiado (5 preguntas tipo test)</h3>`}` +
                  `${questionsHtml}` +
                  `${reasoningHtml}` +
                `</div>`;
       }).join(``);
 
       const title = onlyPrompts
-        ? `Full de treball - Tiroides i glàndules suprarenals`
-        : `Quadern de fisiologia aplicada a la dansa - Tiroides i glàndules suprarenals`;
+        ? `Hoja de trabajo - Tiroides y glándulas suprarrenales`
+        : `Cuaderno de fisiología aplicada a la danza - Tiroides y glándulas suprarrenales`;
+
+      const studentInfoHtml = (studentName || startDate || endDate)
+        ? `<div class="student-info">` +
+            (studentName ? `<div><strong>Alumno/a:</strong> ${escapeHtmlForPrint(studentName)}</div>` : ``) +
+            (startDate ? `<div><strong>Fecha de inicio:</strong> ${escapeHtmlForPrint(startDate)}</div>` : ``) +
+            (endDate ? `<div><strong>Fecha final:</strong> ${escapeHtmlForPrint(endDate)}</div>` : ``) +
+          `</div>`
+        : ``;
 
       const toolbar =
         `<div class="print-toolbar">` +
-          `<button onclick="window.print()">&#9113; Imprimir / Desa com a PDF</button>` +
-          `<button onclick="window.close()">Tancar</button>` +
-          `<span class="hint">Tria «Desa com a PDF» com a impressora per obtenir el document.</span>` +
+          `<button onclick="window.print()">🖨 Imprimir / Guardar como PDF</button>` +
+          `<button onclick="window.close()">Cerrar</button>` +
+          `<span class="hint">Elige «Guardar como PDF» como impresora para obtener el documento.</span>` +
         `</div>`;
 
       return `<!DOCTYPE html>
-<html lang="ca">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <title>${escapeHtmlForPrint(title)}</title>
@@ -1780,9 +2175,10 @@
 ${toolbar}
 <div class="print-container">
 <h1>${escapeHtmlForPrint(title)}</h1>
-<div class="meta">Casos: ${selectedIds.join(`, `)} &middot; ${onlyPrompts ? `Només enunciats` : `Amb respostes`} &middot; ${new Date().toLocaleString(`ca-ES`)}</div>
+${studentInfoHtml}
+<div class="meta">Casos: ${selectedIds.join(`, `)} · ${onlyPrompts ? `Solo enunciados` : `Con respuestas`} · ${new Date().toLocaleString(`es-ES`)}</div>
 ${casesHtml}
-<div class="footer">Generat des del quadern interactiu de fisiologia aplicada a la dansa.</div>
+<div class="footer">Generado desde el cuaderno interactivo de fisiología aplicada a la danza.</div>
 </div>
 </body>
 </html>`;
@@ -1799,7 +2195,7 @@ ${casesHtml}
 
       const win = window.open(``, `_blank`);
       if (!win) {
-        if (fb) fb.textContent = `El navegador ha bloquejat la finestra emergent. Permet les finestres emergents i torna-ho a provar.`;
+        if (fb) fb.textContent = `El navegador ha bloquejat la finestra emergent.`;
         return;
       }
       win.document.open();
@@ -1812,7 +2208,7 @@ ${casesHtml}
         }, 300);
       });
 
-      if (fb) fb.textContent = `S'ha obert una finestra amb els casos seleccionats. Al diàleg d'impressió, tria «Desa com a PDF».`;
+      if (fb) fb.textContent = `S'ha obert una finestra amb els casos seleccionats.`;
     }
 
     function printAllCases() {
@@ -1820,25 +2216,147 @@ ${casesHtml}
       printSelectedCases(false);
     }
 
+    /* ============================================================
+       MODE PANTALLA COMPLETA
+       ============================================================ */
+    let fsIndex = 0;
+
+    function getAllQuestionsOrdered() {
+      const list = [];
+      for (let i = 0; i < CASES_DATA.length; i++) {
+        const c = CASES_DATA[i];
+        for (let j = 0; j < c.questions.length; j++) {
+          list.push({ caseItem: c, question: c.questions[j], qIdx: j });
+        }
+      }
+      return list;
+    }
+
+    function openFullscreen() {
+      fsIndex = 0;
+      const overlay = document.getElementById(`fullscreen-overlay`);
+      overlay.removeAttribute(`hidden`);
+      document.body.style.overflow = `hidden`;
+      renderFullscreen();
+    }
+
+    function closeFullscreen() {
+      const overlay = document.getElementById(`fullscreen-overlay`);
+      overlay.setAttribute(`hidden`, ``);
+      document.body.style.overflow = ``;
+      renderCases();
+      updateGlobalMetrics();
+    }
+
+    function fullscreenNav(delta) {
+      const all = getAllQuestionsOrdered();
+      fsIndex = Math.max(0, Math.min(all.length - 1, fsIndex + delta));
+      renderFullscreen();
+    }
+
+    function renderFullscreen() {
+      const all = getAllQuestionsOrdered();
+      if (fsIndex >= all.length) fsIndex = all.length - 1;
+      if (fsIndex < 0) fsIndex = 0;
+      const current = all[fsIndex];
+
+      document.getElementById(`fs-progress`).textContent = `${fsIndex + 1} / ${all.length}`;
+      document.getElementById(`fs-title`).textContent = `Caso ${current.caseItem.id} · P${current.qIdx + 1}`;
+
+      const content = document.getElementById(`fs-content`);
+      const c = current.caseItem;
+      const q = current.question;
+      const qIdx = current.qIdx;
+      const key = getAnswerKey(c.id, qIdx);
+      const selected = appState.answers[key];
+      const isAnswered = typeof selected === `number`;
+      const isCorrect = isAnswered && selected === q.correctIndex;
+
+      const optionsHtml = q.options.map(function (optText, optIdx) {
+        const isThisSelected = selected === optIdx;
+        let stateAttr = ``, tagText = ``;
+        if (isThisSelected) {
+          if (optIdx === q.correctIndex) { stateAttr = `correct`; tagText = t('correct'); }
+          else { stateAttr = `incorrect`; tagText = t('review'); }
+        }
+        return `
+          <button type="button" class="option-btn" id="opt-${c.id}-${qIdx}-${optIdx}"
+            aria-pressed="${isThisSelected ? `true` : `false`}" data-state="${stateAttr}"
+            onclick="selectOption(${c.id}, ${qIdx}, ${optIdx})">
+            <span class="option-letter">${LETTERS[optIdx]}</span>
+            <span>${optText}</span>
+            <span class="option-tag" id="opttag-${c.id}-${qIdx}-${optIdx}">${tagText}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const feedbackClass = isAnswered ? `question-feedback is-visible` : `question-feedback`;
+      const feedbackStatus = isCorrect ? `ok` : `alert`;
+      const feedbackText = isAnswered ? (isCorrect ? q.feedbackOk : q.feedbackWrong) : ``;
+
+      content.innerHTML = `
+        <div class="question-card">
+          <p class="question-prompt" id="q-prompt-${c.id}-${qIdx}">
+            <span class="question-num">P${qIdx + 1}.</span>${q.prompt}
+          </p>
+          <div class="options-grid" id="opts-${c.id}-${qIdx}">${optionsHtml}</div>
+          <div class="${feedbackClass}" id="fb-${c.id}-${qIdx}" data-status="${feedbackStatus}" role="status" aria-live="polite">${feedbackText}</div>
+        </div>
+      `;
+
+      document.getElementById(`fs-prev`).disabled = fsIndex === 0;
+      document.getElementById(`fs-next`).disabled = fsIndex === all.length - 1;
+    }
+
+    document.addEventListener(`keydown`, function (e) {
+      if (!isFullscreenOpen()) return;
+      if (e.key === `Escape`) closeFullscreen();
+      else if (e.key === `ArrowRight` || e.key === `PageDown`) fullscreenNav(1);
+      else if (e.key === `ArrowLeft` || e.key === `PageUp`) fullscreenNav(-1);
+    });
+
+    /* ============================================================
+       INICIALIZACIÓN
+       ============================================================ */
     async function initApp() {
+      const langSel = document.getElementById(`language-selector`);
+      if (langSel) {
+        langSel.addEventListener(`change`, function (e) { setLanguage(e.target.value); });
+      }
+
+      // Carregar desde localStorage
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const data = JSON.parse(raw);
+          applySessionData(data);
+        }
+      } catch (err) {}
+
+      // Cargar desde app API
       if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
         try {
           const saved = await window.notebookAppApi.getAppState();
-          appState = normalizeState(saved);
+          if (saved && typeof saved === `object`) {
+            const normalized = normalizeState(saved);
+            appState.answers = normalized.answers;
+            appState.reasoned = normalized.reasoned;
+            appState.revealedGuides = normalized.revealedGuides;
+          }
         } catch (err) {
           console.error(`Error al cargar el estado inicial:`, err);
-          appState = getEmptyState();
         }
       }
+
+      setLanguage(appState.lang || `es`);
       renderPrintCaseSelector();
-      renderCases();
-      updateGlobalMetrics();
+
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
       }
     }
 
-    document.addEventListener(`DOMContentLoaded`, initApp);
+    initApp();
   </script>
 </body>
 </html>
